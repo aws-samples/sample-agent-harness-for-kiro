@@ -1,5 +1,3 @@
-> **SAMPLE CODE - for instruction purposes only. Not for production use.**
-
 ---
 type: directory
 purpose: Starter kit of guardrails, hooks, agents and a learning loop for Kiro CLI 3.x
@@ -8,6 +6,8 @@ date: 2026-12-20
 pii: none
 tags: [scope/root, type/readme]
 ---
+
+> **SAMPLE CODE - for instruction purposes only. Not for production use.**
 
 # Kiro agent harness starter
 
