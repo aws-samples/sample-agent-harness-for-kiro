@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "write-record",
+      "description": "Record tracked files this session wrote (feeds utils/dirty_gate.py end) and warn at 5 uncommitted.",
+      "trigger": "PostToolUse",
+      "matcher": "fs_write|write|str_replace|fs_append|write_file",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/write_record.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "appearance_adapter": "none",
+  "agent_home_env": "AGENT_HOME",
+  "theme_file": "{agent_home}/theme.json",
+  "variant_key_path": ["themes", "default", "variant"],
+  "base_key": "baseTheme",
+  "interval_seconds": 5,
+  "unset_env": ["COLORFGBG", "ITERM_PROFILE"]
+}

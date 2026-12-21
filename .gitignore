@@ -1,0 +1,27 @@
+# Runtime state written by hooks (local only, may hold prompts and tool summaries).
+# Anchored with a leading / so only these folders at the project root are ignored.
+/logs/
+/.harness/
+/tmp/
+/state/
+/learning/state/
+.kiro/retro/
+__pycache__/
+.pytest_cache/
+
+# Your own settings (copy config/user.yaml.example to config/user.yaml)
+config/user.yaml
+
+# Generated pulses from a real sync: they can list people (pii: low), so they stay local
+brain/knowledgebases/*-pulse.md
+brain/knowledgebases/task-radar.md
+brain/knowledgebases/source-health.md
+brain/knowledgebases/brain-health.md
+
+# A plain clone or zip must be self-contained. A parent project's .gitignore can hide these folders
+# (examples/, people/, projects/, meeting-notes/, reports/); un-ignore them here so git keeps them.
+!/brain/examples/
+!/brain/people/
+!/brain/projects/
+!/brain/meeting-notes/
+!/brain/reports/

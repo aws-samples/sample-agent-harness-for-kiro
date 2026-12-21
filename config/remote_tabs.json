@@ -1,0 +1,9 @@
+{
+  "host_alias": "remote-host",
+  "session_prefix": "agent",
+  "agent_cmd": ["kiro-cli", "chat"],
+  "tab_adapter": "inline",
+  "title_cmd_template": [],
+  "backoff": {"start_s": 2, "max_s": 60},
+  "max_unknown_retries": 0
+}

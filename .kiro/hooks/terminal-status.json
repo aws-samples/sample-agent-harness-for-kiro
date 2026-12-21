@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "terminal-status",
+      "description": "Optional terminal module: badge 'working' / 'awaiting approval'.",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/terminal_status.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-title",
+      "description": "Optional terminal module: adaptive tab title (opt-in).",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/session_title.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

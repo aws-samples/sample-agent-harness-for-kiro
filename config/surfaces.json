@@ -1,0 +1,4 @@
+{
+  "surfaces": [],
+  "_example": {"name": "steering", "source": ".kiro/steering", "deployed": "~/.example-agent/steering", "kind": "dir"}
+}

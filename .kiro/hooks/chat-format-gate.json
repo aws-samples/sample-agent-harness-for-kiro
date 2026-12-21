@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "chat-format-gate",
+      "description": "Block chat posts containing '#<digit>' (auto-linked into a broken channel) and optional house-style substrings. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/chat_format_gate.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

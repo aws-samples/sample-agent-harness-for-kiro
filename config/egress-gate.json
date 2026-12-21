@@ -1,0 +1,4 @@
+{
+  "_comment": "hooks/egress_gate.py (optional, off by default: enable in .kiro/hooks/egress-gate.json). Shell commands that send data (curl -d/-F/-T/POST/@file, wget --post-*, nc, ssh/scp, gh api -f, python urllib/requests) are blocked unless the destination host is listed here (exact host or any subdomain). Best-effort: a sandbox is the real control.",
+  "allowed_hosts": ["localhost", "127.0.0.1", "::1"]
+}

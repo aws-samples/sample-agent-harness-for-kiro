@@ -1,0 +1,89 @@
+{
+  "profile": "assistant",
+  "description": "Personal work assistant: anything that leaves the machine is draft-first, weekdays next to dates are checked, factual claims go through a fact-check reviewer.",
+  "hooks": {
+    "enabled": [
+      "outbound-gate",
+      "date-check",
+      "continuity-start",
+      "continuity-pre-compact",
+      "continuity-post-compact"
+    ],
+    "disabled": [
+      "auto-branch",
+      "chat-dm-capture",
+      "chat-format-gate",
+      "chat-post-log",
+      "commit-gate",
+      "continuation",
+      "draft-diff-capture",
+      "egress-gate",
+      "instinct-check",
+      "notify",
+      "observe",
+      "prompt-capture",
+      "relay-prompt",
+      "response-timer",
+      "retro-spawn",
+      "retro-stop",
+      "scheduled-agent-gate",
+      "session-persist",
+      "session-stamp",
+      "session-start",
+      "session-start-checklist",
+      "session-title",
+      "source-health-stop",
+      "terminal-status",
+      "terminal-status-stop",
+      "tz-annotation",
+      "write-record"
+    ]
+  },
+  "git_hooks": [],
+  "agents": {
+    "enabled": [
+      "aletheia"
+    ],
+    "disabled": [
+      "aegis",
+      "apelles",
+      "apollo",
+      "argus",
+      "aristarchus",
+      "athena",
+      "atlas",
+      "calliope",
+      "cassandra",
+      "channel-crew-agent",
+      "chiron",
+      "clio",
+      "daedalus",
+      "daimon",
+      "echo",
+      "galileo",
+      "hephaestus",
+      "hermes",
+      "hestia",
+      "hoplite",
+      "iris",
+      "mr-reviewer",
+      "orpheus",
+      "pistis",
+      "prometheus",
+      "proteus",
+      "ptolemy",
+      "sappho",
+      "socrates",
+      "themis",
+      "zeus"
+    ]
+  },
+  "skills": {
+    "enabled": [
+      "communication-gate"
+    ],
+    "disabled": "all other skills"
+  },
+  "quality_checks": [],
+  "installer_note": "The installer sets \"enabled\": true in .kiro/hooks/<name>.json for hooks.enabled and false for hooks.disabled, and installs only agents.enabled into .kiro/agents/ (every other agent goes to .kiro/agents-available/). Everything not listed ships disabled."
+}

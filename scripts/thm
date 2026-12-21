@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# thm: run the harness threat-modeling commands from any directory.
+#
+#   thm plan --features tools,mcp          agentic/LLM checklist (public OWASP ids)
+#   thm check <file.tc.json> --features …  coverage check (exit 2 on gaps)
+#   thm onepager <file.tc.json> [--out …]  one-page threat model
+#   thm guide <1-9|7.5|prompt|skill>       print a phase guide or the skill
+#   thm engagement-check …                 optional, not shipped (bring your own)
+#   thm --install                          symlink into $HOME/.local/bin
+#
+# Resolves HARNESS_HOME from this script's real location, so a symlink on PATH works.
+set -euo pipefail
+
+src="${BASH_SOURCE[0]}"
+while [ -L "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ "$src" != /* ]] && src="$dir/$src"
+done
+HARNESS_HOME="${HARNESS_HOME:-$(cd -P "$(dirname "$src")/.." && pwd)}"
+export HARNESS_HOME
+
+if [ ! -f "$HARNESS_HOME/utils/threat_model_coverage.py" ]; then
+  echo "thm: cannot find the harness (looked in $HARNESS_HOME). Set HARNESS_HOME or reinstall with: <harness>/scripts/thm --install" >&2
+  exit 1
+fi
+
+PY="$(command -v python3)"
+cmd="${1:-}"
+case "$cmd" in
+  --install)
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$HARNESS_HOME/scripts/thm" "$HOME/.local/bin/thm"
+    echo "thm: linked \$HOME/.local/bin/thm -> $HARNESS_HOME/scripts/thm"
+    ;;
+  plan|check|onepager)
+    exec "$PY" "$HARNESS_HOME/utils/threat_model_coverage.py" "$@"
+    ;;
+  engagement-check)
+    echo "thm engagement-check: optional, not shipped with the starter (bring your own). See docs/DEPENDENCIES.md." >&2
+    exit 1
+    ;;
+  guide)
+    ref="$HARNESS_HOME/.kiro/skills/threat-modeling"
+    PIN="13e7135ec86f5293f522a2202f6282d3e3e92500"  # pragma: allowlist secret (git commit id of the pinned upstream, not a secret)
+    case "${2:-}" in
+      skill) f="$ref/SKILL.md" ;;
+      prompt) f="$ref/reference/threat-modeler-prompt.md" ;;
+      7.5) f="$(find "$ref/reference/upstream-phases" -maxdepth 1 -name 'phase-7-5-*.md' 2>/dev/null | sort | head -1 || true)" ;;
+      [1-9]) f="$(find "$ref/reference/upstream-phases" -maxdepth 1 -name "phase-$2-*.md" 2>/dev/null | sort | head -1 || true)" ;;
+      *) echo "thm guide <1-9|7.5|prompt|skill>" >&2; exit 1 ;;
+    esac
+    if [ -z "${f:-}" ] || [ ! -f "$f" ]; then
+      # Phase guides are not redistributed (Apache-2.0 upstream): point at the pinned commit.
+      up="https://github.com/awslabs/threat-modeling-mcp-server/blob/%s"
+      case "${2:-}" in
+        prompt) echo "thm guide: read $(printf "$up" "$PIN")/.kiro/prompts/threat-modeler.md" ;;
+        7.5) echo "thm guide: read $(printf "$up" "$PIN")/.kiro/skills/phase-7-5-code-validation/SKILL.md" ;;
+        *)
+          names="1:business-context 2:architecture 3:threat-actors 4:trust-boundaries 5:asset-flows 6:threat-identification 7:mitigation-planning 8:residual-risk 9:output-generation"
+          n=""
+          for kv in $names; do [ "${kv%%:*}" = "$2" ] && n="${kv#*:}"; done
+          echo "thm guide: read $(printf "$up" "$PIN")/.kiro/skills/phase-$2-$n/SKILL.md" ;;
+      esac
+      exit 0
+    fi
+    cat "$f"
+    ;;
+  ""|-h|--help|help)
+    sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    echo "thm: unknown command '$cmd' (plan | check | onepager | guide | engagement-check | --install)" >&2
+    exit 1
+    ;;
+esac

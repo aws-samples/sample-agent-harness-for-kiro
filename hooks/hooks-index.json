@@ -1,0 +1,197 @@
+[
+  {
+    "name": "outbound-gate",
+    "trigger": "PreToolUse",
+    "script": "hooks/outbound_gate.py",
+    "kind": "gate"
+  },
+  {
+    "name": "date-check",
+    "trigger": "PreToolUse",
+    "script": "hooks/date_check.py",
+    "kind": "gate"
+  },
+  {
+    "name": "chat-format-gate",
+    "trigger": "PreToolUse",
+    "script": "hooks/chat_format_gate.py",
+    "kind": "gate"
+  },
+  {
+    "name": "scheduled-agent-gate",
+    "trigger": "PreToolUse",
+    "script": "hooks/scheduled_agent_gate.py",
+    "kind": "gate",
+    "note": "also honours expiring switches (hooks/lib/switch.py)"
+  },
+  {
+    "name": "commit-gate",
+    "trigger": "PreToolUse",
+    "script": "hooks/commit_gate.py",
+    "kind": "gate"
+  },
+  {
+    "name": "egress-gate",
+    "trigger": "PreToolUse",
+    "script": "hooks/egress_gate.py",
+    "kind": "gate",
+    "default": "disabled"
+  },
+  {
+    "name": "instinct-check",
+    "trigger": "PreToolUse",
+    "script": "hooks/instinct_check.py",
+    "kind": "observer"
+  },
+  {
+    "name": "auto-branch",
+    "trigger": "PreToolUse",
+    "script": "hooks/auto_branch.py",
+    "kind": "observer"
+  },
+  {
+    "name": "observe",
+    "trigger": "PostToolUse",
+    "script": "hooks/observe.py",
+    "kind": "observer"
+  },
+  {
+    "name": "draft-diff-capture",
+    "trigger": "PostToolUse",
+    "script": "hooks/draft_diff_capture.py",
+    "kind": "observer"
+  },
+  {
+    "name": "terminal-status",
+    "trigger": "PostToolUse",
+    "script": "hooks/terminal_status.py",
+    "kind": "observer"
+  },
+  {
+    "name": "session-stamp",
+    "trigger": "PostToolUse",
+    "script": "hooks/session_stamp.py",
+    "kind": "observer"
+  },
+  {
+    "name": "chat-dm-capture",
+    "trigger": "PostToolUse",
+    "script": "hooks/chat_dm_capture.py",
+    "kind": "observer"
+  },
+  {
+    "name": "chat-post-log",
+    "trigger": "PostToolUse",
+    "script": "hooks/chat_post_log.py",
+    "kind": "observer"
+  },
+  {
+    "name": "tz-annotation",
+    "trigger": "PostToolUse",
+    "script": "hooks/tz_annotation.py",
+    "kind": "observer"
+  },
+  {
+    "name": "prompt-capture",
+    "trigger": "UserPromptSubmit",
+    "script": "hooks/prompt_capture.py",
+    "kind": "observer"
+  },
+  {
+    "name": "response-timer",
+    "trigger": "UserPromptSubmit",
+    "script": "hooks/response_timer.py",
+    "kind": "observer"
+  },
+  {
+    "name": "continuation",
+    "trigger": "UserPromptSubmit",
+    "script": "hooks/continuation.py",
+    "kind": "observer"
+  },
+  {
+    "name": "session-title",
+    "trigger": "UserPromptSubmit",
+    "script": "hooks/session_title.py",
+    "kind": "observer"
+  },
+  {
+    "name": "session-start-checklist",
+    "trigger": "UserPromptSubmit",
+    "script": "hooks/session_start_checklist.py",
+    "kind": "observer"
+  },
+  {
+    "name": "retro-spawn",
+    "trigger": "SessionStart",
+    "script": "hooks/retro_spawn.py",
+    "kind": "observer"
+  },
+  {
+    "name": "session-start",
+    "trigger": "SessionStart",
+    "script": "hooks/session_start.py",
+    "kind": "observer"
+  },
+  {
+    "name": "continuity-start",
+    "trigger": "SessionStart",
+    "script": "hooks/continuity.py",
+    "kind": "observer",
+    "note": "shadow mode until config/continuity.json says active"
+  },
+  {
+    "name": "continuity-pre-compact",
+    "trigger": "PreCompact",
+    "script": "hooks/continuity.py",
+    "kind": "observer"
+  },
+  {
+    "name": "continuity-post-compact",
+    "trigger": "PostCompact",
+    "script": "hooks/continuity.py",
+    "kind": "observer"
+  },
+  {
+    "name": "notify",
+    "trigger": "Stop",
+    "script": "hooks/notify.py",
+    "kind": "observer"
+  },
+  {
+    "name": "retro-stop",
+    "trigger": "Stop",
+    "script": "hooks/retro_stop.py",
+    "kind": "observer"
+  },
+  {
+    "name": "session-persist",
+    "trigger": "Stop",
+    "script": "hooks/session_persist.py",
+    "kind": "observer"
+  },
+  {
+    "name": "source-health-stop",
+    "trigger": "Stop",
+    "script": "hooks/source_health_stop.py",
+    "kind": "observer"
+  },
+  {
+    "name": "terminal-status-stop",
+    "trigger": "Stop",
+    "script": "hooks/terminal_status_stop.py",
+    "kind": "observer"
+  },
+  {
+    "name": "write-record",
+    "trigger": "PostToolUse",
+    "script": "hooks/write_record.py",
+    "kind": "observer"
+  },
+  {
+    "name": "relay-prompt",
+    "trigger": "UserPromptSubmit, Stop",
+    "script": "hooks/relay_prompt.py",
+    "kind": "observer"
+  }
+]

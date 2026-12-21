@@ -1,0 +1,27 @@
+{
+  "_comment": "Rules for hooks/scheduled_agent_gate.py. Active only when the launcher sets HARNESS_SCHEDULED_AGENT=<name>. An agent with no entry here may only read. chat_channels empty = no posts. web_tools empty = no web_fetch or web_search.",
+  "agents": {
+    "channel-crew-agent": {
+      "chat_tools": [
+        "post_message"
+      ],
+      "chat_channels": [],
+      "required_tag": "[harness bot]",
+      "posts_per_thread": 5,
+      "thread_window_s": 21600,
+      "posts_per_hour": 8,
+      "write_roots": [
+        "tmp/channel-crew-agent/",
+        "state/"
+      ],
+      "denied_shell_patterns": [
+        "git push --force",
+        "git push -f",
+        " merge",
+        "approve",
+        "branch -D"
+      ],
+      "web_tools": []
+    }
+  }
+}

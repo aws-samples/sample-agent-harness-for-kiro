@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "continuation",
+      "description": "After compaction, remind the agent that a backlog run is in progress.",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/continuation.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

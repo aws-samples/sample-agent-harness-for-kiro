@@ -1,3 +1,6 @@
+<!-- SAMPLE CODE - for instruction purposes only. Not for production use. -->
+<!-- Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved. -->
+<!-- SPDX-License-Identifier: MIT-0 -->
 # Contributing Guidelines
 
 Thank you for your interest in contributing to our project. Whether it's a bug report, new feature, correction, or additional
@@ -15,7 +18,7 @@ When filing an issue, please check existing open, or recently closed, issues to 
 reported the issue. Please try to include as much information as you can. Details like these are incredibly useful:
 
 * A reproducible test case or series of steps
-* The version of our code being used
+* The version of our code being used (and the `kiro-cli --version` you tested with)
 * Any modifications you've made relevant to the bug
 * Anything unusual about your environment or deployment
 
@@ -31,7 +34,7 @@ To send us a pull request, please:
 
 1. Fork the repository.
 2. Modify the source; please focus on the specific change you are contributing. If you also reformat all the code, it will be hard for us to focus on your change.
-3. Ensure local tests pass.
+3. Ensure local tests pass (`python3 -m pytest -q tests/`). A new or changed hook needs a test that feeds it a real event and checks the exit code.
 4. Commit to your fork using clear commit messages.
 5. Send us a pull request, answering any default questions in the pull request interface.
 6. Pay attention to any automated CI failures reported in the pull request, and stay involved in the conversation.

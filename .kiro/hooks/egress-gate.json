@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "egress-gate",
+      "description": "Optional, best-effort: block shell commands (curl/wget/nc/ssh/scp/gh api/python one-liners) that send data to hosts not in config/egress-gate.json. Off by default; a sandbox is the real control. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "execute_bash|shell|execute_cmd|run_command",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/egress_gate.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

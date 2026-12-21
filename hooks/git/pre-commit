@@ -1,0 +1,32 @@
+#!/bin/sh
+# git pre-commit hook: secret + contact-PII + pii-label scan of staged files, then the "wired" check.
+# Installed by install.py --apply as a COPY in .git/hooks/pre-commit with its sha256 recorded in
+# .harness/install.json (a symlink to this tracked file would let any commit rewrite the hook).
+# Same scanner as the agent-side gate (hooks/commit_gate.py): hooks/lib/scan.py.
+# The scanner path comes from the repo; $HARNESS_HOME is honoured ONLY when it points inside
+# the repo, so an environment variable cannot swap in a different scanner. HARNESS_CONFIG_DIR is
+# ignored here for the same reason (the scan reads the repo's config/commit-gate.json).
+# Git blocks a commit on ANY non-zero exit; the scanner exits 1 on findings or on its own error.
+ROOT="$(git rev-parse --show-toplevel)" || exit 1
+ROOT_REAL="$(cd "$ROOT" && pwd -P)" || exit 1
+BASE="$ROOT_REAL"
+if [ -n "${HARNESS_HOME:-}" ]; then
+  HH_REAL="$(cd "$HARNESS_HOME" 2>/dev/null && pwd -P)"
+  case "$HH_REAL/" in
+    "$ROOT_REAL"/*) BASE="$HH_REAL" ;;
+    *) echo "[harness commit-gate] ignoring HARNESS_HOME outside the repo ($HARNESS_HOME)" >&2 ;;
+  esac
+fi
+unset HARNESS_CONFIG_DIR
+SCAN="$BASE/hooks/lib/scan.py"
+if [ ! -f "$SCAN" ]; then
+  echo "[harness commit-gate] scanner not found at $SCAN, blocking commit" >&2
+  exit 1
+fi
+python3 "$SCAN" --staged --repo "$ROOT" || exit 1
+# "Wired" check: a new utility under utils/ must have a caller (coder profile).
+ORPHAN="$BASE/utils/orphan_detector.py"
+if [ -f "$ORPHAN" ] && [ "${HARNESS_SKIP_WIRED:-0}" != "1" ]; then
+  python3 "$ORPHAN" --staged --root "$ROOT" || exit 1
+fi
+exit 0

@@ -1,0 +1,214 @@
+{
+  "_about": "Claims register for tests/test_review_preflight.py. A security claim in code or docs is listed with the exact phrase and the tests that prove it. The phrase must still be in the file, every test must exist. Reword the claim or add a test, never delete an entry to make the check pass.",
+  "claims": [
+    {
+      "file": "hooks/lib/launch.py",
+      "phrase": "no environment variable can name the program that env starts",
+      "tests": [
+        "test_env_var_cannot_change_the_program",
+        "test_fixed_name_is_resolved_to_an_absolute_path_and_started_through_env"
+      ]
+    },
+    {
+      "file": "hooks/lib/launch.py",
+      "phrase": "so a PATH that an attacker controls can change",
+      "tests": [
+        "test_env_is_found_through_path_documented_limit"
+      ]
+    },
+    {
+      "file": "hooks/lib/launch.py",
+      "phrase": "a symlink named `git` that points",
+      "tests": [
+        "test_symlink_named_like_a_fixed_program_passes_the_name_check_documented_limit",
+        "test_a_symlink_to_a_listed_program_does_not_get_in_by_name_alone"
+      ]
+    },
+    {
+      "file": "hooks/lib/launch.py",
+      "phrase": "`HARNESS_HOME` moves the allowlist file",
+      "tests": [
+        "test_harness_home_moves_the_allowlist_documented_limit"
+      ]
+    },
+    {
+      "file": "utils/pull_work.py",
+      "phrase": "the patch lives only on its branch until someone checks it out",
+      "tests": [
+        "test_pull_work_apply_leaves_gate_paths_unchanged_in_working_tree",
+        "test_pull_work_apply_from_detached_head_returns_to_the_commit",
+        "test_pull_work_round_trip"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "names by path, not only the files matching the `sync` globs",
+      "tests": [
+        "test_prompt_named_file_is_included",
+        "test_sync_deny_list_blocks_token_named_files"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "Loopback, private, link-local, metadata and internal-name",
+      "tests": [
+        "test_citation_gate_refuses_non_public_hosts_without_any_request",
+        "test_citation_gate_refuses_public_name_resolving_to_private_address",
+        "test_citation_gate_redirect_to_private_host_is_refused"
+      ]
+    },
+    {
+      "file": "hooks/lib/scan.py",
+      "phrase": "must carry frontmatter",
+      "tests": [
+        "test_pii_label_found_after_leading_licence_comment",
+        "test_frontmatter_regex_is_linear_on_unclosed_comment"
+      ]
+    },
+    {
+      "file": "utils/frontmatter_gate.py",
+      "phrase": "never waived, also for generated or exempt files",
+      "tests": [
+        "test_exempt_never_waives_pii_missing",
+        "test_exempt_never_waives_committable_pii",
+        "test_pii_cannot_be_removed_from_required_keys"
+      ]
+    },
+    {
+      "file": "utils/frontmatter_gate.py",
+      "phrase": "--staged reads the staged blob, not the work tree",
+      "tests": [
+        "test_staged_reads_the_staged_blob_not_the_worktree"
+      ]
+    },
+    {
+      "file": "utils/frontmatter_gate.py",
+      "phrase": "One pass over the lines, no regex, so it is linear",
+      "tests": [
+        "test_unclosed_comment_is_no_frontmatter_and_linear"
+      ]
+    },
+    {
+      "file": "utils/vg.py",
+      "phrase": "finds no violation (--- metadata block in each file",
+      "tests": [
+        "test_documented_runs_headercheck_and_fails_without_a_metadata_block"
+      ]
+    },
+    {
+      "file": "utils/vg.py",
+      "phrase": "any violation fails, and",
+      "tests": [
+        "test_documented_runs_frontmatter_gate_and_fails_on_a_missing_pii",
+        "test_documented_frontmatter_with_nothing_to_check_is_not_executed"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "The kit passes its own headercheck with no baseline",
+      "tests": [
+        "test_the_kit_passes_its_own_headercheck"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "a `ProxyCommand` (or an rsync `-e` / scp `-S` program other than plain `ssh`) is always blocked",
+      "tests": [
+        "test_blocked",
+        "test_proxycommand_is_blocked_even_when_everything_is_allowlisted"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "It does not read ssh config files (`-F`)",
+      "tests": [
+        "test_ssh_config_file_is_not_read_documented_limit"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "The egress gate treats `sftp HOST` and `sftp user@host:path` like ssh and scp",
+      "tests": [
+        "test_blocked",
+        "test_allowed_unchanged"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "now needs approval like a send. The words are in gate-tools.json `transfer_words`",
+      "tests": [
+        "test_unlisted_send_like_names_are_blocked_in_all_forms",
+        "test_read_only_names_stay_allowed"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "The blocked-send log is created owner-only (0600) in a logs/ directory created 0700",
+      "tests": [
+        "test_blocked_log_and_new_logs_dir_are_owner_only"
+      ]
+    },
+    {
+      "file": "README.md",
+      "phrase": "probe_models.py and check_opencode.py refuse to send the API key over plain http://",
+      "tests": [
+        "test_plain_http_to_remote_host_is_refused",
+        "test_check_opencode_refuses_plain_http_to_remote_host"
+      ]
+    }
+  ],
+  "outbound_reviewed": {
+    "utils/argv_guard.py": "the one guard that lets the remote tools start ssh with a fixed argv; the remote tools are listed in the README",
+    "utils/fleet.py": "word 'socket' is the tmux socket name, no network",
+    "utils/host_metrics.py": "read-only probes, no network, says so in its docstring",
+    "utils/ledger.py": "socket.gethostname() only, no connection",
+    "utils/receipt.py": "socket.gethostname() only, no connection",
+    "utils/tab_layout.py": "compares a tab's job name with 'ssh', starts nothing remote",
+    "hooks/egress_gate.py": "the gate that BLOCKS outbound commands; it parses them and sends nothing",
+    "adapters/opencode/litellm.example.yaml": "example config, read by LiteLLM not by kit code; the proxy calls are listed in the README",
+    "smoke.py": "the word ssh appears only inside a test string for the ssh argv shape check; smoke starts nothing remote"
+  },
+  "optional_tools": [
+    "tmux"
+  ],
+  "forbidden_in_tree": [
+    "SECURITY-SCAN-REPORT.md"
+  ],
+  "forbidden_text": [
+    [
+      "/Use",
+      "rs/"
+    ],
+    [
+      "/local",
+      "/home/"
+    ],
+    [
+      "gitlab.aw",
+      "s.dev"
+    ],
+    [
+      "corp.ama",
+      "zon.com"
+    ],
+    [
+      "w.ama",
+      "zon.com"
+    ],
+    [
+      "@ama",
+      "zon.com"
+    ]
+  ],
+  "forbidden_text_exempt": [
+    "THIRD_PARTY.md",
+    "docs/THREAT-MODEL.md",
+    "tests/",
+    "config/review-claims.json",
+    "hooks/egress_gate.py",
+    "docs/blogs/",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md"
+  ],
+  "_forbidden_text_note": "Each entry is two fragments joined by the test, so this file does not itself contain an internal host name (the kit generator refuses those)."
+}

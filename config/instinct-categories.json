@@ -1,0 +1,7 @@
+{
+  "Scheduling": ["create_calendar_event", "calendar_meeting", "find_meeting_times", "get_calendar_events"],
+  "Communication": ["send_email", "email_send", "email_reply", "email_draft", "post_message", "post_draft", "schedule_message", "upload_file"],
+  "Research": ["web_search", "web_fetch"],
+  "Task Management": ["create_task", "update_task", "create_issue"],
+  "Shell": ["execute_bash", "shell"]
+}

@@ -1,0 +1,9 @@
+{
+  "max_needs": 5,
+  "max_lines": 40,
+  "line_width": 110,
+  "status_dir": ".harness/status",
+  "out": ".harness/now.md",
+  "include_fleet_sessions": false,
+  "type_template": "{id} {answer}"
+}

@@ -1,0 +1,101 @@
+# SAMPLE CODE - for instruction purposes only. Not for production use.
+# Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# LiteLLM proxy config: an OpenAI-compatible endpoint in front of Amazon Bedrock, for OpenCode
+# (or any assistant that speaks the OpenAI API). See adapters/opencode/README.md.
+#
+# Credentials: the AWS default chain (AWS_PROFILE or ~/.aws). Never put a key in this file.
+# Proxy auth: LiteLLM's master key, read from the LITELLM_MASTER_KEY environment variable.
+# Clients send that value as their API key (LITELLM_API_KEY for the OpenCode adapter).
+# Model IDs: check they are enabled in your account and Region before use.
+
+model_list:
+  - model_name: claude-sonnet-4-6           # default coding model
+    litellm_params:
+      model: bedrock/converse/us.anthropic.claude-sonnet-4-6
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: claude-haiku-4-5            # cheaper and faster: subagents, quick edits
+    litellm_params:
+      model: bedrock/converse/us.anthropic.claude-haiku-4-5-20251001-v1:0
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: qwen3-coder-next            # open-weight coder on Bedrock
+    litellm_params:
+      model: bedrock/converse/qwen.qwen3-coder-next
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: qwen3-coder-30b             # smaller open-weight coder on Bedrock
+    litellm_params:
+      model: bedrock/converse/qwen.qwen3-coder-30b-a3b-v1:0
+      aws_region_name: os.environ/AWS_REGION
+
+  # --- frugal profile (2026-12-01): one model per job, cheapest that passes; see adapters/opencode/model-roles.json ---
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: bedrock/converse/us.anthropic.claude-haiku-5-5
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: nova-micro
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-micro-v1:0
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: nova-lite
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-lite-v1:0
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: nova-2-lite
+    litellm_params:
+      model: bedrock/converse/us.amazon.nova-2-lite-v1:0
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: glm-4-7-flash
+    litellm_params:
+      model: bedrock/converse/zai.glm-4.7-flash
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: gpt-oss-120b
+    litellm_params:
+      model: bedrock/converse/openai.gpt-oss-120b-1:0
+      aws_region_name: os.environ/AWS_REGION
+  - model_name: gpt-oss-20b
+    litellm_params:
+      model: bedrock/converse/openai.gpt-oss-20b-1:0
+      aws_region_name: os.environ/AWS_REGION
+
+litellm_settings:
+  drop_params: true                         # ignore OpenAI-only params Bedrock rejects
+  telemetry: false
+  num_retries: 2
+  fallbacks:                                # model-name entries cover direct requests; role-name entries
+                                            # below cover role requests. -oss roles fall back to open weights only
+    - {"glm-4-7-flash": ["qwen3-coder-30b"]}
+    - {"gpt-oss-120b": ["qwen3-coder-next"]}
+    - {"nova-micro": ["nova-lite"]}
+    - {"gpt-oss-20b": ["qwen3-coder-30b"]}
+    # Requests arrive as role names (model_group_alias below), and LiteLLM looks fallbacks up by
+    # the requested name, so each role needs its own entry. Tested 2026-12-02 on a throwaway proxy (one role,
+    # not in this repo): frugal-small pointed at a missing model answered from nova-lite (x-litellm-attempted-fallbacks: 1).
+    - {"frugal-small": ["nova-lite"]}
+    - {"frugal-review": ["claude-haiku-5-5"]}
+    - {"frugal-explore": ["qwen3-coder-30b"]}
+    - {"frugal-main-oss": ["qwen3-coder-30b"]}
+    - {"frugal-review-oss": ["qwen3-coder-next"]}
+    - {"frugal-small-oss": ["qwen3-coder-30b"]}
+    - {"frugal-prose-oss": ["qwen3-coder-30b"]}
+  context_window_fallbacks:
+    - {"nova-micro": ["nova-lite"]}
+    - {"gpt-oss-120b": ["qwen3-coder-next"]}
+    - {"gpt-oss-20b": ["qwen3-coder-30b"]}
+
+router_settings:
+  # Frugal roles (2026-12-01): OpenCode asks for a role name, the proxy picks the model.
+  # Swap a model here, not in every OpenCode config. Probed with adapters/opencode/probe_models.py.
+  model_group_alias:
+    frugal-main: claude-haiku-5-5        # main coding agent (strong tool caller; Bedrock prompt caching is not turned on here)
+    frugal-main-oss: qwen3-coder-next    # same job, open weights
+    frugal-small: nova-micro             # titles, short summaries
+    frugal-compact: claude-haiku-5-5     # context compaction
+    frugal-review: gpt-oss-120b          # fact-check and critique reviewers
+    frugal-review-oss: gpt-oss-120b
+    frugal-prose: claude-haiku-5-5       # line edit, voice reviewers
+    frugal-prose-oss: qwen3-coder-next
+    frugal-explore: glm-4-7-flash        # explore and quick-edit subagents
+    frugal-small-oss: gpt-oss-20b
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

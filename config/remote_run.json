@@ -1,0 +1,8 @@
+{
+  "host": "remote-host",
+  "remote_tmp": "/tmp",
+  "retry_patterns": [],
+  "retry_delay_s": 20,
+  "banner_patterns": [],
+  "connect_timeout_s": 10
+}

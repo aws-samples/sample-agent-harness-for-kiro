@@ -1,0 +1,7 @@
+{
+  "gates": ["built", "tested", "wired", "documented", "committed", "pushed"],
+  "code_dirs": ["utils", "hooks"],
+  "test_pattern": "tests/test_{stem}.py",
+  "doc_name": "README.md",
+  "timeouts_s": {"git": 30, "tests": 300, "wired": 60}
+}

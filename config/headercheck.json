@@ -1,0 +1,10 @@
+{
+  "code_suffixes": [".py", ".sh", ".js", ".ts"],
+  "required_keys": ["type", "kind", "purpose", "status", "pii"],
+  "allowed_status": ["active", "draft", "deprecated"],
+  "allowed_pii": ["none", "low", "high"],
+  "dir_required_keys": ["type", "purpose", "status", "pii"],
+  "dir_section": "Why this exists",
+  "exclude_globs": [".git/*", "*/.git/*", "*/__pycache__/*", "__pycache__/*", "node_modules/*", "*/node_modules/*", ".venv/*", "*/.venv/*", "logs/*", ".harness/*"],
+  "opt_out_file": ".headercheck-off"
+}

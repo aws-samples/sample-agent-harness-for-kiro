@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "response-timer",
+      "description": "Record turn start time for the notify hook.",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/response_timer.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

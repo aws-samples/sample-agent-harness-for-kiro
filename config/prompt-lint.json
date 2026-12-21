@@ -1,0 +1,11 @@
+{
+  "_comment": "Overrides for utils/prompt_lint.py. paths.ignore: backticked paths that are not files in this repo (upstream repo paths, template examples). workflows/README.md lives in the kit checkout; installs copy only the workflows you choose.",
+  "paths": {
+    "ignore": [
+      ".kiro/prompts/threat-modeler.md",
+      "prompts/X.md",
+      "prompts/xx.md",
+      "workflows/README.md"
+    ]
+  }
+}

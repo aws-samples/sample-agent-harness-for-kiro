@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "retro-spawn",
+      "description": "Inject the top learned rules and a pending-retro nudge into the new session.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/retro_spawn.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

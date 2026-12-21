@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "source-health-stop",
+      "description": "Warn when data sources are stale or failed.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/source_health_stop.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

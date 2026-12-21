@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "date-check",
+      "description": "Block outbound text whose weekday does not match its date; warn when ambiguous. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/date_check.py\""
+      },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "default_bar": 4.0,
+  "high_stakes_bar": 4.5,
+  "kinds": {".pptx": "high_stakes", ".html": 4.0, ".eml": "high_stakes"}
+}

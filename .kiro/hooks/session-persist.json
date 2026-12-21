@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-persist",
+      "description": "Write tmp/session-recovery.json for a fast resume.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/session_persist.py\""
+      },
+      "timeout": 15,
+      "enabled": false
+    }
+  ]
+}

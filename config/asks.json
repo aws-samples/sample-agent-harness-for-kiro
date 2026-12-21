@@ -1,0 +1,6 @@
+{
+  "status_globs": ["status/status-*.md"],
+  "section_title": "Asks for the operator",
+  "remote_pull_cmd": [],
+  "class_tags": ["H1", "H2", "H3"]
+}

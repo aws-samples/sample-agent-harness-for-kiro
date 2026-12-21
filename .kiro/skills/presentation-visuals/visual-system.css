@@ -1,0 +1,137 @@
+/* SAMPLE CODE - for instruction purposes only. Not for production use. */
+/* Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved. */
+/* SPDX-License-Identifier: MIT-0 */
+/* ============================================================================
+   visual-system.css: the harness HTML presentation design system
+   Paste into a deck's <style>. Inline SVG + CSS keyframes only. No libraries.
+   Canonical source: the harness's production HTML decks.
+   Re-theme by editing :root ONLY, never hardcode hex in a component.
+   ============================================================================ */
+
+:root{
+  /* palette */
+  --bg-1:#0E1830;--bg-2:#141F3C;--paper:#0A1326;
+  --ink:#F4F7FC;--ink-2:#C9D3E6;--muted:#94A1BC;--faint:#6B7790;
+  --soft:#1A2742;--line:#28365A;--line-2:#32426A;
+  --accent:#FF8A2A;--accent-deep:#FFB266;--accent-soft:rgba(255,138,42,0.14);
+  --warn:#B57AF5;--warn-2:#D8B4FE;
+  --ok:#34D399;--ok-2:#6EE7B7;--bad:#F87171;
+  --teal:#38BDF8;--teal-2:#7DD3FC;
+  --bt:#5514B4;--bt-2:#8B5CF6;                 /* co-brand accent (swap per customer) */
+  --shadow:0 1px 2px rgba(0,0,0,.30),0 12px 34px rgba(0,0,0,.38);
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* animation timing: keep consistent across decks */
+  --anim-entrance:.42s cubic-bezier(.2,.7,.3,1);
+  --anim-draw:.7s ease;
+  --anim-flow:2.2s linear infinite;
+  --anim-pulse:1.8s ease-in-out infinite;
+  --anim-countup:1000ms;
+  /* ---- TYPE SCALE (one fluid ladder; ~1.2 ratio): style the ELEMENT, reuse everywhere.
+     This is the "consistent CSS, like 20 years ago" DNA: similar sections share these
+     tokens, never ad-hoc per-slide font-size. clamp() keeps it fluid across projector
+     + screen sizes (preferred over fixed px). Never hardcode a text font-size in a
+     component: reference a --fs-* token. (SVG .viz labels keep px: see note below.) ---- */
+  --fs-cover:clamp(42px,6vw,72px);   /* cover/hero H1 only                  */
+  --fs-h1:clamp(32px,4vw,56px);      /* slide title (one <h1>/<h2> per slide)*/
+  --fs-h2:clamp(24px,2.6vw,36px);    /* section head                         */
+  --fs-h3:clamp(18px,1.6vw,24px);    /* card/sub head                        */
+  --fs-lead:clamp(18px,1.55vw,22px); /* lead paragraph / statement sub       */
+  --fs-body:clamp(15px,1.25vw,18px); /* body copy                            */
+  --fs-small:clamp(13px,1.05vw,15px);/* captions, chips, table cells         */
+  --fs-micro:clamp(11px,0.95vw,13px);/* kicker, source line, footnote        */
+  /* ---- SPACING SCALE (4px base; use for margin/padding/gap, not raw px) ---- */
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;
+}
+
+/* ---- LIGHT THEME TOKENS (blog figures, print, light hosts) ----------------
+   Additive: the dark :root tokens above are unchanged. Text tokens clear 4.5:1
+   on --bg and --panel; --ghost and --grid are for marks/rules only, never text.
+   One accent per figure: --accent-mark for the mark, --accent-text for its label. */
+[data-theme="light"],.light{
+  --bg:#FFFFFF;--panel:#F6F8FB;
+  --ink:#0E1830;--ink-2:#3A4660;--muted:#5B6780;
+  --grid:#E3E7EF;--ghost:#7A859B;
+  --accent-text:#9A3412;--accent-mark:#C2410C;
+  --navy:#1F3A8A;--teal:#0369A1;--green:#047857;
+}
+
+/* ============================================================================
+   TYPOGRAPHY LADDER: semantic defaults so decks inherit the scale for free.
+   A deck may still set a class to a token; it should NEVER set a raw px font-size
+   on text. The consistency linter (deck_scorecard I4 / verify_html_deck) asserts this.
+   ============================================================================ */
+.cover-title{font-size:var(--fs-cover);line-height:1.04;font-weight:800;letter-spacing:-.02em}
+h1,.slide-title{font-size:var(--fs-h1);line-height:1.08;font-weight:800;letter-spacing:-.015em}
+h2,.section-head{font-size:var(--fs-h2);line-height:1.12;font-weight:700}
+h3,.card-head{font-size:var(--fs-h3);line-height:1.2;font-weight:700}
+.lead,.statement-sub{font-size:var(--fs-lead);line-height:1.4;color:var(--ink-2)}
+p,li,.body{font-size:var(--fs-body);line-height:1.5}
+.small,td,.chip{font-size:var(--fs-small);line-height:1.4}
+.kicker,.src,.foot,.micro{font-size:var(--fs-micro);line-height:1.3;letter-spacing:.04em}
+
+/* ---- SVG viz helpers ---- */
+.viz{width:100%;max-width:900px;margin:.6rem auto 0;display:block}
+.viz-wide{max-width:1040px}
+.viz text{font-family:var(--sans);fill:var(--ink)}
+.viz .lbl{font-size:13px;fill:var(--ink-2)}
+.viz .lbl-sm{font-size:11px;fill:var(--muted)}
+.viz .lbl-k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;fill:var(--faint);font-weight:700}
+.viz .box{fill:var(--bg-2);stroke:var(--line);stroke-width:1.5;rx:10}
+.viz .box-accent{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2;rx:10}
+.viz .box-ok{fill:rgba(52,211,153,.08);stroke:var(--ok);stroke-width:1.5;rx:10}
+.viz .box-teal{fill:rgba(56,189,248,.08);stroke:var(--teal);stroke-width:1.5;rx:10}
+.viz .box-bad{fill:rgba(248,113,113,.08);stroke:var(--bad);stroke-width:1.5;rx:10}
+.viz .edge{stroke:var(--line-2);stroke-width:2;fill:none}
+.viz .edge-accent{stroke:var(--accent);stroke-width:2.5;fill:none}
+
+/* ============================================================================
+   ANIMATION PRIMITIVES: fire on: <g data-anim> ... </g> gets .play added by show()
+   ============================================================================ */
+/* node/edge reveal */
+[data-anim] .rise{opacity:0;transform:translateY(14px)}
+.slide.active [data-anim].play .rise{animation:rise-in .5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise-in{to{opacity:1;transform:none}}
+/* edge draw: set style="--len:<path length>" on the path */
+/* STATIC-FIRST: edges VISIBLE at rest (dashoffset:0); .play replays FROM hidden.
+   Base must NOT be var(--len) or diagrams render blank in PDF/screenshot/first-paint. */
+[data-anim] .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:0}
+.slide.active [data-anim].play .draw{animation:edge-draw var(--anim-draw) both}
+@keyframes edge-draw{from{stroke-dashoffset:var(--len,600)}to{stroke-dashoffset:0}}
+/* token flow along an offset-path */
+.slide.active [data-anim].play .token-flow{animation:flow-move var(--anim-flow)}
+@keyframes flow-move{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+/* pulsing alive core + ring */
+.slide.active [data-anim].play .alive{transform-box:fill-box;transform-origin:center;animation:core-pulse var(--anim-pulse)}
+@keyframes core-pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.slide.active [data-anim].play .ring{transform-box:fill-box;transform-origin:center;animation:ring-out 2.4s ease-out infinite}
+@keyframes ring-out{0%{opacity:.6;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
+/* go-dark for a climax */
+.slide.active [data-anim].play .go-dark{animation:go-dark 1.1s ease .8s forwards}
+@keyframes go-dark{to{opacity:.12;filter:grayscale(1)}}
+.slide.active [data-anim].play .fade-late{opacity:0;animation:fade-in .6s ease 1.6s forwards}
+@keyframes fade-in{to{opacity:1}}
+/* bar chart grow */
+.slide.active [data-anim].play .bar-grow{animation:bar-up .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes bar-up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* card icon glyph */
+.ic{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:.5rem}
+.ic svg{width:100%;height:100%}
+
+/* ---- heartbeat bookend (reliable technique: see components.md for the markup + why) ---- */
+.heartbeat{display:block;width:86vw;max-width:100%;height:auto;margin-top:clamp(2rem,6vh,4.5rem);pointer-events:none;overflow:visible}
+.heartbeat .hb-base{fill:none;stroke:var(--accent);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;opacity:.30}
+.heartbeat .hb-pulse{fill:none;stroke:var(--accent-deep);stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14 186;stroke-dashoffset:200;filter:drop-shadow(0 0 3px rgba(255,178,102,.7))}
+.slide.active .heartbeat .hb-pulse{animation:hb-run 3.4s linear 1s infinite}
+@keyframes hb-run{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+
+/* ============================================================================
+   REDUCED-MOTION GUARD: MANDATORY. Disables ALL motion; sets static end-states.
+   ============================================================================ */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-anim] .rise{opacity:1;transform:none}
+  [data-anim] .draw{stroke-dashoffset:0}
+  .heartbeat .hb-base{stroke-dashoffset:0}
+  .heartbeat .hb-pulse{display:none}
+}

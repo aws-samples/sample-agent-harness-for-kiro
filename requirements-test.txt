@@ -1,0 +1,5 @@
+# Pins for running the kit's tests: pip install -r requirements-test.txt
+pytest==9.2.0
+PyYAML==6.0.5
+# Optional, per-test timeouts (the tests also run without it):
+# pytest-timeout==2.4.0

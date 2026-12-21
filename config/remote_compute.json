@@ -1,0 +1,21 @@
+{
+  "host": "remote-host",
+  "work_dir": "~/work",
+  "job_dir": "~/.agent-jobs",
+  "host_script": "~/.remote-compute/remote_compute.sh",
+  "prompt_dir": "~/.remote-compute/prompts",
+  "name_regex": "^[A-Za-z0-9._-]{1,48}$",
+  "job_ttl_hours": 24,
+  "idle_minutes": 2,
+  "tmux_socket": "",
+  "agent_cmd": ["kiro-cli", "chat"],
+  "resume_flag": ["--resume", "{sid}"],
+  "sync": ["config/*.json", "utils/*.py"],
+  "sync_root": "",
+  "session_dir": "",
+  "local_only_tools": ["browser", "desktop_notify", "local_keychain"],
+  "bring_home_paths": ["~/.remote-compute/sessions/{session}"],
+  "home_dir": "",
+  "backoff": {"start_s": 2, "max_s": 60},
+  "max_unknown_retries": 0
+}

@@ -1,0 +1,30 @@
+# Copy to config/user.yaml and replace every value with your own.
+# config/user.yaml is gitignored (the installer appends it to .gitignore): it holds your name,
+# handle and account details, so it never goes to git. All values below are synthetic.
+
+user:
+  name: Alex Example            # {user.name}: who the agents act for (drafts, chat replies)
+  role: solutions engineer      # {user.role}: framing for drafting and review agents
+  alias: alex                   # {user.alias}: your short login or handle
+  chat_handle: alex.example     # {user.chat_handle}: how chat search finds your own messages
+
+# Impact dimensions your own reports can group evidence by (optional).
+impact_dimensions:
+  - Delivery
+  - Writing & Talks
+  - Helping the team
+
+aws:
+  region: eu-west-1             # atlas: default region, never hardcoded in templates
+  profile: example-dev          # sso-refresh skill: the ONE named profile to refresh
+  account_id: "<your-account-id>"  # placeholder; use your own
+  role: ExampleDeveloper        # role name the refresh command assumes
+
+build:
+  container: codebuild          # prometheus: local | codebuild (use codebuild without a local runtime)
+
+docs_store:
+  sites:                        # tools-docs-store skill: your document-library sites
+    - name: Team docs
+      url: https://docs.example.com/sites/team
+      library: Documents

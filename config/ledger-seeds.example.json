@@ -1,0 +1,23 @@
+{
+  "_comment": "Synthetic example items for utils/ledger.py seed. Copy and edit; seeds are opened once by seed_id.",
+  "items": [
+    {
+      "seed_id": "example-choose-region",
+      "title": "Choose the deployment region for the demo service",
+      "kind": "decision",
+      "decision": "Deploy to region A or region B?",
+      "recommendation": "Region A: closer to the test users and already enabled."
+    },
+    {
+      "seed_id": "example-upgrade-parser",
+      "title": "Upgrade the parser library and re-run the tests",
+      "kind": "task"
+    },
+    {
+      "seed_id": "example-revisit-cache",
+      "title": "Revisit cache sizing after the next release",
+      "kind": "parked",
+      "not_before": "2099-01-01"
+    }
+  ]
+}

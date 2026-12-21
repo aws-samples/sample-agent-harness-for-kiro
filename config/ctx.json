@@ -1,0 +1,9 @@
+{
+  "tiers": {"warn": 70, "act": 85},
+  "rearm_points": 10,
+  "lines": {
+    "warn": "[CTX {pct}%] Write down what is open now (utils/ctx_sweep.py FILE) and plan to compact at the next milestone.",
+    "act": "[CTX {pct}%] Compact now: write the handoff note, end this turn with its path, then compact."
+  },
+  "sweep": {"max_items": 20, "max_chars": 160, "max_input_bytes": 2000000}
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "hooks/lib/scan.py (commit gate + git pre-commit). Secrets are checked in what each commit ADDS: new, renamed and binary files whole, modified files only on their added lines (set scan_whole_files: true to judge every line again; do that once after install, because a secret already in a file is not flagged by later edits). brain_dirs (path prefixes or globs such as brain/**): markdown there must carry frontmatter 'pii: none'. email_check: 'brain' (default) checks email addresses only inside brain_dirs, 'all' checks every file (package manifests, CODEOWNERS and changelogs usually hold real emails). extra_block_patterns: your own regexes, empty by default. skip_paths: path prefixes to skip entirely.",
+  "brain_dirs": [
+    "brain/**"
+  ],
+  "allowed_email_domains": [
+    "example.com",
+    "example.org",
+    "example.net"
+  ],
+  "extra_block_patterns": [],
+  "skip_paths": [],
+  "email_check": "brain",
+  "scan_whole_files": false
+}

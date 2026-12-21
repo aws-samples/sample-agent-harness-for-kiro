@@ -1,0 +1,8 @@
+# Programs the operator allows the kit to start when the program is chosen by the operator, not fixed in code.
+# Used by: hooks/lib/launch.py (today: the HARNESS_CRED_CHECK session-start credential check).
+# One absolute path or bare program name per line (a bare name is looked up on PATH, and the real path is what
+# counts). Lines starting with # are comments. THIS FILE SHIPS EMPTY: with no entry the credential check is not
+# run and the session-start line says so. Missing or unreadable file = nothing allowed (fail closed).
+# Example (remove the # to use it):
+# /usr/local/bin/aws
+# Keep this file owned by you and deny agent writes to config/ (hardening step 3 in docs/THREAT-MODEL.md).

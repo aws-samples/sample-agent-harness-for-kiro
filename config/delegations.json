@@ -1,0 +1,5 @@
+{
+  "default_expect_min": 30,
+  "min_reply_bytes": 20,
+  "remote_check_cmd": []
+}

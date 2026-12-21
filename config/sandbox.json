@@ -1,0 +1,11 @@
+{
+  "base": "",
+  "max_sandboxes": 12,
+  "branch_prefix": "sandbox/",
+  "agent_home_env": "AGENT_HOME",
+  "trust_dir": "workspace-roots",
+  "trust_file": "permissions.yaml",
+  "trust_body": "rules: []\ntrusted: true\n",
+  "off_env": "SANDBOX_OFF",
+  "link_paths": [".harness"]
+}

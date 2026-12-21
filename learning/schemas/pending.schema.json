@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pending instinct candidates (learning/state/pending/*.json)",
+  "description": "Written by learning/instincts.py (statistical) or by an LLM analyzer agent at session end. Consumed by learning/promote.py and learning/review.py. Write to <name>.json.tmp, then rename.",
+  "type": "object",
+  "required": ["instincts"],
+  "properties": {
+    "source": {"type": "string", "description": "actor, for example process:instincts or analyzer/<model>"},
+    "session_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "instincts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trigger", "do"],
+        "properties": {
+          "trigger": {"type": "string", "description": "When <situation>"},
+          "do": {"type": "string"},
+          "dont": {"type": "string"},
+          "severity": {"enum": ["low", "medium", "high", "critical"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "count": {"type": "integer", "minimum": 0},
+          "pattern": {"type": "string"},
+          "scope": {"type": "string", "description": "global, or a skill name for skill-rules"}
+        }
+      }
+    }
+  }
+}

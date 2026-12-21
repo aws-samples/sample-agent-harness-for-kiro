@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "instinct-check",
+      "description": "Advisory: print learned rules for the tool's category and count the fire. Never blocks.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/instinct_check.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

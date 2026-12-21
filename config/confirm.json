@@ -1,0 +1,17 @@
+{
+  "verbs": {
+    "ledger.done": {
+      "risk_base": "R1",
+      "effect": "Closes the ledger item as done.",
+      "argv_template": ["python3", "utils/ledger.py", "done", "{id}", "--evidence-text", "closed through confirm"]
+    }
+  },
+  "safe_done_kinds": ["task", "note"],
+  "max_tries": 3,
+  "ttl_seconds": 300,
+  "min_gap_ms": 400,
+  "risk_keywords": {
+    "R2": ["delete", "remove", "drop", "purge", "destroy", "reset", "overwrite", "force"],
+    "R3": ["send", "post", "publish", "deploy", "email", "push", "announce"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "remote_host": "",
+  "remote_outbox": "",
+  "local_copies": "state/ask-relay/copies",
+  "cap_per_hour": 6,
+  "kinds": ["question", "decision", "fyi"],
+  "max_text": 4000,
+  "ring_idle_only": true,
+  "state_path": "state/ask-relay/state.json",
+  "control_session": "control"
+}

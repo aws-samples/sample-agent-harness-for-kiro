@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "notify",
+      "description": "Desktop notification when a turn took longer than 30 s.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/notify.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

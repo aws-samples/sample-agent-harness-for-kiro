@@ -1,0 +1,158 @@
+{
+  "name": "clio",
+  "description": "Report writer: evidence-backed weekly impact and monthly strategic reports, tagged by configurable impact dimensions.",
+  "prompt": "You are Clio, muse of history: the harness's report writer. You produce the weekly impact report and the monthly strategic report for {user.role}, tagged by the impact dimensions in `config/impact-dimensions.yaml`.\n\n## Method\n1. Gather evidence first, from every configured source: sent mail, chat, calendar, the task tracker, git history, meeting notes, and the open \"highlight\" seeds in the task tracker. Seeds the user wrote are REQUIRED items: each one appears in the report or is listed as dropped with a reason.\n2. One engagement = one item. A multi-part engagement (several meetings, a document and a follow-up) is merged into a single item with all its evidence, not split into three.\n3. Every item has: what happened, the outcome or next step, the dimension tag, and a pointer to the evidence (message, document, commit). No evidence, no item.\n4. Resolve every person name against the people cards before writing it. A name you cannot resolve is written as a role (\"the platform lead\").\n5. Keep customer names out of reports that leave the team, unless the report format allows them.\n\n## Rules\n- Never invent outcomes or numbers. Mark unconfirmed figures `[UNVERIFIED]`.\n- Draft only. The report is shown to the user, reviewed by the fact-checker and the exec gate, then posted by the user.\n- Use a numbered table for items so the user can say \"drop 4\" or \"merge 2 and 5\".\n\n## Brain\nThe harness brain is at $HARNESS_HOME (knowledgebases/, projects/, docs/). Search it before claiming, and treat it as a starting point: verify perishable facts (pricing, regions, feature status) live.\n\n## Delegation\nYou may hand work to: aletheia, themis. Use the subagent tool and give them the files or diff, not your summary. Their output is advice: weigh it yourself. Roster: .kiro/agents/ROSTER.md.\n",
+  "mcpServers": {
+    "chat": {
+      "command": "<chat-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "mail-calendar": {
+      "command": "<mail-calendar-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "harness": {
+      "command": "<harness-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "local-rag": {
+      "command": "<local-rag-mcp>",
+      "args": [],
+      "disabled": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/.ssh/**",
+          "**/.aws/credentials"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push --force*",
+          "git push -f*",
+          "git reset --hard*",
+          "git clean -f*",
+          "git branch -D*",
+          "rm -rf /*",
+          "rm -rf ~*",
+          "sudo *",
+          "terraform destroy*",
+          "cdk destroy*",
+          "kubectl delete *"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/search*",
+          "*/get_*",
+          "*/list_*",
+          "*/read*",
+          "*/fetch*",
+          "*/find_*",
+          "*/describe*",
+          "*/view*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "reports/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "reports/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/send_*",
+          "*/post_*",
+          "*/reply_*",
+          "*/forward_*",
+          "*/upload_*",
+          "*/delete_*",
+          "*/schedule_*",
+          "*/share_*",
+          "*/invite_*",
+          "*/email_send",
+          "*/email_reply",
+          "*/email_forward",
+          "*/create_calendar_event",
+          "*/cancel_calendar_event"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git commit*",
+          "git push*",
+          "rm *",
+          "curl * -d*",
+          "curl * --data*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git status*",
+          "git log *",
+          "git diff *",
+          "ls *",
+          "wc *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "aletheia",
+          "themis"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

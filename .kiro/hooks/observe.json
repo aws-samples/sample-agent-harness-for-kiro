@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "observe",
+      "description": "Learning-loop capture: one line per tool call to logs/observations.jsonl.",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/observe.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "prompt-capture",
+      "description": "Learning-loop capture: prompts to logs/prompts.jsonl (local only).",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/prompt_capture.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

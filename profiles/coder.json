@@ -1,0 +1,98 @@
+{
+  "profile": "coder",
+  "description": "Coding harness: staged files are scanned for secrets, contact PII and pii labels before every commit (agent and human), new code must be wired to a real caller, factual claims go through a fact-check reviewer.",
+  "hooks": {
+    "enabled": [
+      "commit-gate"
+    ],
+    "disabled": [
+      "auto-branch",
+      "chat-dm-capture",
+      "chat-format-gate",
+      "chat-post-log",
+      "continuation",
+      "continuity-post-compact",
+      "continuity-pre-compact",
+      "continuity-start",
+      "date-check",
+      "draft-diff-capture",
+      "egress-gate",
+      "instinct-check",
+      "notify",
+      "observe",
+      "outbound-gate",
+      "prompt-capture",
+      "relay-prompt",
+      "response-timer",
+      "retro-spawn",
+      "retro-stop",
+      "scheduled-agent-gate",
+      "session-persist",
+      "session-stamp",
+      "session-start",
+      "session-start-checklist",
+      "session-title",
+      "source-health-stop",
+      "terminal-status",
+      "terminal-status-stop",
+      "tz-annotation",
+      "write-record"
+    ]
+  },
+  "git_hooks": [
+    "hooks/git/pre-commit"
+  ],
+  "agents": {
+    "enabled": [
+      "aletheia"
+    ],
+    "disabled": [
+      "aegis",
+      "apelles",
+      "apollo",
+      "argus",
+      "aristarchus",
+      "athena",
+      "atlas",
+      "calliope",
+      "cassandra",
+      "channel-crew-agent",
+      "chiron",
+      "clio",
+      "daedalus",
+      "daimon",
+      "echo",
+      "galileo",
+      "hephaestus",
+      "hermes",
+      "hestia",
+      "hoplite",
+      "iris",
+      "mr-reviewer",
+      "orpheus",
+      "pistis",
+      "prometheus",
+      "proteus",
+      "ptolemy",
+      "sappho",
+      "socrates",
+      "themis",
+      "zeus"
+    ]
+  },
+  "skills": {
+    "enabled": [
+      "verification-gate",
+      "code-review"
+    ],
+    "disabled": "all other skills"
+  },
+  "quality_checks": [
+    {
+      "name": "orphan-check",
+      "command": "python3 utils/orphan_detector.py --staged",
+      "note": "wired/orphan check; the script ships with the kit's quality utilities (utils/)"
+    }
+  ],
+  "installer_note": "The installer sets \"enabled\": true in .kiro/hooks/<name>.json for hooks.enabled and false for hooks.disabled, and installs only agents.enabled into .kiro/agents/ (every other agent goes to .kiro/agents-available/). Everything not listed ships disabled."
+}

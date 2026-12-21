@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "commit-gate",
+      "description": "Before an agent-run git commit: scan staged files for secrets, contact PII and missing pii labels. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "execute_bash|shell|execute_cmd|run_command",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/commit_gate.py\""
+      },
+      "timeout": 30,
+      "enabled": true
+    }
+  ]
+}

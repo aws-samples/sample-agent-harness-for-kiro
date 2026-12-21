@@ -1,0 +1,18 @@
+{
+  "orders": [
+    {
+      "id": "SO-001",
+      "order": "Always show a draft message in chat before anything is sent.",
+      "status": "confirmed",
+      "source": "example quote: show me drafts first, always",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "SO-002",
+      "order": "Never edit generated files by hand.",
+      "status": "provisional",
+      "source": "example quote: do not touch generated files yourself",
+      "date": "2026-01-06"
+    }
+  ]
+}

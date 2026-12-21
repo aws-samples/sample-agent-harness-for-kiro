@@ -1,0 +1,373 @@
+# SAMPLE CODE - for instruction purposes only. Not for production use.
+# Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+# Machine-readable provenance for this pack. THIRD_PARTY.md is the human-readable view.
+# One row per borrowing: code, text, structure or idea. A file with no row is the author's own
+# work (MIT-0). Checked by the author's packaging tooling before every release.
+#
+# relation: vendored (copied, own licence) | adapted (changed copy or close paraphrase) |
+#           idea (concept only, our own words and code) | link (pointer, nothing copied) |
+#           ids (names or identifiers only) | summary (own-words summary of a source)
+version: 1
+# no-review: this pack ships its own work. Others' work is linked (you install it from
+# upstream), credited as an idea in our own words, or named by id (two files are the standard AWS
+# open-source templates; see the aws-open-source-templates row). utils/provenance_check.py V9
+# fails the build on any vendored or adapted row.
+policy: no-review
+reviewed_at: '2026-12-01'
+rows:
+- id: anti-slop
+  kind: code
+  relation: idea
+  upstream: https://github.com/AgriciDaniel/anti-slop
+  licence: Apache-2.0
+  files: [utils/slop_linter.py, docs/DEPENDENCIES.md]
+  note: idea credited (the split between chat markup and unfilled placeholders, and fence and quote awareness); rule tables written from a behaviour spec on 2026-12-21 by a builder that saw only the spec (record cleanroom/2026-12-21-slop-linter/, on the author's side); shared tokens are the marker strings the tools emit, which are public facts; no anti-slop code or text is included
+  blog_relevant: true
+- id: humanizer
+  kind: skill
+  relation: link
+  upstream: https://github.com/blader/humanizer
+  licence: MIT
+  files: [.kiro/skills/humanizer/README.md]
+  blog_relevant: true
+- id: ecc-continuous-learning
+  kind: structure
+  relation: idea
+  upstream: https://github.com/affaan-m/ECC
+  licence: MIT
+  files: [learning/README.md, learning/config.json]
+  blog_relevant: true
+- id: homunculus
+  kind: idea
+  relation: idea
+  upstream: https://github.com/humanplane/homunculus
+  licence: none
+  files: [learning/README.md]
+- id: hermes-agent
+  kind: idea
+  relation: idea
+  upstream: https://github.com/NousResearch/hermes-agent
+  licence: MIT
+  files: [.kiro/steering/core-rules.md, prompts/cc.md]
+  note: 2026-12-01 overlap scan (10-token runs) against upstream found only common Python idioms (stdio JSON-RPC loop, git diff --cached, ast docstring walk, atomic temp write); no copied text
+  blog_relevant: true
+- id: wikipedia-ai-signs
+  kind: idea
+  relation: idea
+  upstream: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+  licence: CC-BY-SA-4.0
+  files: [.kiro/agents/sappho.json, brain/knowledgebases/quality/anti-slop-framework.md]
+  blog_relevant: true
+- id: owasp-llm-agentic
+  kind: text
+  relation: ids
+  upstream: https://genai.owasp.org
+  licence: CC-BY-SA-4.0
+  files: [.kiro/skills/threat-modeling/references/agentic-catalog.md, brain/knowledgebases/safety/owasp-genai-top-10s.md, utils/isolate.py]
+  note: ids referenced (LLM01, ASI03 and so on) from https://genai.owasp.org/llm-top-10/ and https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), their text is not reproduced; the one-line meanings and the crosswalk are our own wording
+- id: aws-well-architected
+  kind: text
+  relation: ids
+  upstream: https://docs.aws.amazon.com/wellarchitected/latest/framework/
+  licence: AWS-site-terms
+  files: [brain/knowledgebases/reference/well-architected/]
+  note: question titles quoted from the framework, descriptions in our own words; links checked 2026-12-21
+- id: aws-threat-modeling-blog
+  kind: text
+  relation: summary
+  upstream: https://aws.amazon.com/blogs/security/how-to-approach-threat-modeling/
+  licence: AWS-site-terms
+  files: [brain/knowledgebases/safety/aws-approach-to-threat-modeling.md]
+- id: threat-modeling-mcp-server
+  kind: text
+  relation: link
+  upstream: https://github.com/awslabs/threat-modeling-mcp-server
+  licence: Apache-2.0
+  files: [.kiro/skills/threat-modeling/reference/README.md, scripts/thm, mcp/placeholder-map.md]
+- id: hashimoto-harness-engineering
+  kind: idea
+  relation: idea
+  upstream: https://mitchellh.com/writing/my-ai-adoption-journey
+  licence: none
+  files: []
+  blog_relevant: true
+- id: openai-harness-engineering
+  kind: idea
+  relation: idea
+  upstream: https://openai.com/index/harness-engineering/
+  licence: none
+  files: []
+  blog_relevant: true
+- id: boeckeler-guides-sensors
+  kind: idea
+  relation: idea
+  upstream: https://martinfowler.com/articles/harness-engineering.html
+  licence: none
+  files: [README.md]
+  blog_relevant: true
+- id: anthropic-evaluator-optimizer
+  kind: idea
+  relation: idea
+  upstream: https://www.anthropic.com/research/building-effective-agents
+  licence: none
+  files: [.kiro/skills/polish-loop/SKILL.md]
+  blog_relevant: true
+- id: obsidian-skills
+  kind: text
+  relation: link
+  upstream: https://github.com/obsidianmd/obsidian-skills
+  licence: MIT
+  files: [.kiro/skills/obsidian-markdown/README.md]
+- id: defuddle
+  kind: code
+  relation: link
+  upstream: https://github.com/kepano/defuddle
+  licence: MIT
+  files: [.kiro/skills/defuddle/README.md]
+- id: opencode
+  kind: code
+  relation: link
+  upstream: https://github.com/anomalyco/opencode
+  licence: see licence_file
+  licence_file: https://github.com/anomalyco/opencode/blob/dev/LICENSE
+  note: installed from upstream (homepage https://opencode.ai); the kit ships none of its code
+  files: [adapters/opencode/]
+- id: litellm
+  kind: code
+  relation: link
+  upstream: https://github.com/BerriAI/litellm
+  licence: see licence_file
+  licence_file: https://github.com/BerriAI/litellm/blob/main/LICENSE
+  note: installed from upstream; the kit ships none of its code
+  files: [adapters/opencode/litellm.example.yaml]
+- id: tmux
+  kind: code
+  relation: link
+  upstream: https://github.com/tmux/tmux
+  licence: ISC
+  files: [scripts/remote_tmux.sh, utils/fleet.py, docs/ORCHESTRATION.md]
+  note: you install tmux from your package manager; the kit calls it (list-form argv) and ships none of it
+- id: own-master-session
+  kind: code
+  relation: idea
+  upstream: author's own earlier utilities (control-session view, context guard, context sweep), ported and sanitised for the kit
+  licence: MIT-0
+  files: [utils/now.py, utils/ctx_guard.py, utils/ctx_sweep.py, config/now.json, config/ctx.json]
+  note: own earlier work ported and sanitised for the kit; not clean-room (no spec-and-builder record exists for this row)
+- id: own-verification-trio
+  kind: code
+  relation: idea
+  upstream: author's own earlier utilities (day-cycle receipts, claim check, verification-gate runner), ported and sanitised for the kit
+  licence: MIT-0
+  files: [utils/receipt.py, utils/claim_check.py, utils/vg.py, config/vg.json]
+  note: own earlier work ported and sanitised for the kit; not clean-room (no spec-and-builder record exists for this row)
+- id: own-standing-orders-replay
+  kind: code
+  relation: idea
+  upstream: author's own earlier tools (standing orders, replay harness), ported and sanitised for the kit
+  licence: MIT-0
+  files: [utils/standing_orders.py, utils/replay.py, config/standing-orders.example.json]
+  note: own earlier work ported and sanitised for the kit; not clean-room (no spec-and-builder record exists for this row)
+- id: own-continuity-pair
+  kind: code
+  relation: idea
+  upstream: author's own earlier hook and pair-session utilities, ported and sanitised for the kit
+  licence: MIT-0
+  files: [hooks/continuity.py, utils/pair.py, config/continuity.json]
+  note: own earlier work ported and sanitised for the kit; not clean-room (no spec-and-builder record exists for this row)
+- id: own-session-tools
+  kind: code
+  relation: idea
+  upstream: author's own earlier session-messaging, receipt, ledger-evidence, confirm, ask-ingest, remote-tab and retire utilities; written from a behaviour spec on 2026-12-11 (a spec writer who read the earlier source, a separate builder who saw only the spec, an independent audit; the record is kept on the author's side)
+  licence: MIT-0
+  files: [utils/say.py, utils/delegations.py, utils/ledger_evidence.py, utils/confirm.py, utils/asks.py, utils/remote_tabs.py, utils/retire.py, utils/done_review.py, config/say.json, config/delegations.json, config/ledger.json, config/confirm.json, config/asks.json, config/remote_tabs.json, config/retire.json, config/session-done.json]
+  note: own work, written from a behaviour spec; the audit found minor items that a fixer who had not read the source rewrote
+- id: own-day-and-review-tools
+  kind: code
+  relation: idea
+  upstream: author's own earlier day-cycle, review-before-reveal, drive-to-done and code-header utilities; written from a behaviour spec on 2026-12-11 (spec writer, separate builder, independent audit; record kept on the author's side)
+  licence: MIT-0
+  files: [utils/day_tick.py, utils/day_digest.py, utils/reveal_check.py, utils/done_check.py, utils/headercheck.py, config/day_tick.json, config/reveal.json, config/done_check.json, config/headercheck.json, config/standing-orders.drive-to-done.json, .kiro/steering/review-before-reveal.md, .kiro/skills/drive-to-done/SKILL.md]
+  note: own work, written from a behaviour spec; the audit found minor items that a fixer who had not read the source rewrote
+- id: own-chat-assistant
+  kind: code
+  relation: idea
+  upstream: author's own earlier chat-assistant utilities (adapter, research contract, evidence check, review loop, source breaker, capability probe, thread follow, named controls, full-agent answer); nothing copied. Clean-room 2026-12-11 (spec writer, separate builder, independent audit; record kept on the author's side)
+  licence: MIT-0
+  files: [utils/assistant/chat_adapter.py, utils/assistant/research_contract.py, utils/assistant/evidence_check.py, utils/assistant/review_loop.py, utils/assistant/source_breaker.py, utils/assistant/capability_probe.py, utils/assistant/thread_follow.py, utils/assistant/research_gate.py, utils/assistant/answer_pipeline.py, utils/assistant/assistant_common.py, utils/controls.py, config/assistant.json]
+  note: own work, written from a behaviour spec; the audit found minor items that a fixer who had not read the source rewrote
+- id: agent-skills-spec
+  kind: idea
+  relation: idea
+  upstream: https://agentskills.io
+  licence: Apache-2.0
+  files: [utils/prompt_lint.py]
+  note: two numeric limits and a naming pattern re-implemented as lint rules (also the Kiro skills page, https://kiro.dev/docs/skills); no spec text copied
+- id: ears-syntax
+  kind: idea
+  relation: idea
+  upstream: Mavin et al., Easy Approach to Requirements Syntax, IEEE RE 2009
+  licence: none
+  files: [.kiro/skills/drive-to-done/SKILL.md, .kiro/skills/code-review/SKILL.md]
+  note: a sentence pattern only
+- id: willison-slop
+  kind: idea
+  relation: idea
+  upstream: https://simonwillison.net/2024/May/8/slop/
+  licence: none
+  files: [brain/knowledgebases/quality/anti-slop-framework.md]
+  note: the term, attributed by name
+- id: karpathy-llm-wiki
+  kind: idea
+  relation: idea
+  upstream: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+  licence: none
+  files: [brain/knowledgebases/harness/okf-knowledge-format.md]
+- id: para-method
+  kind: idea
+  relation: idea
+  upstream: https://fortelabs.com
+  licence: none
+  files: [workflows/weekly-planning.md]
+  note: method name used as a step label
+- id: conventional-comments
+  kind: idea
+  relation: idea
+  upstream: https://conventionalcomments.org
+  licence: none
+  files: [.kiro/skills/code-review/references/rubric.md]
+  note: the comment-label scheme, credited by name
+- id: kiro-crew
+  kind: code
+  relation: link
+  upstream: https://github.com/kirodotdev/KiroCrew
+  licence: Apache-2.0
+  files: [README.md]
+  note: named and linked; no Crew code or docs ship
+- id: test-dependencies
+  kind: code
+  relation: link
+  upstream: https://github.com/pytest-dev/pytest
+  licence: MIT
+  files: [tests/, scripts/run-tests.sh]
+  note: pytest, PyYAML (https://github.com/yaml/pyyaml) and optional pytest-timeout (https://github.com/pytest-dev/pytest-timeout) are installed by you, not shipped
+- id: model2vec
+  kind: code
+  relation: link
+  upstream: https://github.com/MinishLab/model2vec
+  licence: MIT
+  files: [learning/embed.py]
+  note: optional, off by default; no model or weights ship
+- id: ash
+  kind: code
+  relation: link
+  upstream: https://github.com/awslabs/automated-security-helper
+  licence: Apache-2.0
+  files: [mcp/placeholder-map.md]
+  note: installed by you as an MCP server; nothing is vendored
+- id: threat-composer
+  kind: code
+  relation: link
+  upstream: https://github.com/awslabs/threat-composer
+  licence: Apache-2.0
+  files: [brain/knowledgebases/safety/threat-modeling-moc.md]
+  note: link only
+- id: aidlc-workflows
+  kind: code
+  relation: link
+  upstream: https://github.com/awslabs/aidlc-workflows
+  licence: MIT-0
+  files: [brain/knowledgebases/reference/aidlc-input-templates.md]
+  note: link only
+- id: open-knowledge-format
+  kind: code
+  relation: link
+  upstream: https://github.com/GoogleCloudPlatform/open-knowledge-format
+  licence: Apache-2.0
+  files: [brain/knowledgebases/harness/okf-knowledge-format.md]
+  note: link only
+- id: kiro-cli-multiagent-sample
+  kind: code
+  relation: link
+  upstream: https://github.com/aws-samples/sample-kiro-cli-multiagent-development
+  licence: MIT-0
+  files: [.kiro/agents/SCHEMA-SOURCES.md]
+  note: cited as a format reference
+- id: ai-sdk-openai-compatible
+  kind: code
+  relation: link
+  upstream: https://github.com/vercel/ai
+  licence: Apache-2.0
+  files: [adapters/opencode/install_opencode.py]
+  note: named in the generated opencode.json; OpenCode fetches it; not vendored
+- id: self-refine
+  kind: idea
+  relation: idea
+  upstream: https://arxiv.org/abs/2303.17651
+  licence: none
+  files: [.kiro/skills/polish-loop/SKILL.md]
+  note: Madaan et al., the reviewer-loop idea; cited
+- id: llm-as-a-judge
+  kind: idea
+  relation: idea
+  upstream: https://arxiv.org/abs/2306.05685
+  licence: none
+  files: [.kiro/skills/polish-loop/SKILL.md]
+  note: Zheng et al., the reviewer-loop idea; cited
+- id: open-deep-research
+  kind: idea
+  relation: idea
+  upstream: https://github.com/langchain-ai/open_deep_research
+  licence: MIT
+  files: [brain/knowledgebases/research/]
+  note: named as prior art; no code or text copied
+- id: local-deep-researcher
+  kind: idea
+  relation: idea
+  upstream: https://github.com/langchain-ai/local-deep-researcher
+  licence: MIT
+  files: [brain/knowledgebases/research/]
+  note: named as prior art; no code or text copied
+- id: dzhng-deep-research
+  kind: idea
+  relation: idea
+  upstream: https://github.com/dzhng/deep-research
+  licence: MIT
+  files: [brain/knowledgebases/research/]
+  note: named as prior art; no code or text copied
+- id: gpt-researcher
+  kind: idea
+  relation: idea
+  upstream: https://github.com/assafelovic/gpt-researcher
+  licence: Apache-2.0
+  files: [brain/knowledgebases/research/]
+  note: named as prior art; no code or text copied
+- id: working-backwards
+  kind: idea
+  relation: idea
+  upstream: Bryar and Carr, Working Backwards (2021)
+  licence: none
+  files: [.kiro/skills/narrative-writing/SKILL.md]
+  note: ideas only, original wording
+- id: agentskills-repo
+  kind: idea
+  relation: idea
+  upstream: https://github.com/agentskills/agentskills
+  licence: Apache-2.0
+  files: [utils/prompt_lint.py]
+  note: the specification repository behind agentskills.io; lint rules re-implemented, no spec text copied
+- id: pyramid-principle
+  kind: idea
+  relation: idea
+  upstream: Barbara Minto, The Pyramid Principle
+  licence: none
+  files: [.kiro/skills/storytelling/SKILL.md]
+  note: credited by name in the skill; ideas only
+- id: aws-open-source-templates
+  kind: text
+  relation: link
+  upstream: https://github.com/aws-samples
+  licence: MIT-0
+  files: [CONTRIBUTING.md, CODE_OF_CONDUCT.md]
+  note: the standard AWS open-source template text used by every aws-samples repository; the repository licence is MIT-0

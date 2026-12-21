@@ -1,0 +1,12 @@
+{
+  "repos": ["."],
+  "timeouts_s": {"git": 30, "host": 20},
+  "host_limits": {
+    "cpu_pct": [80, 95],
+    "mem_pct": [80, 92],
+    "swap_mb": [1024, 4096],
+    "disk_pct": [85, 95],
+    "load_per_core": [0.8, 1.5]
+  },
+  "apply": {}
+}

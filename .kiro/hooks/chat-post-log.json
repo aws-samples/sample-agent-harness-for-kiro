@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "chat-post-log",
+      "description": "Optional chat module: audit log of chat posts (no message text).",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/chat_post_log.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

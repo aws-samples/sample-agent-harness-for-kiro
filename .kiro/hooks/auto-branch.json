@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "auto-branch",
+      "description": "During a backlog run, create a safety branch before the first write. Never blocks.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/auto_branch.py\""
+      },
+      "timeout": 20,
+      "enabled": false
+    }
+  ]
+}

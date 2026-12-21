@@ -1,0 +1,15 @@
+{
+  "remote": "remote-host",
+  "remote_repo": "/srv/agent/repo",
+  "remote_url": "",
+  "main_ref": "origin/main",
+  "protected_paths": [".kiro/steering/*", ".kiro/agents/*", ".kiro/hooks/*", "hooks/*", "gate-tools.json", "config/*gate*.json"],
+  "forge_adapter": "none",
+  "forge_commands": {},
+  "test_cmd": ["python3", "-m", "pytest", "-q", "-p", "no:cacheprovider"],
+  "ref_namespace": "refs/remotes/home/",
+  "push_remote": "origin",
+  "repo": "",
+  "worktree_root": "",
+  "test_timeout_s": 900
+}

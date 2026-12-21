@@ -1,0 +1,34 @@
+{
+  "_comment": "Learning loop config. The loop is OFF by default: nothing is observed, analyzed or written until you set enabled=true (or export HARNESS_LEARNING_ENABLED=1). Paths are relative to $HARNESS_HOME (default: the kit root). paths is the ONE path set: hooks/instinct_check.py, hooks/retro_*.py and learning/*.py all read it, so a rule promote.py writes is the rule the hooks inject.",
+  "enabled": false,
+  "max_pending": 20,
+  "min_confidence": 0.3,
+  "confidence_tiers": [[11, 0.85], [6, 0.7], [3, 0.5], [2, 0.4], [1, 0.3]],
+  "confidence_cap": 0.95,
+  "confirm_boost": 0.05,
+  "decay_per_week": 0.02,
+  "stale_after_days": 30,
+  "error_rate_threshold": 0.3,
+  "min_tool_calls": 3,
+  "merit": {
+    "weights": {"novelty": 0.45, "freq": 0.2, "recency": 0.15, "severity": 0.2},
+    "accept_threshold": 0.5,
+    "accept_threshold_high_severity": 0.35,
+    "neardup_threshold": 0.8,
+    "freq_saturation": 5
+  },
+  "cap_active": 50,
+  "correction_indicators": ["no,", "actually", "instead", "not that", "wrong", "i meant", "don't", "stop", "undo", "revert", "go back", "that's not"],
+  "paths": {
+    "observations": "logs/observations.jsonl",
+    "state": "logs/instinct-state.json",
+    "pending_dir": "learning/state/pending",
+    "archive_dir": "learning/state/archive",
+    "audit_log": "logs/instinct-curation.jsonl",
+    "learned": "learning/learned/global.md",
+    "retro_state": ".kiro/retro/state.json",
+    "coverage_sources": ["steering", "learning/learned"],
+    "skills_dir": "skills",
+    "brain_dir": "brain"
+  }
+}

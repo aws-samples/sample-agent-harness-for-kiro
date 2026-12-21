@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-stamp",
+      "description": "Stamp session_id and host into the frontmatter of a markdown note just written (opt-in).",
+      "trigger": "PostToolUse",
+      "matcher": "fs_write|write|str_replace|fs_append|write_file",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/session_stamp.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

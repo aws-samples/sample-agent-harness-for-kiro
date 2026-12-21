@@ -1,0 +1,13 @@
+{
+  "_comment": "EXAMPLE thresholds for utils/watch.py, in seconds or ticks. They are starting points, not recommendations: record a week of snapshots (.harness/watch/snapshots.jsonl) and tune from your own data.",
+  "thresholds": {
+    "stall_s": 1200,
+    "long_s": 2700,
+    "await_s": 900,
+    "fresh_s": 120,
+    "amber_ticks": 3,
+    "dark_ticks": 3,
+    "error_count": 5,
+    "error_window_s": 900
+  }
+}

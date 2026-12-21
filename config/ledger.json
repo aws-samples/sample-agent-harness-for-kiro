@@ -1,0 +1,10 @@
+{
+  "strict_evidence": false,
+  "stamp_from": "",
+  "legacy_actors": [
+    "seed"
+  ],
+  "git_timeout_s": 15,
+  "default_src_from_env": false,
+  "src_env": "HARNESS_SESSION"
+}

@@ -1,0 +1,48 @@
+{
+  "_comment": "Frugal model profiles for install_opencode.py --models. Each profile maps a job to a LiteLLM role name (model_group_alias in litellm.example.yaml), so you swap a model in the proxy config, not here. 'agents' assigns harness agents to a job; any other agent uses 'main'. Probe a model before you give it a job: probe_models.py. 'subagent' is the model for OpenCode's general-purpose subagent (frugal-oss: gpt-oss-120b, because Qwen3 Coder Next as a 2.x background child printed tool calls as text on 2026-12-01).",
+  "profiles": {
+    "frugal": {
+      "main": "frugal-main",
+      "small": "frugal-small",
+      "compact": "frugal-compact",
+      "review": "frugal-review",
+      "prose": "frugal-prose",
+      "explore": "frugal-explore",
+      "subagent": "frugal-main"
+    },
+    "frugal-oss": {
+      "main": "frugal-main-oss",
+      "small": "frugal-small-oss",
+      "compact": "frugal-main-oss",
+      "review": "frugal-review-oss",
+      "prose": "frugal-prose-oss",
+      "explore": "frugal-explore",
+      "subagent": "frugal-review-oss"
+    }
+  },
+  "agents": {
+    "review": [
+      "aletheia",
+      "socrates",
+      "themis",
+      "daimon",
+      "athena",
+      "chiron",
+      "echo",
+      "mr-reviewer"
+    ],
+    "prose": [
+      "sappho",
+      "aristarchus",
+      "orpheus",
+      "pistis",
+      "apelles",
+      "calliope",
+      "clio"
+    ],
+    "explore": [
+      "hermes",
+      "argus"
+    ]
+  }
+}

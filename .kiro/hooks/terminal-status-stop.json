@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "terminal-status-stop",
+      "description": "Optional terminal module: badge 'idle'.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/terminal_status_stop.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

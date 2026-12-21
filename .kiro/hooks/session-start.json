@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-start",
+      "description": "Credential status (pluggable command) and brain freshness at session start.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/session_start.py\""
+      },
+      "timeout": 20,
+      "enabled": false
+    }
+  ]
+}

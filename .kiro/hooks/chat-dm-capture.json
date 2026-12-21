@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "chat-dm-capture",
+      "description": "Optional chat module: remember verified group-DM channel ids.",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/chat_dm_capture.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

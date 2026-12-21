@@ -1,0 +1,20 @@
+{
+  "since": "1d",
+  "delay_s": 6,
+  "raised_delay_s": 20,
+  "load_limit": 15,
+  "exclude": ["control"],
+  "resume_over_pct": 85,
+  "report_path": "",
+  "status_dir": "",
+  "commands": {
+    "auth_probe": [],
+    "sessions": [],
+    "open_tab": [],
+    "arrange": [],
+    "list_tabs": [],
+    "sweep": [],
+    "remote_restarted": [],
+    "remote_service_check": []
+  }
+}

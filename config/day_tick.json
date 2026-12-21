@@ -1,0 +1,30 @@
+{
+  "tz": "UTC",
+  "weekdays_only": true,
+  "mode": "shadow",
+  "start": {
+    "first": "06:30",
+    "until": "11:00"
+  },
+  "end": {
+    "first": "18:00",
+    "retry": "21:00",
+    "last_call": "22:30",
+    "until": "23:59"
+  },
+  "digest_dir": "logs/day-tick",
+  "log_max_bytes": 1048576,
+  "needs_cap": 9,
+  "stale_hours": 24,
+  "status_file": "",
+  "service_checks": {},
+  "laptop_hosts": [],
+  "steps": [],
+  "nudges": {},
+  "nudge_daily_cap": 5,
+  "graduation": {
+    "min_receipts": 20,
+    "min_working_days": 10,
+    "max_wrong_targets": 0
+  }
+}

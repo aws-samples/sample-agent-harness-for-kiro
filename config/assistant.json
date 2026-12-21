@@ -1,0 +1,114 @@
+{
+  "_comment": "Settings for the chat assistant (utils/assistant/*). Every section is optional: a missing key uses the built-in default. Inert by default: no chat adapter, no reviewers, pipeline.enabled false (and it also needs ASSISTANT_PIPELINE=on or .harness/pipeline.on). Commands are list-form argv with a literal program; the pipeline runs only argv that start with an entry of pipeline.allowed_commands.",
+  "assistant": {
+    "chat_adapter": "",
+    "history_default_hours": 24
+  },
+  "controls": {
+    "honour_hold_for_assistant": false
+  },
+  "research": {
+    "tiers": {
+      "default": {
+        "calls": 15,
+        "seconds": 300
+      },
+      "trusted": {
+        "calls": 30,
+        "seconds": 600
+      }
+    },
+    "small_talk_uses_default": true,
+    "read_tools": [
+      "fs_read",
+      "read_file",
+      "list_directory",
+      "grep",
+      "glob",
+      "code",
+      "load_resource"
+    ]
+  },
+  "evidence": {
+    "mode": "strip",
+    "hold_if_removed_over": 3,
+    "path_roots": [],
+    "always_ok_hosts": []
+  },
+  "review": {
+    "reviewers": [],
+    "reviser_argv": [],
+    "pass_score": 4.5,
+    "min_dim": 4,
+    "max_revise": 1,
+    "timeout_s": 240,
+    "outbox_tool": "assistant_reply"
+  },
+  "breaker": {
+    "default_call_limit_s": 20,
+    "per_source_timeout_s": {},
+    "failures_to_open": 2,
+    "open_for_s": 300,
+    "probe_block_s": 3600,
+    "gather_budget_s": 45,
+    "workers": 4,
+    "retry_pause_s": 3,
+    "tool_prefixes": {},
+    "transient_errors": [
+      "unavailable",
+      "queue full",
+      "temporarily",
+      "try again",
+      "429",
+      "503"
+    ]
+  },
+  "probe": {
+    "reads": [],
+    "writes": [],
+    "timeout_s": 30,
+    "refusal_words": [
+      "denied",
+      "blocked",
+      "forbidden",
+      "not allowed",
+      "refused"
+    ]
+  },
+  "follow": {
+    "max_links": 3,
+    "per_link_chars": 800,
+    "default_hours": 24,
+    "wide_hours": 168,
+    "back_reference_phrases": [
+      "as discussed",
+      "last week",
+      "earlier",
+      "like I said",
+      "the other day",
+      "previously"
+    ]
+  },
+  "pipeline": {
+    "enabled": false,
+    "tiers": [
+      "trusted"
+    ],
+    "ask_types": [
+      "factual",
+      "research"
+    ],
+    "researcher_argv": [],
+    "drafter_argv": [],
+    "daily_run_cap": 20,
+    "stage_timeout_s": 600,
+    "fallback": "light",
+    "allowed_commands": [],
+    "strip_terms": [],
+    "pass_env": [],
+    "operator_channel": "",
+    "external_channels": [],
+    "cost_lane": "assistant-pipeline",
+    "holding_text": "Working on this, will follow up."
+  }
+}

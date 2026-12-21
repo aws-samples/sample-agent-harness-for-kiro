@@ -1,0 +1,9 @@
+{
+  "prompt_path_template": ".harness/prompts/{session}.md",
+  "push_gate": "old",
+  "control_names": ["control"],
+  "log_path": "logs/compact-gate.jsonl",
+  "repos": ["."],
+  "job_log_template": ".harness/jobs/{session}.jsonl",
+  "last_turn_template": ".harness/last-turn/{session}.txt"
+}

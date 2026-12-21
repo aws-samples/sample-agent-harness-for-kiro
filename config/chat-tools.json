@@ -1,0 +1,5 @@
+{
+  "_comment": "Bare tool names of your chat MCP server, used by the optional chat hooks (chat_dm_capture, tz_annotation).",
+  "dm_open_tools": ["open_dm_channel", "conversations_open"],
+  "read_tools": ["get_messages", "get_thread", "search", "conversations_history", "get_channel_history"]
+}

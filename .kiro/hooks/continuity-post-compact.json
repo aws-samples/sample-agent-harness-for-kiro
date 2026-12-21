@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "continuity-post-compact",
+      "description": "Re-inject open ledger asks after a compaction (shadow until config/continuity.json is active). Never blocks.",
+      "trigger": "PostCompact",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/continuity.py\""
+      },
+      "timeout": 20,
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "retro-stop",
+      "description": "Count turns; when enabled, start a throttled headless analyzer that writes a learning candidate.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/retro_stop.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

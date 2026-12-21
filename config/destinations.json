@@ -1,0 +1,7 @@
+{
+  "enforce": false,
+  "targets": {
+    "team-chat": {"tools": ["post_message"], "channels": ["C-EXAMPLE-1"]},
+    "status-mail": {"tools": ["send_email"], "addresses": ["status@example.com"]}
+  }
+}

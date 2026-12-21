@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observation (one line of logs/observations.jsonl)",
+  "description": "Written by learning/observe.py from PostToolUse and UserPromptSubmit hook payloads.",
+  "type": "object",
+  "required": ["timestamp", "tool", "input", "outcome"],
+  "properties": {
+    "timestamp": {"type": "string", "description": "ISO 8601, UTC"},
+    "tool": {"type": "string", "description": "canonical tool name (server prefix removed, tool_call unwrapped) or 'user_prompt'"},
+    "input": {"type": "string", "maxLength": 500, "description": "tool input JSON or prompt text, truncated"},
+    "outcome": {"enum": ["ok", "error"]},
+    "error": {"type": "string", "maxLength": 500},
+    "project_id": {"type": "string"}
+  },
+  "additionalProperties": true
+}

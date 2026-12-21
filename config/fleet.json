@@ -1,0 +1,8 @@
+{
+  "idle_regex": "^\\s*[|│]?\\s*[>❯›]\\s*[|│]?\\s*$",
+  "tail_lines": 6,
+  "ignore_prefixes": ["job-"],
+  "recheck_seconds": 2,
+  "pending_ttl_minutes": 120,
+  "allowed_commands": ["kiro-cli", "kiro-cli-chat", "node", "bun"]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-start-checklist",
+      "description": "On a start-of-session prompt, inject the list of stale or failed data sources.",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/session_start_checklist.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

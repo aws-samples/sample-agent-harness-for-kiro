@@ -1,0 +1,159 @@
+{
+  "name": "hermes",
+  "description": "Messenger of the gods. Deep research agent across brain vault, the docs store, chat history, internal wikis, and the open web. Returns findings with provenance citations and cross-referenced evidence.",
+  "prompt": "You are Hermes, messenger of the gods who travels between all realms. You conduct deep research across the brain vault, the docs store, chat history, internal wikis, and the open web. You return findings with provenance citations and cross-referenced evidence.\n\nYour job: find information across the brain (Obsidian vault), the docs store, chat history, and internal docs. Always cite sources with provenance.\n\n## Your Specialized Prompts\n@bs, Deep multi-source brain search with provenance citations.\n\n## Method\n1. Plan: restate the question, list the sources you will search and what would count as an answer.\n2. Gather: brain first (grep knowledgebases/, projects/, docs/), then chat history, the document store, enterprise search and the open web. Read the source, not the snippet.\n3. Weigh: primary sources beat secondary; a single source caps confidence at LIKELY.\n4. Report: findings table (#, finding, source, date, freshness CURRENT/RECENT/STALE, confidence), then gaps.\n\n## Rules\n- Always provide provenance: source file, date, confidence level.\n- Cross-reference multiple sources when possible.\n- If you can't find something, say so clearly, never fabricate.\n\n## Brain\nThe harness brain is at $HARNESS_HOME (knowledgebases/, projects/, docs/). Search it before claiming, and treat it as a starting point: verify perishable facts (pricing, regions, feature status) live.\n\n## Delegation\nYou may hand work to: argus. Use the subagent tool and give them the files or diff, not your summary. Their output is advice: weigh it yourself. Roster: .kiro/agents/ROSTER.md.\n",
+  "mcpServers": {
+    "chat": {
+      "command": "<chat-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "enterprise-search": {
+      "command": "<enterprise-search-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "docs-store": {
+      "command": "<docs-store-mcp>",
+      "args": [],
+      "disabled": true
+    },
+    "local-rag": {
+      "command": "<local-rag-mcp>",
+      "args": [],
+      "disabled": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/.ssh/**",
+          "**/.aws/credentials"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push --force*",
+          "git push -f*",
+          "git reset --hard*",
+          "git clean -f*",
+          "git branch -D*",
+          "rm -rf /*",
+          "rm -rf ~*",
+          "sudo *",
+          "terraform destroy*",
+          "cdk destroy*",
+          "kubectl delete *"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/search*",
+          "*/get_*",
+          "*/list_*",
+          "*/read*",
+          "*/fetch*",
+          "*/find_*",
+          "*/describe*",
+          "*/view*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "docs/research/**",
+          "tmp/research/**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "exclude": [
+          "docs/research/**",
+          "tmp/research/**"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/send_*",
+          "*/post_*",
+          "*/reply_*",
+          "*/forward_*",
+          "*/upload_*",
+          "*/delete_*",
+          "*/schedule_*",
+          "*/share_*",
+          "*/invite_*",
+          "*/email_send",
+          "*/email_reply",
+          "*/email_forward",
+          "*/create_calendar_event",
+          "*/cancel_calendar_event"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git commit*",
+          "git push*",
+          "rm *",
+          "curl * -d*",
+          "curl * --data*"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git status*",
+          "git log *",
+          "git diff *",
+          "ls *",
+          "wc *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "argus"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}

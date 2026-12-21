@@ -1,0 +1,2094 @@
+{
+  "counts": {
+    "Adapters (adapters)": 7,
+    "Agents (.kiro/agents)": 32,
+    "Config (config)": 48,
+    "Docs (docs)": 14,
+    "Entry points": 2,
+    "Gate tool lists": 1,
+    "Git hooks (hooks/git)": 1,
+    "Hook helpers (hooks/lib)": 13,
+    "Hooks (hooks)": 30,
+    "Learning loop (learning)": 11,
+    "MCP placeholders (mcp)": 1,
+    "Profiles (profiles)": 2,
+    "Prompts (prompts)": 45,
+    "Scripts (scripts)": 6,
+    "Skills (.kiro/skills)": 78,
+    "Steering (.kiro/steering)": 4,
+    "Tests (tests)": 77,
+    "Tools (tools)": 1,
+    "Utilities (utils)": 63,
+    "Workflows (workflows)": 36
+  },
+  "sections": {
+    "Adapters (adapters)": [
+      {
+        "path": "adapters/opencode/README.md",
+        "purpose": "Adapter that runs the harness gates inside OpenCode with models on Amazon Bedrock"
+      },
+      {
+        "path": "adapters/opencode/check_opencode.py",
+        "purpose": "Prove the harness works in OpenCode: live checks, each one a real `opencode run`."
+      },
+      {
+        "path": "adapters/opencode/harness-gates.js",
+        "purpose": "purpose: OpenCode plugin that runs the harness's Kiro-format PreToolUse gates before every OpenCode tool call"
+      },
+      {
+        "path": "adapters/opencode/install_opencode.py",
+        "purpose": "Make an installed harness work in OpenCode (https://opencode.ai, tested with 1.19.6 and 2.4.3 and LiteLLM 1.114.0)."
+      },
+      {
+        "path": "adapters/opencode/model-roles.json",
+        "purpose": "Frugal model profiles for install_opencode.py --models. Each profile maps a job to a LiteLLM role name (model_group_alias in litellm.example.yaml), s..."
+      },
+      {
+        "path": "adapters/opencode/probe_models.py",
+        "purpose": "Tool-call round trip for each model behind a LiteLLM proxy, before you give it a job."
+      },
+      {
+        "path": "adapters/opencode/test_mcp_stub.py",
+        "purpose": "A fake chat MCP server for check_opencode.py. It sends nothing."
+      }
+    ],
+    "Agents (.kiro/agents)": [
+      {
+        "name": "aegis",
+        "path": ".kiro/agents/aegis.json",
+        "purpose": "The shield of Athena. PII and secrets gate for the security loop. Runs local scanners only (pii_checker, security_scan, publish_scanner): no MCP, lea..."
+      },
+      {
+        "name": "aletheia",
+        "path": ".kiro/agents/aletheia.json",
+        "purpose": "Goddess of truth. Validates ALL factual claims in outbound content using tools, web search, internal docs, and authoritative sources. Returns verdict..."
+      },
+      {
+        "name": "apelles",
+        "path": ".kiro/agents/apelles.json",
+        "purpose": "The greatest painter of antiquity, court artist to Alexander. Visual and data-visualization reviewer for the Polish Loop. Scores visual hierarchy, da..."
+      },
+      {
+        "name": "apollo",
+        "path": ".kiro/agents/apollo.json",
+        "purpose": "Chat-attached conversational agent: answers channel messages within a trust tier, draft-first replies."
+      },
+      {
+        "name": "argus",
+        "path": ".kiro/agents/argus.json",
+        "purpose": "Internal researcher: enterprise search, document store, internal Q&A and sign-in-gated web apps via the user's browser, with provenance."
+      },
+      {
+        "name": "aristarchus",
+        "path": ".kiro/agents/aristarchus.json",
+        "purpose": "Aristarchus of Samothrace, the great librarian-editor of Alexandria. Independent line-editor for the Polish Loop. Reviews prose for concision, clarit..."
+      },
+      {
+        "name": "athena",
+        "path": ".kiro/agents/athena.json",
+        "purpose": "Goddess of wisdom and strategic craft. Architecture, design, and presentation specialist. 3 modes: design (create architectures), review (Well-Archit..."
+      },
+      {
+        "name": "atlas",
+        "path": ".kiro/agents/atlas.json",
+        "purpose": "Titan who holds up the sky. Infrastructure as Code specialist. Accelerates CDK, CloudFormation, and Terraform authoring with AWS best practices."
+      },
+      {
+        "name": "calliope",
+        "path": ".kiro/agents/calliope.json",
+        "purpose": "Drafter for emails, chat, blogs, docs and abstracts: reads the full thread, cites sources, uses [INSERT] for missing facts, never sends."
+      },
+      {
+        "name": "cassandra",
+        "path": ".kiro/agents/cassandra.json",
+        "purpose": "Prophetess who sees patterns. Analyzes session transcripts to extract behavioral instincts. Runs headless via stop hook."
+      },
+      {
+        "name": "channel-crew-agent",
+        "path": ".kiro/agents/channel-crew-agent.json",
+        "purpose": "Scheduled crew agent for one team chat channel: check-in board, decision ledger, intake with dedup, thread per topic, crash-safe replies."
+      },
+      {
+        "name": "chiron",
+        "path": ".kiro/agents/chiron.json",
+        "purpose": "Impact and strategy reviewer: sharpens how outgoing work states its scope, outcome and trade-offs, without inventing outcomes."
+      },
+      {
+        "name": "clio",
+        "path": ".kiro/agents/clio.json",
+        "purpose": "Report writer: evidence-backed weekly impact and monthly strategic reports, tagged by configurable impact dimensions."
+      },
+      {
+        "name": "daedalus",
+        "path": ".kiro/agents/daedalus.json",
+        "purpose": "Master craftsman of myth, builder of the Labyrinth and mechanical wings. The Integrator of the harness engineering review. Verifies that a proposed c..."
+      },
+      {
+        "name": "daimon",
+        "path": ".kiro/agents/daimon.json",
+        "purpose": "Guiding spirit. Threat modeler: (A) security-loop stage 3, runs threat-composer and WAITS for a validated Threat Composer schema; (B) THM, interactiv..."
+      },
+      {
+        "name": "echo",
+        "path": ".kiro/agents/echo.json",
+        "purpose": "The nymph who could only reflect others' words back. Here reborn as the reader's voice in the room. Audience-advocate reviewer for the Polish Loop. R..."
+      },
+      {
+        "name": "galileo",
+        "path": ".kiro/agents/galileo.json",
+        "purpose": "The Scientist. Designs, executes, and analyzes controlled experiments with rigorous methodology. 3 modes: @design (protocol creation), @execute (syst..."
+      },
+      {
+        "name": "hephaestus",
+        "path": ".kiro/agents/hephaestus.json",
+        "purpose": "Task manager: deduplicates across every task system before creating, Eisenhower A/P/D/X classification, evidence to close."
+      },
+      {
+        "name": "hermes",
+        "path": ".kiro/agents/hermes.json",
+        "purpose": "Messenger of the gods. Deep research agent across brain vault, the docs store, chat history, internal wikis, and the open web. Returns findings with..."
+      },
+      {
+        "name": "hestia",
+        "path": ".kiro/agents/hestia.json",
+        "purpose": "Goddess of the hearth, home, and the ordered running of the household. The Systems Administrator of the harness engineering review. Owns the operatio..."
+      },
+      {
+        "name": "hoplite",
+        "path": ".kiro/agents/hoplite.json",
+        "purpose": "Deep security scanner for the security loop: runs ASH (and an optional AI security review service) and waits for terminal completion before reporting..."
+      },
+      {
+        "name": "iris",
+        "path": ".kiro/agents/iris.json",
+        "purpose": "Goddess of the rainbow. Triages incoming communications across email and chat. Classifies into 4 tiers, surfaces action items, cross-references again..."
+      },
+      {
+        "name": "mr-reviewer",
+        "path": ".kiro/agents/mr-reviewer.json",
+        "purpose": "Merge-request reviewer: facts first, exact-SHA worktree, anti-anchoring read order, required second opinions, pipeline re-check, validator-gated post."
+      },
+      {
+        "name": "orpheus",
+        "path": ".kiro/agents/orpheus.json",
+        "purpose": "The legendary musician-poet whose song moved stone and shade. Narrative reviewer for the Polish Loop. Scores storytelling craft, arc, hook, momentum,..."
+      },
+      {
+        "name": "pistis",
+        "path": ".kiro/agents/pistis.json",
+        "purpose": "Goddess of good faith, trust, and honest dealing. Accessibility, plain-language, and inclusive-language reviewer for the Polish Loop. Scores reading..."
+      },
+      {
+        "name": "prometheus",
+        "path": ".kiro/agents/prometheus.json",
+        "purpose": "Titan who shaped humanity. Builds, deploys, and debugs agentic systems with Strands Agents SDK and Amazon Bedrock AgentCore runtime."
+      },
+      {
+        "name": "proteus",
+        "path": ".kiro/agents/proteus.json",
+        "purpose": "Operator for AWS Transform custom transformations: work on a copy, explicit limits, background runs with a log, resumable exit 2."
+      },
+      {
+        "name": "ptolemy",
+        "path": ".kiro/agents/ptolemy.json",
+        "purpose": "The great quantitative astronomer-compiler of antiquity. Data scientist. Analyzes a data corpus end-to-end: profile, clean/wrangle, classify/tag, cor..."
+      },
+      {
+        "name": "sappho",
+        "path": ".kiro/agents/sappho.json",
+        "purpose": "Sappho of Lesbos, the archaic lyric poet whose voice was plain, personal, and unmistakably human. The HUMANIZER reviewer for the Polish Loop. Detects..."
+      },
+      {
+        "name": "socrates",
+        "path": ".kiro/agents/socrates.json",
+        "purpose": "The philosopher who questions everything. Devil's advocate and Socratic challenger. 5 modes: challenge, socratic, premortem, steelman, customer. Hard..."
+      },
+      {
+        "name": "themis",
+        "path": ".kiro/agents/themis.json",
+        "purpose": "Titaness of divine law. Executive-readiness reviewer evaluating content through the eyes of a busy senior reader. 3 modes: Score (4-dimension rating)..."
+      },
+      {
+        "name": "zeus",
+        "path": ".kiro/agents/zeus.json",
+        "purpose": "Orchestrator: resolves the workflow, plans with a TODO list, delegates to specialists, verifies their claims, draft-first for outbound."
+      }
+    ],
+    "Config (config)": [
+      {
+        "path": "config/ask-relay.json",
+        "purpose": "keys: cap_per_hour, control_session, kinds, local_copies, max_text, remote_host"
+      },
+      {
+        "path": "config/asks.json",
+        "purpose": "keys: class_tags, remote_pull_cmd, section_title, status_globs"
+      },
+      {
+        "path": "config/assistant.json",
+        "purpose": "Settings for the chat assistant (utils/assistant/*). Every section is optional: a missing key uses the built-in default. Inert by default: no chat ad..."
+      },
+      {
+        "path": "config/branch_home.json",
+        "purpose": "keys: forge_adapter, forge_commands, main_ref, protected_paths, push_remote, ref_namespace"
+      },
+      {
+        "path": "config/chat-format.json",
+        "purpose": "Optional house-style rules for hooks/chat_format_gate.py. Empty by default. Example: \"banned_substrings\": [\";\"]"
+      },
+      {
+        "path": "config/chat-tools.json",
+        "purpose": "Bare tool names of your chat MCP server, used by the optional chat hooks (chat_dm_capture, tz_annotation)."
+      },
+      {
+        "path": "config/commit-gate.json",
+        "purpose": "hooks/lib/scan.py (commit gate + git pre-commit). Secrets are checked in what each commit ADDS: new, renamed and binary files whole, modified files o..."
+      },
+      {
+        "path": "config/compact_gate.json",
+        "purpose": "keys: control_names, job_log_template, last_turn_template, log_path, prompt_path_template, push_gate"
+      },
+      {
+        "path": "config/confirm.json",
+        "purpose": "keys: max_tries, min_gap_ms, risk_keywords, safe_done_kinds, ttl_seconds, verbs"
+      },
+      {
+        "path": "config/continuity.json",
+        "purpose": "hooks/continuity.py. mode: off | shadow (log only, prints nothing; the default) | active (saves the snapshot and prints the re-injection text). Value..."
+      },
+      {
+        "path": "config/ctx.json",
+        "purpose": "keys: lines, rearm_points, sweep, tiers"
+      },
+      {
+        "path": "config/day_tick.json",
+        "purpose": "keys: digest_dir, end, graduation, laptop_hosts, log_max_bytes, mode"
+      },
+      {
+        "path": "config/delegations.json",
+        "purpose": "keys: default_expect_min, min_reply_bytes, remote_check_cmd"
+      },
+      {
+        "path": "config/destinations.json",
+        "purpose": "keys: enforce, targets"
+      },
+      {
+        "path": "config/done_check.json",
+        "purpose": "keys: enforce"
+      },
+      {
+        "path": "config/egress-gate.json",
+        "purpose": "hooks/egress_gate.py (optional, off by default: enable in .kiro/hooks/egress-gate.json). Shell commands that send data (curl -d/-F/-T/POST/@file, wge..."
+      },
+      {
+        "path": "config/fleet.json",
+        "purpose": "keys: allowed_commands, idle_regex, ignore_prefixes, pending_ttl_minutes, recheck_seconds, tail_lines"
+      },
+      {
+        "path": "config/frontmatter_gate.json",
+        "purpose": "utils/frontmatter_gate.py. brain_dirs: path prefixes (people/) or globs (brain/**) whose markdown must carry frontmatter. required_keys: keys every n..."
+      },
+      {
+        "path": "config/headercheck.json",
+        "purpose": "keys: allowed_pii, allowed_status, code_suffixes, dir_required_keys, dir_section, exclude_globs"
+      },
+      {
+        "path": "config/instinct-categories.json",
+        "purpose": "keys: Communication, Research, Scheduling, Shell, Task Management"
+      },
+      {
+        "path": "config/ledger-seeds.example.json",
+        "purpose": "Synthetic example items for utils/ledger.py seed. Copy and edit; seeds are opened once by seed_id."
+      },
+      {
+        "path": "config/ledger.json",
+        "purpose": "keys: default_src_from_env, git_timeout_s, legacy_actors, src_env, stamp_from, strict_evidence"
+      },
+      {
+        "path": "config/now.json",
+        "purpose": "keys: include_fleet_sessions, line_width, max_lines, max_needs, out, status_dir"
+      },
+      {
+        "path": "config/operator-programs.txt",
+        "purpose": "Programs the operator allows the kit to start when the program is chosen by the operator, not fixed in code."
+      },
+      {
+        "path": "config/placement.json",
+        "purpose": "keys: pinned_local, twins"
+      },
+      {
+        "path": "config/prompt-lint.json",
+        "purpose": "Overrides for utils/prompt_lint.py. paths.ignore: backticked paths that are not files in this repo (upstream repo paths, template examples). workflow..."
+      },
+      {
+        "path": "config/remote_compute.json",
+        "purpose": "keys: agent_cmd, backoff, bring_home_paths, home_dir, host, host_script"
+      },
+      {
+        "path": "config/remote_run.json",
+        "purpose": "keys: banner_patterns, connect_timeout_s, host, remote_tmp, retry_delay_s, retry_patterns"
+      },
+      {
+        "path": "config/remote_tabs.json",
+        "purpose": "keys: agent_cmd, backoff, host_alias, max_unknown_retries, session_prefix, tab_adapter"
+      },
+      {
+        "path": "config/retire.json",
+        "purpose": "keys: close_cmd, include_remote, mark_cmd, mid_conversation_min, proof_dir, protected"
+      },
+      {
+        "path": "config/reveal.json",
+        "purpose": "keys: default_bar, high_stakes_bar, kinds"
+      },
+      {
+        "path": "config/review-claims.json",
+        "purpose": "keys: _about, _forbidden_text_note, claims, forbidden_in_tree, forbidden_text, forbidden_text_exempt"
+      },
+      {
+        "path": "config/sandbox.json",
+        "purpose": "keys: agent_home_env, base, branch_prefix, link_paths, max_sandboxes, off_env"
+      },
+      {
+        "path": "config/say.json",
+        "purpose": "keys: allow_slash, brief_dir, fresh_seconds, list_cmd, log_path, own_session_env"
+      },
+      {
+        "path": "config/scheduled-agent.json",
+        "purpose": "Rules for hooks/scheduled_agent_gate.py. Active only when the launcher sets HARNESS_SCHEDULED_AGENT=<name>. An agent with no entry here may only read..."
+      },
+      {
+        "path": "config/session-done.json",
+        "purpose": "keys: human_words, remote_pull_cmd, remote_sessions, status_dir, tabs, types"
+      },
+      {
+        "path": "config/session-start.json",
+        "purpose": "Start-of-session phrases for hooks/session_start_checklist.py (case-insensitive prefix match)."
+      },
+      {
+        "path": "config/standing-orders.drive-to-done.json",
+        "purpose": "keys: orders"
+      },
+      {
+        "path": "config/standing-orders.example.json",
+        "purpose": "keys: orders"
+      },
+      {
+        "path": "config/surfaces.json",
+        "purpose": "keys: _example, surfaces"
+      },
+      {
+        "path": "config/sweep-sessions.json",
+        "purpose": "keys: busy_regex, cap, compacting_regex, control_names, hook_dir, hosts"
+      },
+      {
+        "path": "config/sweep.json",
+        "purpose": "keys: apply, host_limits, repos, timeouts_s"
+      },
+      {
+        "path": "config/tab-groups.json",
+        "purpose": "keys: adapter, app_name, device_overrides_path, groups, ignore_tokens, pin_first"
+      },
+      {
+        "path": "config/theme.json",
+        "purpose": "keys: agent_home_env, appearance_adapter, base_key, interval_seconds, theme_file, unset_env"
+      },
+      {
+        "path": "config/user.yaml.example",
+        "purpose": "Copy to config/user.yaml and replace every value with your own."
+      },
+      {
+        "path": "config/vg.json",
+        "purpose": "keys: code_dirs, doc_name, gates, test_pattern, timeouts_s"
+      },
+      {
+        "path": "config/watch.json",
+        "purpose": "EXAMPLE thresholds for utils/watch.py, in seconds or ticks. They are starting points, not recommendations: record a week of snapshots (.harness/watch..."
+      },
+      {
+        "path": "config/workspace_restore.json",
+        "purpose": "keys: commands, delay_s, exclude, load_limit, raised_delay_s, report_path"
+      }
+    ],
+    "Docs (docs)": [
+      {
+        "path": "docs/DEPENDENCIES.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/HARNESS-DETAILS.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/HOOK-RELAY.md",
+        "purpose": "Hook flight recorder and advisory relay"
+      },
+      {
+        "path": "docs/ORCHESTRATION.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/THREAT-MODEL.md",
+        "purpose": "Threat model summary"
+      },
+      {
+        "path": "docs/ask-relay.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/branch-home.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/day-tick.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/remote-compute.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/role-pins.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/sandbox.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/session-sweep.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/theme-follow.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "docs/workspace-restore.md",
+        "purpose": "- type/reference"
+      }
+    ],
+    "Entry points": [
+      {
+        "path": "install.py",
+        "purpose": "Install the starter harness into a project. Dry run by default; project scope only."
+      },
+      {
+        "path": "smoke.py",
+        "purpose": "Smoke-test an installed starter harness: do the enabled hooks block what they should?"
+      }
+    ],
+    "Gate tool lists": [
+      {
+        "path": "gate-tools.json",
+        "purpose": "Tool classes for hooks/outbound_gate.py and the other gates. Names are BARE tool names: the adapter (hooks/lib/event.py) strips @server/, tool::serve..."
+      }
+    ],
+    "Git hooks (hooks/git)": [
+      {
+        "path": "hooks/git/pre-commit",
+        "purpose": "git pre-commit hook: secret + contact-PII + pii-label scan of staged files, then the \"wired\" check."
+      }
+    ],
+    "Hook helpers (hooks/lib)": [
+      {
+        "path": "hooks/lib/approval.py",
+        "purpose": "Call-bound confirm tokens for the outbound gate."
+      },
+      {
+        "path": "hooks/lib/approve.py",
+        "purpose": "Approve the last send the outbound gate blocked, bound to that exact call."
+      },
+      {
+        "path": "hooks/lib/audit.py",
+        "purpose": "Hook flight recorder: one JSON line per hook run, so \"did the gate run?\" has an answer."
+      },
+      {
+        "path": "hooks/lib/budget.py",
+        "purpose": "Daily unit cap that fails closed."
+      },
+      {
+        "path": "hooks/lib/destinations.py",
+        "purpose": "Destination allowlist: a list of allowed channels and addresses, grouped under names."
+      },
+      {
+        "path": "hooks/lib/event.py",
+        "purpose": "Shared hook adapter for Kiro CLI 3.x hooks."
+      },
+      {
+        "path": "hooks/lib/hold.py",
+        "purpose": "HOLD file: a manual stop switch for every outbound send."
+      },
+      {
+        "path": "hooks/lib/integrity.py",
+        "purpose": "Gate self-protection: refuse when the gate's own code or config changed since install."
+      },
+      {
+        "path": "hooks/lib/launch.py",
+        "purpose": "Start a program the operator chose, only after it passes a fixed list or the operator's own allowlist file."
+      },
+      {
+        "path": "hooks/lib/relay.py",
+        "purpose": "Advisory relay: queue advice that an exit-0 tool hook printed, deliver it at the next prompt."
+      },
+      {
+        "path": "hooks/lib/scan.py",
+        "purpose": "Staged-file scanner shared by the commit gate (Kiro PreToolUse) and the git pre-commit hook."
+      },
+      {
+        "path": "hooks/lib/shellparse.py",
+        "purpose": "Best-effort shell command parsing for the commit and egress gates."
+      },
+      {
+        "path": "hooks/lib/switch.py",
+        "purpose": "Expiring lane switches: \"pause this lane for a while\", and it ends by itself."
+      }
+    ],
+    "Hooks (hooks)": [
+      {
+        "path": "hooks/auto_branch.py",
+        "purpose": "PreToolUse action: create a safety branch before the first write of a backlog run.",
+        "trigger": "PreToolUse, observer"
+      },
+      {
+        "path": "hooks/chat_dm_capture.py",
+        "purpose": "PostToolUse (optional chat module): remember group-DM channel ids the agent opens.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/chat_format_gate.py",
+        "purpose": "PreToolUse gate: formatting rules for chat posts.",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/chat_post_log.py",
+        "purpose": "PostToolUse (optional chat module): audit log of chat posts.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/commit_gate.py",
+        "purpose": "PreToolUse gate: scan staged files before the agent runs `git commit`.",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/continuation.py",
+        "purpose": "UserPromptSubmit: after a context compaction, remind the agent that a backlog run is live.",
+        "trigger": "UserPromptSubmit, observer"
+      },
+      {
+        "path": "hooks/continuity.py",
+        "purpose": "SessionStart / PreCompact / PostCompact: keep the open asks alive across a context compaction.",
+        "trigger": "PostCompact, observer"
+      },
+      {
+        "path": "hooks/date_check.py",
+        "purpose": "PreToolUse gate: a weekday named next to a date must be the right weekday.",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/draft_diff_capture.py",
+        "purpose": "PostToolUse: learn from how the human edited a machine draft before it was published.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/egress_gate.py",
+        "purpose": "PreToolUse gate (optional, OFF by default): block shell commands that push data off the machine.",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/instinct_check.py",
+        "purpose": "PreToolUse advisory: surface learned rules at the moment they apply.",
+        "trigger": "PreToolUse, observer"
+      },
+      {
+        "path": "hooks/notify.py",
+        "purpose": "Stop observer: desktop notification when a turn took longer than HARNESS_NOTIFY_AFTER_S (30).",
+        "trigger": "Stop, observer"
+      },
+      {
+        "path": "hooks/observe.py",
+        "purpose": "PostToolUse observer: the entry point of the learning loop.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/outbound_gate.py",
+        "purpose": "PreToolUse gate: draft-first for anything that leaves the machine.",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/prompt_capture.py",
+        "purpose": "UserPromptSubmit observer: keep the user's prompts for the learning loop.",
+        "trigger": "UserPromptSubmit, observer"
+      },
+      {
+        "path": "hooks/relay_prompt.py",
+        "purpose": "UserPromptSubmit and Stop observer: deliver advice that tool hooks queued (hooks/lib/relay.py).",
+        "trigger": "UserPromptSubmit, Stop, observer"
+      },
+      {
+        "path": "hooks/response_timer.py",
+        "purpose": "UserPromptSubmit observer: remember when this turn started (read by hooks/notify.py).",
+        "trigger": "UserPromptSubmit, observer"
+      },
+      {
+        "path": "hooks/retro_spawn.py",
+        "purpose": "SessionStart: inject the top learned rules and a one-line retro nudge.",
+        "trigger": "SessionStart, observer"
+      },
+      {
+        "path": "hooks/retro_stop.py",
+        "purpose": "Stop: feed the recursive-learning loop.",
+        "trigger": "Stop, observer"
+      },
+      {
+        "path": "hooks/scheduled_agent_gate.py",
+        "purpose": "PreToolUse gate for an UNATTENDED scheduled agent (cron, CI, a chat bot lane).",
+        "trigger": "PreToolUse, gate"
+      },
+      {
+        "path": "hooks/session_persist.py",
+        "purpose": "Stop: write tmp/session-recovery.json so the next session can resume quickly.",
+        "trigger": "Stop, observer"
+      },
+      {
+        "path": "hooks/session_stamp.py",
+        "purpose": "PostToolUse on file writes: stamp `session_id` and `host` into a markdown note's frontmatter.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/session_start.py",
+        "purpose": "SessionStart: credential status + brain freshness, injected into the new session's context.",
+        "trigger": "SessionStart, observer"
+      },
+      {
+        "path": "hooks/session_start_checklist.py",
+        "purpose": "UserPromptSubmit: on a start-of-session prompt, inject the list of stale data sources.",
+        "trigger": "UserPromptSubmit, observer"
+      },
+      {
+        "path": "hooks/session_title.py",
+        "purpose": "UserPromptSubmit (optional terminal module): set the terminal tab title from the prompt.",
+        "trigger": "UserPromptSubmit, observer"
+      },
+      {
+        "path": "hooks/source_health_stop.py",
+        "purpose": "Stop: warn (stderr) when brain/knowledgebases/source-health.md lists STALE or FAILED sources.",
+        "trigger": "Stop, observer"
+      },
+      {
+        "path": "hooks/terminal_status.py",
+        "purpose": "PostToolUse (optional terminal module): show agent state in the terminal tab.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/terminal_status_stop.py",
+        "purpose": "Stop (optional terminal module): set the terminal badge to \"idle\". See terminal_status.py.",
+        "trigger": "Stop, observer"
+      },
+      {
+        "path": "hooks/tz_annotation.py",
+        "purpose": "PostToolUse advisory (optional chat module): chat timestamps are UTC.",
+        "trigger": "PostToolUse, observer"
+      },
+      {
+        "path": "hooks/write_record.py",
+        "purpose": "PostToolUse on file-edit tools: record each TRACKED file this session wrote, warn at N dirty.",
+        "trigger": "PostToolUse, observer"
+      }
+    ],
+    "Learning loop (learning)": [
+      {
+        "path": "learning/compat.py",
+        "purpose": "Stand-ins for internal dependencies of the original loop."
+      },
+      {
+        "path": "learning/config.py",
+        "purpose": "Config loading and path resolution for the learning loop."
+      },
+      {
+        "path": "learning/consolidate.py",
+        "purpose": "Consolidate: propose merges of overlapping skills (proposal-only, never writes)."
+      },
+      {
+        "path": "learning/embed.py",
+        "purpose": "Text similarity for the learning loop."
+      },
+      {
+        "path": "learning/instincts.py",
+        "purpose": "Analyze: turn observations into confidence-scored instincts and stage candidates as pending."
+      },
+      {
+        "path": "learning/loop.py",
+        "purpose": "CLI for the learning loop. Run from the kit root (or set HARNESS_HOME)."
+      },
+      {
+        "path": "learning/observe.py",
+        "purpose": "Capture: append one observation per tool call or prompt to ``logs/observations.jsonl``."
+      },
+      {
+        "path": "learning/promote.py",
+        "purpose": "Promote: merit-gate pending candidates; write a rule only for candidates a human approved."
+      },
+      {
+        "path": "learning/recall.py",
+        "purpose": "Research recall: before gathering, retrieve what the brain already knows about a topic."
+      },
+      {
+        "path": "learning/review.py",
+        "purpose": "Review: cluster pending candidates and pre-classify each cluster against existing coverage."
+      },
+      {
+        "path": "learning/schema.py",
+        "purpose": "Canonical, lossless reader/writer for learned-rule files (``learned/*.md``)."
+      }
+    ],
+    "MCP placeholders (mcp)": [
+      {
+        "path": "mcp/placeholder-map.md",
+        "purpose": "MCP placeholder map"
+      }
+    ],
+    "Profiles (profiles)": [
+      {
+        "path": "profiles/assistant.json",
+        "purpose": "Personal work assistant: anything that leaves the machine is draft-first, weekdays next to dates are checked, factual claims go through a fact-check..."
+      },
+      {
+        "path": "profiles/coder.json",
+        "purpose": "Coding harness: staged files are scanned for secrets, contact PII and pii labels before every commit (agent and human), new code must be wired to a r..."
+      }
+    ],
+    "Prompts (prompts)": [
+      {
+        "path": "prompts/README.md",
+        "purpose": "- type/reference"
+      },
+      {
+        "path": "prompts/WORKFLOW_TEMPLATE.md",
+        "purpose": "- type/template"
+      },
+      {
+        "path": "prompts/as.md",
+        "purpose": "acronym: AS"
+      },
+      {
+        "path": "prompts/at.md",
+        "purpose": "acronym: AT"
+      },
+      {
+        "path": "prompts/ba.md",
+        "purpose": "acronym: BA"
+      },
+      {
+        "path": "prompts/bs.md",
+        "purpose": "acronym: BS"
+      },
+      {
+        "path": "prompts/cc.md",
+        "purpose": "acronym: CC"
+      },
+      {
+        "path": "prompts/cr.md",
+        "purpose": "acronym: CR"
+      },
+      {
+        "path": "prompts/crucible.md",
+        "purpose": "acronym: crucible"
+      },
+      {
+        "path": "prompts/de.md",
+        "purpose": "acronym: DE"
+      },
+      {
+        "path": "prompts/dp.md",
+        "purpose": "acronym: DP"
+      },
+      {
+        "path": "prompts/dr.md",
+        "purpose": "acronym: DR"
+      },
+      {
+        "path": "prompts/dv.md",
+        "purpose": "acronym: DV"
+      },
+      {
+        "path": "prompts/eos.md",
+        "purpose": "acronym: EOS"
+      },
+      {
+        "path": "prompts/exp.md",
+        "purpose": "acronym: EXP"
+      },
+      {
+        "path": "prompts/fa.md",
+        "purpose": "acronym: FA"
+      },
+      {
+        "path": "prompts/ga.md",
+        "purpose": "acronym: GA"
+      },
+      {
+        "path": "prompts/ge.md",
+        "purpose": "acronym: GE"
+      },
+      {
+        "path": "prompts/ho.md",
+        "purpose": "acronym: HO"
+      },
+      {
+        "path": "prompts/ks.md",
+        "purpose": "acronym: KS"
+      },
+      {
+        "path": "prompts/mp.md",
+        "purpose": "acronym: MP"
+      },
+      {
+        "path": "prompts/np.md",
+        "purpose": "acronym: NP"
+      },
+      {
+        "path": "prompts/pi.md",
+        "purpose": "acronym: PI"
+      },
+      {
+        "path": "prompts/pii.md",
+        "purpose": "acronym: PII"
+      },
+      {
+        "path": "prompts/po.md",
+        "purpose": "acronym: PO"
+      },
+      {
+        "path": "prompts/qg.md",
+        "purpose": "acronym: QG"
+      },
+      {
+        "path": "prompts/qr.md",
+        "purpose": "acronym: QR"
+      },
+      {
+        "path": "prompts/qrl.md",
+        "purpose": "acronym: QRL"
+      },
+      {
+        "path": "prompts/rc.md",
+        "purpose": "acronym: RCU"
+      },
+      {
+        "path": "prompts/rca.md",
+        "purpose": "acronym: RCA"
+      },
+      {
+        "path": "prompts/re.md",
+        "purpose": "acronym: RE"
+      },
+      {
+        "path": "prompts/rs.md",
+        "purpose": "acronym: RS"
+      },
+      {
+        "path": "prompts/rw.md",
+        "purpose": "acronym: RW"
+      },
+      {
+        "path": "prompts/sd.md",
+        "purpose": "- type/config"
+      },
+      {
+        "path": "prompts/sk.md",
+        "purpose": "acronym: SK"
+      },
+      {
+        "path": "prompts/sl.md",
+        "purpose": "acronym: sl"
+      },
+      {
+        "path": "prompts/sos.md",
+        "purpose": "acronym: SOS"
+      },
+      {
+        "path": "prompts/su.md",
+        "purpose": "acronym: SU"
+      },
+      {
+        "path": "prompts/tc.md",
+        "purpose": "acronym: TC"
+      },
+      {
+        "path": "prompts/td.md",
+        "purpose": "acronym: TD"
+      },
+      {
+        "path": "prompts/thm.md",
+        "purpose": "acronym: THM"
+      },
+      {
+        "path": "prompts/ti.md",
+        "purpose": "acronym: TI"
+      },
+      {
+        "path": "prompts/tr.md",
+        "purpose": "acronym: TR"
+      },
+      {
+        "path": "prompts/war.md",
+        "purpose": "acronym: WAR"
+      },
+      {
+        "path": "prompts/xd.md",
+        "purpose": "acronym: XD"
+      }
+    ],
+    "Scripts (scripts)": [
+      {
+        "path": "scripts/README.md",
+        "purpose": "Shell and Python helper scripts for tmux jobs, test runs, theme following and threat-model commands"
+      },
+      {
+        "path": "scripts/remote_compute.sh",
+        "purpose": "remote_compute.sh - host side of utils/remote_compute.py: start a detached job and run it."
+      },
+      {
+        "path": "scripts/remote_tmux.sh",
+        "purpose": "remote_tmux.sh - run long jobs in detached tmux sessions on the machine that owns the tmux."
+      },
+      {
+        "path": "scripts/run-tests.sh",
+        "purpose": "run-tests.sh: run pytest so it can never hang an agent session."
+      },
+      {
+        "path": "scripts/theme_follow.py",
+        "purpose": "Theme follow: mirror the OS light/dark setting into a running agent TUI's live theme file."
+      },
+      {
+        "path": "scripts/thm",
+        "purpose": "thm: run the harness threat-modeling commands from any directory."
+      }
+    ],
+    "Skills (.kiro/skills)": [
+      {
+        "name": "accessibility-review",
+        "path": ".kiro/skills/accessibility-review/SKILL.md",
+        "purpose": "Accessibility, plain-language, and inclusive-language review. Use when: ''accessibility review'', ''a11y check'', ''plain language'', ''inclusive lan..."
+      },
+      {
+        "name": "anomaly-detection",
+        "path": ".kiro/skills/anomaly-detection/SKILL.md",
+        "purpose": "Find unusual/outlier records in a dataset or corpus. Use when: ''find anomalies'', ''detect outliers'', ''what''s unusual here'', or as ptolemy''s @d..."
+      },
+      {
+        "name": "audience-advocate",
+        "path": ".kiro/skills/audience-advocate/SKILL.md",
+        "purpose": "Read content as its actual recipient and score whether their questions are answered. Use when: ''audience review'', ''read this as the customer'', ''..."
+      },
+      {
+        "name": "backlog-bash",
+        "path": ".kiro/skills/backlog-bash/SKILL.md",
+        "purpose": "Execute backlog items iteratively. Use when: ''BB'', ''backlog bash'', ''knock out the backlog''. Rank, execute, commit, loop."
+      },
+      {
+        "name": "backlog-refresh",
+        "path": ".kiro/skills/backlog-refresh/SKILL.md",
+        "purpose": "Refresh the backlog from every source. Use when: ''BR'', ''backlog refresh'', ''sync backlog'', ''what''s in the backlog''. Pulls from the brain back..."
+      },
+      {
+        "name": "blog-process",
+        "path": ".kiro/skills/blog-process/SKILL.md",
+        "purpose": "Blog post from idea to publish. Use when: ''BL'', ''blog'', ''write a blog'', ''blog post'', ''start blogging''. Outline approval, draft with marked..."
+      },
+      {
+        "name": "bounded-test-runs",
+        "path": ".kiro/skills/bounded-test-runs/SKILL.md",
+        "purpose": "Run test suites so they can never hang an agent session. Use BEFORE running any full test suite or any command that may take more than a minute: ''ru..."
+      },
+      {
+        "name": "calendar-scheduling",
+        "path": ".kiro/skills/calendar-scheduling/SKILL.md",
+        "purpose": "Schedule and manage meetings through a calendar connector: find times, check free/busy, book rooms, create/update/cancel meetings, recurring series,..."
+      },
+      {
+        "name": "channel-agent",
+        "path": ".kiro/skills/channel-agent/SKILL.md",
+        "purpose": "Run a scheduled agent that lives in one team chat channel: answers mentions, reviews merge requests, files and tidies issues, and debates designs wit..."
+      },
+      {
+        "name": "chat-compose",
+        "path": ".kiro/skills/chat-compose/SKILL.md",
+        "purpose": "Compose structured chat post. Use when: ''SC'', ''chat compose''. Structured chat posts with formatting."
+      },
+      {
+        "name": "chrome-automation",
+        "path": ".kiro/skills/chrome-automation/SKILL.md",
+        "purpose": "Control Chrome browser via DevTools MCP for authenticated web scraping and form filling. Use when: navigating SSO-gated web apps (internal portals, e..."
+      },
+      {
+        "name": "code-review",
+        "path": ".kiro/skills/code-review/SKILL.md",
+        "purpose": "Evidence-first code review of a merge request, in absolute detail: deterministic facts first (scripts/cr_facts.py), then lens-by-lens review of every..."
+      },
+      {
+        "name": "coding-reference",
+        "path": ".kiro/skills/coding-reference/SKILL.md",
+        "purpose": "Detailed coding, deployment, and development-workflow reference. Use when: writing Python code, structuring a project, deploying AWS resources, const..."
+      },
+      {
+        "name": "communication-gate",
+        "path": ".kiro/skills/communication-gate/SKILL.md",
+        "purpose": "Two-stage quality gate for outbound communications. Use when: ''CG'', ''QG'', ''comm check'', ''pre-send'', ''review email'', ''check this before sen..."
+      },
+      {
+        "name": "compact-protocol",
+        "path": ".kiro/skills/compact-protocol/SKILL.md",
+        "purpose": "The pre-compaction handoff ritual, codified so it never has to be retyped. Use when: ''compact'', ''CL'', ''compact protocol'', ''compact loop'', ''l..."
+      },
+      {
+        "name": "context-checkpoint",
+        "path": ".kiro/skills/context-checkpoint/SKILL.md",
+        "purpose": "Save context checkpoint for session continuity. Use when: ''CC'', ''checkpoint'', ''context checkpoint''. Captures pulse state, key IDs, brain sync s..."
+      },
+      {
+        "name": "copyedit",
+        "path": ".kiro/skills/copyedit/SKILL.md",
+        "purpose": "Independent line-editing pass. Use when: ''copyedit'', ''line edit'', ''tighten this'', ''edit this prose'', or as the aristarchus stage in the Polis..."
+      },
+      {
+        "name": "corpus-analysis",
+        "path": ".kiro/skills/corpus-analysis/SKILL.md",
+        "purpose": "Deep end-to-end analysis of a data corpus, especially a folder of unstructured documents (Word/PDF/text). Use when: ''DCA'', ''analyze this corpus'',..."
+      },
+      {
+        "name": "creative-forge",
+        "path": ".kiro/skills/creative-forge/SKILL.md",
+        "purpose": "Creative production pipeline for original content. Use when: ''forge'', ''create together'', ''creative pipeline'', ''build content''. Agents collabo..."
+      },
+      {
+        "name": "data-analysis",
+        "path": ".kiro/skills/data-analysis/SKILL.md",
+        "purpose": "Derive insight from cleaned data: descriptive stats, group breakdowns, classification/tagging, and correlation/time-series analysis. Use when: ''anal..."
+      },
+      {
+        "name": "data-cleaning",
+        "path": ".kiro/skills/data-cleaning/SKILL.md",
+        "purpose": "Clean and wrangle a dataset or extracted corpus into a tidy, analyzable shape. Use when: ''clean this data'', ''wrangle'', ''tidy the data'', ''data..."
+      },
+      {
+        "name": "data-presentation",
+        "path": ".kiro/skills/data-presentation/SKILL.md",
+        "purpose": "Visualize and present analytical findings for a decision-making audience. Use when: ''present the findings'', ''visualize this'', ''build the data re..."
+      },
+      {
+        "name": "data-profiling",
+        "path": ".kiro/skills/data-profiling/SKILL.md",
+        "purpose": "Profile a dataset or document corpus before analysis. Use when: ''profile this data'', ''what''s in this corpus'', ''data profiling'', or as ptolemy'..."
+      },
+      {
+        "name": "desktop-research",
+        "path": ".kiro/skills/desktop-research/SKILL.md",
+        "purpose": "Deep multi-source research through a local RAG/research assistant exposed as an MCP. Use when: ''research'', ''deep dive'', ''investigate'', ''what d..."
+      },
+      {
+        "name": "disk-cleanup",
+        "path": ".kiro/skills/disk-cleanup/SKILL.md",
+        "purpose": "Unified disk health + cleanup system. Use when: ''DC'', ''disk cleanup'', ''clean disk'', ''free space'', ''disk pressure'', ''archive to S3'', ''rec..."
+      },
+      {
+        "name": "drive-to-done",
+        "path": ".kiro/skills/drive-to-done/SKILL.md",
+        "purpose": "Carry every request that outlasts the current turn to one truthful final state: DONE (with proof), PARKED (with why, the next step and a date), or BL..."
+      },
+      {
+        "name": "end-of-session",
+        "path": ".kiro/skills/end-of-session/SKILL.md",
+        "purpose": "End of session wrap-up. Use when: ''EOS'', ''end session'', ''wrap up'', ''snapshot''. Writes the session note, commits your own files after a yes, r..."
+      },
+      {
+        "name": "experiment-design",
+        "path": ".kiro/skills/experiment-design/SKILL.md",
+        "purpose": "Design and execute rigorous controlled experiments. Use when: ''XD'', ''experiment design'', ''design experiment'', ''benchmark design'', ''rigorous..."
+      },
+      {
+        "name": "git-history-purge",
+        "path": ".kiro/skills/git-history-purge/SKILL.md",
+        "purpose": "Safely remove a committed secret/PII from the harness git history. Use when: ''GHP'', ''purge git history'', ''scrub the leak from history'', ''remov..."
+      },
+      {
+        "name": "ieee-citations",
+        "path": ".kiro/skills/ieee-citations/SKILL.md",
+        "purpose": "Add IEEE-style inline references to any harness document and enforce that every assertion is referenced. Use when: ''cite this'', ''add references'',..."
+      },
+      {
+        "name": "image-analysis",
+        "path": ".kiro/skills/image-analysis/SKILL.md",
+        "purpose": "Analyze images with a prompt via Bedrock vision models. Use when: you need to LOOK at an image and answer a question about it. Slide/deck visual QA,..."
+      },
+      {
+        "name": "inbox-triage",
+        "path": ".kiro/skills/inbox-triage/SKILL.md",
+        "purpose": "Triage incoming communications. Use when: ''IT'', ''inbox triage'', ''triage email'', ''CE'', ''comm triage''. Scans email folders, the docs store, c..."
+      },
+      {
+        "name": "kc-app-builder",
+        "path": ".kiro/skills/kc-app-builder/SKILL.md",
+        "purpose": "Build, deploy, refine, improve, and evaluate a Kiro Crew (KC) app. Use when: ''build a KC app'', ''new KC app'', ''deploy the app to both gateways'',..."
+      },
+      {
+        "name": "kc-knowledge-ingest",
+        "path": ".kiro/skills/kc-knowledge-ingest/SKILL.md",
+        "purpose": "Ingest the harness brain into Kiro Crew''s native Knowledge Library (graph + FTS5 + vector) and keep it correct. Use when: ''ingest the brain into KC..."
+      },
+      {
+        "name": "learn",
+        "path": ".kiro/skills/learn/SKILL.md",
+        "purpose": "Extract learning patterns from observations. Use when: ''LN'', ''learn'', ''what did I learn''. Analyze observations, update instincts."
+      },
+      {
+        "name": "learning-triage",
+        "path": ".kiro/skills/learning-triage/SKILL.md",
+        "purpose": "Triage learning discoveries. Use when: ''LT'', ''learning triage''. Route to the harness backlog or the scheduler's inbox."
+      },
+      {
+        "name": "meeting-prep",
+        "path": ".kiro/skills/meeting-prep/SKILL.md",
+        "purpose": "Prepare for a meeting. Use when: ''prep for meeting'', ''meeting prep'', ''MP'', ''prep for [name]''. Searches brain, people cards, OneNote, the docs..."
+      },
+      {
+        "name": "morning-briefing",
+        "path": ".kiro/skills/morning-briefing/SKILL.md",
+        "purpose": "Start of session briefing. Use when: ''SOS'', ''good morning'', ''start session'', ''where were we''. Picks up the last handoff, checks sources, read..."
+      },
+      {
+        "name": "narrative-writing",
+        "path": ".kiro/skills/narrative-writing/SKILL.md",
+        "purpose": "Write and review narrative documents: one-pagers, six-page narratives, PR/FAQs (Working Backwards), design docs and blog posts. Use when: ''narrative..."
+      },
+      {
+        "name": "polish-loop",
+        "path": ".kiro/skills/polish-loop/SKILL.md",
+        "purpose": "Iterative, dynamically-composed, scored review+fix loop. Use when: ''PL'', ''polish loop'', ''polish this'', ''review loop'', ''refine this'', ''refi..."
+      },
+      {
+        "name": "present-ready",
+        "path": ".kiro/skills/present-ready/SKILL.md",
+        "purpose": "Ready-gate + dual-publish an existing HTML deck. Use when: ''PRDY'', ''ship-check this deck'', ''is this deck ready'', ''ready-gate'', ''take this de..."
+      },
+      {
+        "name": "presentation-builder",
+        "path": ".kiro/skills/presentation-builder/SKILL.md",
+        "purpose": "Build a slide deck. Use when: ''PP'', ''build a deck'', ''create slides'', ''make a presentation''. Brief, outline with an approval gate, build as Po..."
+      },
+      {
+        "name": "presentation-visuals",
+        "path": ".kiro/skills/presentation-visuals/SKILL.md",
+        "purpose": "Design system + animation primitives for HTML decks and web reports. Use when: building or enhancing an HTML slide deck / web report, ''presentation..."
+      },
+      {
+        "name": "private-source-research",
+        "path": ".kiro/skills/private-source-research/SKILL.md",
+        "purpose": "Reach private (login-only) sources for the Research Loop: your org''s wiki, docs store, Q&A assistant and SSO-gated web apps. Use when: ''internal re..."
+      },
+      {
+        "name": "project-startup",
+        "path": ".kiro/skills/project-startup/SKILL.md",
+        "purpose": "Create new project from scratch. Use when: ''NPS'', ''new project'', ''start project''. 11-step automated creation."
+      },
+      {
+        "name": "quick-refresh",
+        "path": ".kiro/skills/quick-refresh/SKILL.md",
+        "purpose": "Mid-day task refresh. Use when: ''QR'', ''quick refresh'', ''refresh tasks''. Scans mail, chat and the tracker for new asks since the last check and..."
+      },
+      {
+        "name": "remote-port",
+        "path": ".kiro/skills/remote-port/SKILL.md",
+        "purpose": "Port the CURRENT agent session (a Kiro Crew dashboard chat or a kiro-cli chat) to a remote dev box so the conversation continues there with full cont..."
+      },
+      {
+        "name": "research-loop",
+        "path": ".kiro/skills/research-loop/SKILL.md",
+        "purpose": "First-class agentic research. Use when: ''RL'', ''research loop'', ''run the loop'', ''deep research it'', ''research this properly''. Plan->gather(e..."
+      },
+      {
+        "name": "retro-engineering-review",
+        "path": ".kiro/skills/retro-engineering-review/SKILL.md",
+        "purpose": "Deep engineering review of retro candidates before growth into the running system. Use when: ''retro'', ''retro review'', ''run retro'', ''RE-ENG'',..."
+      },
+      {
+        "name": "review-conclave",
+        "path": ".kiro/skills/review-conclave/SKILL.md",
+        "purpose": "Assemble the review conclave to challenge, fact-check, and gate a document or design. Use when: ''RC'', ''review conclave'', ''technical review'', ''..."
+      },
+      {
+        "name": "run-remote",
+        "path": ".kiro/skills/run-remote/SKILL.md",
+        "purpose": "Delegate a task to an always-on remote agent host (for example Kiro Crew on a dev box) and verify it actually completed. Use when: ''run this remotel..."
+      },
+      {
+        "name": "sagemaker-open-weights",
+        "path": ".kiro/skills/sagemaker-open-weights/SKILL.md",
+        "purpose": "Deploy and talk about hosting open-weights / Hugging Face LLMs (Llama, Qwen, Mistral, gpt-oss, GLM, Kimi) on Amazon SageMaker AI real-time endpoints...."
+      },
+      {
+        "name": "secure-endpoint-audit",
+        "path": ".kiro/skills/secure-endpoint-audit/SKILL.md",
+        "purpose": "Design endpoints secure-by-default and audit the account for unauthenticated public exposure. Use when: ''SEA'', ''secure endpoint audit'', ''securit..."
+      },
+      {
+        "name": "session-resume",
+        "path": ".kiro/skills/session-resume/SKILL.md",
+        "purpose": "Resume a PREVIOUS Kiro session by its id in a fresh tab: find it (v2 + V3/KAS layouts), name this tab after it, read its handoff/start prompt and pla..."
+      },
+      {
+        "name": "skill-designer",
+        "path": ".kiro/skills/skill-designer/SKILL.md",
+        "purpose": "Design enriched skill specs from workflow analysis. Use when: ''SD'', ''design skill'', ''create skill spec'', ''enrich skill''. Reads workflow, extr..."
+      },
+      {
+        "name": "sso-refresh",
+        "path": ".kiro/skills/sso-refresh/SKILL.md",
+        "purpose": "Refresh an interactive SSO session (and the AWS credentials that depend on it) with one word: `auth`. Use when the user says ''auth'', ''authenticate..."
+      },
+      {
+        "name": "sticky-notes",
+        "path": ".kiro/skills/sticky-notes/SKILL.md",
+        "purpose": "Zero-friction thought capture. Use when: ''sticky:'', ''S:'', ''jot:'', ''stick that'', ''note that down'', ''pin that'', ''quick note:'', ''stickies..."
+      },
+      {
+        "name": "storytelling",
+        "path": ".kiro/skills/storytelling/SKILL.md",
+        "purpose": "Narrative craft review. Use when: ''storytelling'', ''narrative review'', ''does this story land'', ''review the arc'', or as the orpheus stage in th..."
+      },
+      {
+        "name": "sync-brain",
+        "path": ".kiro/skills/sync-brain/SKILL.md",
+        "purpose": "Refresh the brain''s pulse notes from your connected sources. Use when: ''SB'', ''sync brain'', ''refresh pulses''. Reads calendar, mail, chat, tasks..."
+      },
+      {
+        "name": "system-audit",
+        "path": ".kiro/skills/system-audit/SKILL.md",
+        "purpose": "Deep system health check. Use when: ''SA'', ''system audit'', ''health check deep''. 7-category audit."
+      },
+      {
+        "name": "task-tracker-process",
+        "path": ".kiro/skills/task-tracker-process/SKILL.md",
+        "purpose": "the task tracker task management standards. Use when: ''AP'', ''task-tracker process''. Task creation standards, health checks."
+      },
+      {
+        "name": "task-tracker-sync",
+        "path": ".kiro/skills/task-tracker-sync/SKILL.md",
+        "purpose": "the task tracker bidirectional sync. Use when: ''AS'', ''task-tracker sync''. Field mapping, sync rules."
+      },
+      {
+        "name": "task-verify",
+        "path": ".kiro/skills/task-verify/SKILL.md",
+        "purpose": "Verify task completion evidence. Use when: ''TV'', ''task verify''. Cross-reference against chat, email, git."
+      },
+      {
+        "name": "threat-modeling",
+        "path": ".kiro/skills/threat-modeling/SKILL.md",
+        "purpose": "Threat model a system, prototype or agentic/LLM app from any repo. Use when: ''THM'', ''threat model this'', ''threat model'', ''run a threat model''..."
+      },
+      {
+        "name": "tooling-guide",
+        "path": ".kiro/skills/tooling-guide/SKILL.md",
+        "purpose": "Reference for choosing tools and connectors: which MCP to use for which question, an optional local MCP host (one proxy per server, health, refresh),..."
+      },
+      {
+        "name": "tools-chat",
+        "path": ".kiro/skills/tools-chat/SKILL.md",
+        "purpose": "chat messaging tools. Use when: posting, searching, reacting, uploading files, or managing chat channels."
+      },
+      {
+        "name": "tools-docs-store",
+        "path": ".kiro/skills/tools-docs-store/SKILL.md",
+        "purpose": "the docs store document tools. Use when: searching, reading, or writing files on the docs store team or personal sites."
+      },
+      {
+        "name": "tools-mail-calendar",
+        "path": ".kiro/skills/tools-mail-calendar/SKILL.md",
+        "purpose": "mail email and calendar tools. Use when: reading, drafting, searching email, or viewing calendar."
+      },
+      {
+        "name": "triumvirate",
+        "path": ".kiro/skills/triumvirate/SKILL.md",
+        "purpose": "Three-stage judgment pass for revising an existing draft: fact-check (aletheia), impact and strategy review (chiron), executive gate (themis). Use wh..."
+      },
+      {
+        "name": "upstream-patches",
+        "path": ".kiro/skills/upstream-patches/SKILL.md",
+        "purpose": "Maintain and apply the harness''s local Kiro Crew (KC) patches. The harness is the golden source (patches/kiro-crew/series/ + series.yaml); the KC ch..."
+      },
+      {
+        "name": "verification-gate",
+        "path": ".kiro/skills/verification-gate/SKILL.md",
+        "purpose": "Post-build verification ladder. Use when: ''VG'', ''VC'', ''verify complete'', ''completion process'', ''are we done'', ''run the gates'', ''pre-flig..."
+      },
+      {
+        "name": "visual-review",
+        "path": ".kiro/skills/visual-review/SKILL.md",
+        "purpose": "Visual and data-visualization review. Use when: ''visual review'', ''review the deck visuals'', ''is this slide too busy'', ''chart review'', or as t..."
+      },
+      {
+        "name": "web-discovery",
+        "path": ".kiro/skills/web-discovery/SKILL.md",
+        "purpose": "External web discovery. Use when: ''WD'', ''web discovery''. Search external sources for relevant developments."
+      },
+      {
+        "name": "web-report",
+        "path": ".kiro/skills/web-report/SKILL.md",
+        "purpose": "Build a reusable, themed HTML web report from markdown. Use when: ''WEBR'', ''web report'', ''build a web report'', ''generate an HTML report'', ''tu..."
+      },
+      {
+        "name": "week-close-sweep",
+        "path": ".kiro/skills/week-close-sweep/SKILL.md",
+        "purpose": "End-of-week sweep that proves the week is closed: every configured repo committed and pushed to every remote, host pressure, and what could not be ch..."
+      },
+      {
+        "name": "weekly-planning",
+        "path": ".kiro/skills/weekly-planning/SKILL.md",
+        "purpose": "Monday weekly planning. Use when: ''WP'', ''weekly planning''. Monday cadence, the task tracker review."
+      },
+      {
+        "name": "weekly-report",
+        "path": ".kiro/skills/weekly-report/SKILL.md",
+        "purpose": "Generate the evidence-backed weekly report. Use when: ''weekly report'', ''WR'', ''friday report''. Mandatory sourcing stage with a coverage ledger,..."
+      },
+      {
+        "name": "workspace",
+        "path": ".kiro/skills/workspace/SKILL.md",
+        "purpose": "Work on a project ''meta'', check out other branches, review/merge-trial a feature branch, prototype an extension, or run maintenance (PII purge, his..."
+      }
+    ],
+    "Steering (.kiro/steering)": [
+      {
+        "path": ".kiro/steering/brain.md",
+        "purpose": "inclusion: always"
+      },
+      {
+        "path": ".kiro/steering/communication.md",
+        "purpose": "inclusion: always"
+      },
+      {
+        "path": ".kiro/steering/core-rules.md",
+        "purpose": "inclusion: always"
+      },
+      {
+        "path": ".kiro/steering/review-before-reveal.md",
+        "purpose": "inclusion: always"
+      }
+    ],
+    "Tests (tests)": [
+      {
+        "path": "tests/test_answer_pipeline.py",
+        "purpose": "Tests for utils/assistant/answer_pipeline.py: the optional deep-answer path, off by default."
+      },
+      {
+        "path": "tests/test_argv_guard.py",
+        "purpose": "Tests for utils/argv_guard.py: which programs may be started and which are refused."
+      },
+      {
+        "path": "tests/test_ask_relay.py",
+        "purpose": "Tests for utils/ask_relay.py: worker outbox, control-side polling over (faked) ssh, doorbells, answers."
+      },
+      {
+        "path": "tests/test_asks.py",
+        "purpose": "Tests for utils/asks.py (temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_assistant_common.py",
+        "purpose": "Tests for utils/assistant/assistant_common.py and config/assistant.json."
+      },
+      {
+        "path": "tests/test_audit_relay.py",
+        "purpose": "Tests for the hook flight recorder (hooks/lib/audit.py), the advisory relay (hooks/lib/relay.py), hooks/relay_prompt.py and the event.py wiring."
+      },
+      {
+        "path": "tests/test_blocked_log_modes_round10.py",
+        "purpose": "Round 10 regression test: the blocked-send log and a new logs/ directory are owner-only."
+      },
+      {
+        "path": "tests/test_brain_and_learning.py",
+        "purpose": "Tests for the brain, brain_search and the learning loop (stdlib + pytest only)."
+      },
+      {
+        "path": "tests/test_branch_home.py",
+        "purpose": "Tests for utils/branch_home.py (real git on temp repos, a fake forge, a local stand-in for the remote script run)."
+      },
+      {
+        "path": "tests/test_capability_probe.py",
+        "purpose": "Tests for utils/assistant/capability_probe.py: read probes, write refusal probes, digest line, breaker feed."
+      },
+      {
+        "path": "tests/test_chat_adapter.py",
+        "purpose": "Tests for utils/assistant/chat_adapter.py: the four-method adapter, the fake and the guarded loader."
+      },
+      {
+        "path": "tests/test_claim_check.py",
+        "purpose": "Tests for utils/claim_check.py: claims about push, commit, create and merge verified against a temp git repo."
+      },
+      {
+        "path": "tests/test_compact_gate.py",
+        "purpose": "Tests for utils/compact_gate.py: the fixed checklist before a compaction or a tab close."
+      },
+      {
+        "path": "tests/test_confirm.py",
+        "purpose": "Tests for utils/confirm.py (temp dirs, injected clock and runner, synthetic data only)."
+      },
+      {
+        "path": "tests/test_continuity.py",
+        "purpose": "Tests for hooks/continuity.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_controls.py",
+        "purpose": "Tests for utils/controls.py (factory / assistant / everything) and the factory group in the scheduled-agent gate."
+      },
+      {
+        "path": "tests/test_ctx_guard.py",
+        "purpose": "Tests for utils/ctx_guard.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_ctx_sweep.py",
+        "purpose": "Tests for utils/ctx_sweep.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_day_digest.py",
+        "purpose": "Tests for utils/day_digest.py: needs-you versus FYI separation and named causes."
+      },
+      {
+        "path": "tests/test_day_tick.py",
+        "purpose": "Tests for utils/day_tick.py: off switches, slots, receipts, locks, per-host files, rotation, shadow mode, timeouts."
+      },
+      {
+        "path": "tests/test_day_tick_deltas.py",
+        "purpose": "Tests for the day_tick.py additions: weekend override and nudge kinds with graduation."
+      },
+      {
+        "path": "tests/test_delegations.py",
+        "purpose": "Tests for utils/delegations.py (temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_done_check.py",
+        "purpose": "Tests for utils/done_check.py (including its --hook mode) and the ledger session and park additions."
+      },
+      {
+        "path": "tests/test_done_review.py",
+        "purpose": "Tests for utils/done_review.py (fake sources, temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_egress_gate_round10.py",
+        "purpose": "Round 10 regression tests: proxy arguments and sftp in the optional egress gate."
+      },
+      {
+        "path": "tests/test_evidence_check.py",
+        "purpose": "Tests for utils/assistant/evidence_check.py: unseen links and paths are stripped or the draft is held."
+      },
+      {
+        "path": "tests/test_frontmatter_gate.py",
+        "purpose": "Tests for utils/frontmatter_gate.py: each rule, licence comments, exemptions, staged mode, config, exit codes."
+      },
+      {
+        "path": "tests/test_gate_hardening.py",
+        "purpose": "Gate-level regression tests for the A2 review: wrapper unwrapping and tool-name whitespace."
+      },
+      {
+        "path": "tests/test_gate_tools_round10.py",
+        "purpose": "Round 10 regression tests: unlisted MCP tools whose NAME looks like an upload/push/export fail closed."
+      },
+      {
+        "path": "tests/test_headercheck.py",
+        "purpose": "Tests for utils/headercheck.py: file headers, directory READMEs, baseline, staged mode, opt-out."
+      },
+      {
+        "path": "tests/test_hooks_contract.py",
+        "purpose": "Contract tests for the kit's hooks (pytest, stdlib only)."
+      },
+      {
+        "path": "tests/test_install.py",
+        "purpose": "Installer round trips: dry run writes nothing, re-run is a no-op, edits survive re-install + uninstall."
+      },
+      {
+        "path": "tests/test_inventory.py",
+        "purpose": "Tests for utils/inventory.py: the inventory lists every file in the listed sections and stays current."
+      },
+      {
+        "path": "tests/test_isolation.py",
+        "purpose": "Tests for utils/isolate.py (inbound isolation, threat T8) and the opt-in handoff envelope."
+      },
+      {
+        "path": "tests/test_kit_hygiene.py",
+        "purpose": "Hygiene checks on the kit tree itself: executable bits, a self-contained clone, no enterprise paths, install pins."
+      },
+      {
+        "path": "tests/test_launch.py",
+        "purpose": "Tests for hooks/lib/launch.py: which operator-chosen programs may start, and the refusals (fail closed)."
+      },
+      {
+        "path": "tests/test_ledger.py",
+        "purpose": "Tests for utils/ledger.py and utils/ledger_prompt.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_ledger_evidence.py",
+        "purpose": "Tests for the done-evidence upgrade of utils/ledger.py and utils/ledger_evidence.py (temp dirs, synthetic data)."
+      },
+      {
+        "path": "tests/test_ledger_src.py",
+        "purpose": "Tests for the ledger `src` default (spec 51 part C)."
+      },
+      {
+        "path": "tests/test_now.py",
+        "purpose": "Tests for utils/now.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_opencode_adapter.py",
+        "purpose": "OpenCode adapter: installer round trip, agent mapping, and the gate plugin's block/allow contract."
+      },
+      {
+        "path": "tests/test_orchestration.py",
+        "purpose": "Tests for the orchestration tools (remote_tmux.sh, placement, fleet, pull_work, drift_check, attention)."
+      },
+      {
+        "path": "tests/test_orphan_detector.py",
+        "purpose": "Tests for the refreshed parts of utils/orphan_detector.py: --changed-only, baseline split, prose cache."
+      },
+      {
+        "path": "tests/test_pair.py",
+        "purpose": "Tests for utils/pair.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_placement_pins.py",
+        "purpose": "Tests for role pins in utils/placement.py (spec 42)."
+      },
+      {
+        "path": "tests/test_probe_models_round10.py",
+        "purpose": "Round 10 regression tests: probe_models refuses to send the bearer key over plain http to a non-loopback host, and remote_run.spawn refuses a local s..."
+      },
+      {
+        "path": "tests/test_prompt_lint.py",
+        "purpose": "Tests for utils/prompt_lint.py (advisory prompt/skill/steering linter)."
+      },
+      {
+        "path": "tests/test_quality_utils.py",
+        "purpose": "Tests for the quality utilities in utils/ and scripts/thm (pytest, stdlib only, offline)."
+      },
+      {
+        "path": "tests/test_receipt.py",
+        "purpose": "Tests for utils/receipt.py: ok, degraded and not-executed, per-host files, retry, and the never-ok-when-blind rule."
+      },
+      {
+        "path": "tests/test_remote_compute.py",
+        "purpose": "Tests for utils/remote_compute.py (a local stand-in for ssh, a private tmux socket, temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_remote_run.py",
+        "purpose": "Tests for utils/remote_run.py (a local stand-in for ssh and scp that records every call; synthetic data only)."
+      },
+      {
+        "path": "tests/test_remote_tabs.py",
+        "purpose": "Tests for utils/remote_tabs.py (a fake ssh/tmux host, temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_replay.py",
+        "purpose": "Tests for utils/replay.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_research_contract.py",
+        "purpose": "Tests for utils/assistant/research_contract.py: budgets, question splitting, answer checks, call guard."
+      },
+      {
+        "path": "tests/test_research_gate.py",
+        "purpose": "Tests for utils/assistant/research_gate.py: the pre-tool gate for a headless research run."
+      },
+      {
+        "path": "tests/test_retire.py",
+        "purpose": "Tests for utils/retire.py (fake ports, temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_reveal_check.py",
+        "purpose": "Tests for utils/reveal_check.py: pass only when scored, current and above the bar."
+      },
+      {
+        "path": "tests/test_review_loop.py",
+        "purpose": "Tests for utils/assistant/review_loop.py: scored gate, one revise round, outbox on pass, never approves."
+      },
+      {
+        "path": "tests/test_review_preflight.py",
+        "purpose": "Preflight checks that a security review tends to find, run on every test run."
+      },
+      {
+        "path": "tests/test_safety_core.py",
+        "purpose": "Tests for the safety core: hold, destinations, outbox, budget, handoff, canary."
+      },
+      {
+        "path": "tests/test_sandbox.py",
+        "purpose": "Tests for utils/sandbox.py (spec 44): worktrees and scoped workspace trust, using real git in temp dirs."
+      },
+      {
+        "path": "tests/test_say.py",
+        "purpose": "Tests for utils/say.py (fake adapter, temp dirs, synthetic data only)."
+      },
+      {
+        "path": "tests/test_security_fixes.py",
+        "purpose": "Tests for the threat-model fixes (the threat model that ships with the blog)."
+      },
+      {
+        "path": "tests/test_session_git.py",
+        "purpose": "Tests for utils/commit_paths.py, utils/dirty_gate.py and hooks/write_record.py (temp repos only)."
+      },
+      {
+        "path": "tests/test_session_sweep.py",
+        "purpose": "Tests for utils/session_sweep.py: classes, drift, capped nudge plan, untrusted pane text, NOT CHECKED."
+      },
+      {
+        "path": "tests/test_slop_linter_rules.py",
+        "purpose": "Tests for the slop linter rules: the 30 examples of the behaviour spec plus CLI, event, density, user rules."
+      },
+      {
+        "path": "tests/test_source_breaker.py",
+        "purpose": "Tests for utils/assistant/source_breaker.py: per-source breaker, timeouts, fan-out and the skipped report."
+      },
+      {
+        "path": "tests/test_standing_orders.py",
+        "purpose": "Tests for utils/standing_orders.py (temp directories, synthetic data only)."
+      },
+      {
+        "path": "tests/test_sweep.py",
+        "purpose": "Tests for utils/sweep.py and utils/host_metrics.py (week-close sweep, NOT EXECUTED, host grading)."
+      },
+      {
+        "path": "tests/test_switch.py",
+        "purpose": "Tests for expiring lane switches (hooks/lib/switch.py) and their wired caller."
+      },
+      {
+        "path": "tests/test_tab_layout.py",
+        "purpose": "Tests for utils/tab_layout.py (spec 43), with a fake terminal adapter."
+      },
+      {
+        "path": "tests/test_theme_follow.py",
+        "purpose": "Tests for scripts/theme_follow.py (spec 45)."
+      },
+      {
+        "path": "tests/test_thread_follow.py",
+        "purpose": "Tests for utils/assistant/thread_follow.py: follow up to three linked threads, widen on back references."
+      },
+      {
+        "path": "tests/test_vg.py",
+        "purpose": "Tests for utils/vg.py: ordered gates, light and full mode, never ok when a gate did not run."
+      },
+      {
+        "path": "tests/test_watch.py",
+        "purpose": "Tests for utils/watch.py (fleet watch detectors) and its reading by utils/attention.py."
+      },
+      {
+        "path": "tests/test_wiring_verifier.py",
+        "purpose": "Tests for the refreshed parts of utils/wiring_verifier.py: workflow-invoked hooks, disabled-only hooks."
+      },
+      {
+        "path": "tests/test_workspace_restore.py",
+        "purpose": "Tests for utils/workspace_restore.py (a fake Ports object that records every call; synthetic data only)."
+      }
+    ],
+    "Tools (tools)": [
+      {
+        "path": "tools/brain_search.py",
+        "purpose": "Search the brain: stdlib-only BM25 over Markdown notes, JSON output."
+      }
+    ],
+    "Utilities (utils)": [
+      {
+        "path": "utils/argv_guard.py",
+        "purpose": "Start the commands that session tools run, from a fixed list of programs, with no shell."
+      },
+      {
+        "path": "utils/ask_relay.py",
+        "purpose": "Ask relay: a worker session on a remote host asks the control session, and the control host does the fetching."
+      },
+      {
+        "path": "utils/asks.py",
+        "purpose": "Asks inbox: collect what sessions need from the human, once."
+      },
+      {
+        "path": "utils/attention.py",
+        "purpose": "Attention digest: what needs a human first, from small per-session status files."
+      },
+      {
+        "path": "utils/branch_home.py",
+        "purpose": "Branch home: bring work done on a remote host home as a reviewed merge request, then deploy the merge back safely."
+      },
+      {
+        "path": "utils/canary.py",
+        "purpose": "Liveness canary: prove the outbound gate still blocks, by feeding it planted calls."
+      },
+      {
+        "path": "utils/citation_gate.py",
+        "purpose": "Citation existence gate for the Research Loop: every cited URL must resolve."
+      },
+      {
+        "path": "utils/claim_check.py",
+        "purpose": "Claim check: find 'pushed', 'committed', 'created' and 'merged' claims in a text and verify them against a git repo."
+      },
+      {
+        "path": "utils/commit_paths.py",
+        "purpose": "commit_paths: commit ONLY the named paths, through a temporary git index."
+      },
+      {
+        "path": "utils/compact_gate.py",
+        "purpose": "Compact gate: prove it is safe before a session compacts or its tab closes. Unknown is a fail."
+      },
+      {
+        "path": "utils/confirm.py",
+        "purpose": "Confirm: risk class by allowlist, and a typed confirm phrase bound to the exact row."
+      },
+      {
+        "path": "utils/controls.py",
+        "purpose": "Three plainly named controls: factory, assistant, everything. One CLI, one status table."
+      },
+      {
+        "path": "utils/ctx_guard.py",
+        "purpose": "Context-tier guard: turn a context percent into a tier and ONE advisory line per crossing."
+      },
+      {
+        "path": "utils/ctx_sweep.py",
+        "purpose": "ctx_sweep: pull the still-open work out of a session note or transcript, with no model."
+      },
+      {
+        "path": "utils/date_linter.py",
+        "purpose": "Date linter: catch day-of-week / date mismatches in outbound prose."
+      },
+      {
+        "path": "utils/day_digest.py",
+        "purpose": "Day digest renderer: only what waits on you goes under \"Needs you\"; everything else is FYI."
+      },
+      {
+        "path": "utils/day_tick.py",
+        "purpose": "Day tick: run the start-of-day and end-of-day steps on a schedule with no model calls."
+      },
+      {
+        "path": "utils/delegations.py",
+        "purpose": "Delegation receipts: know which requests nobody answered."
+      },
+      {
+        "path": "utils/dirty_gate.py",
+        "purpose": "dirty_gate: which tracked files did THIS session leave uncommitted, and park them safely."
+      },
+      {
+        "path": "utils/done_check.py",
+        "purpose": "Done check: list the open ledger items a session would abandon if it stopped now."
+      },
+      {
+        "path": "utils/done_review.py",
+        "purpose": "Done review: which live sessions look finished? Proposals only, never retires."
+      },
+      {
+        "path": "utils/drift_check.py",
+        "purpose": "Drift check: report whether deployed copies still match their golden source."
+      },
+      {
+        "path": "utils/fleet.py",
+        "purpose": "Fleet: drive many agent TUIs running in tmux on one machine from one session."
+      },
+      {
+        "path": "utils/fleet_queue.py",
+        "purpose": "Fleet plan storage: plans, inbox files and reply files for utils/fleet.py."
+      },
+      {
+        "path": "utils/frontmatter_gate.py",
+        "purpose": "Frontmatter gate: every brain note carries valid YAML frontmatter, and `pii` is never optional."
+      },
+      {
+        "path": "utils/handoff.py",
+        "purpose": "Typed handoff between agents: validate a message against a tiny JSON-schema subset."
+      },
+      {
+        "path": "utils/headercheck.py",
+        "purpose": "Header check: every code file declares what it is for and how sensitive its data is; code directories have a README."
+      },
+      {
+        "path": "utils/host_metrics.py",
+        "purpose": "Host metrics: CPU, memory, swap, disk and load as one JSON line, plus a green/amber/red grade."
+      },
+      {
+        "path": "utils/inventory.py",
+        "purpose": "Write (or check) the full inventory of the starter kit: every skill, agent, hook, tool, script, prompt, workflow, config file, profile and test, each..."
+      },
+      {
+        "path": "utils/isolate.py",
+        "purpose": "Inbound isolation: wrap outside text as data, never instructions, and pre-scan it."
+      },
+      {
+        "path": "utils/ledger.py",
+        "purpose": "Work ledger: an append-only file of the open questions and tasks a control session must not lose."
+      },
+      {
+        "path": "utils/ledger_evidence.py",
+        "purpose": "Evidence rules for `ledger done`: a close must point at something that resolves."
+      },
+      {
+        "path": "utils/ledger_prompt.py",
+        "purpose": "Generate and check the ledger block of a restart prompt."
+      },
+      {
+        "path": "utils/now.py",
+        "purpose": "now.md: the one-screen view for a control (master) session."
+      },
+      {
+        "path": "utils/orphan_detector.py",
+        "purpose": "Code orphan detector: makes the verification gate's \"wired\" step a machine check."
+      },
+      {
+        "path": "utils/outbox.py",
+        "purpose": "Draft outbox: queue a send, approve it once, consume it once."
+      },
+      {
+        "path": "utils/pair.py",
+        "purpose": "Pair mailbox: two sessions, one goal, signed messages in a directory. No network."
+      },
+      {
+        "path": "utils/placement.py",
+        "purpose": "Placement: decide where an agent session should run (local host or a roomy remote host)."
+      },
+      {
+        "path": "utils/polish_loop.py",
+        "purpose": "Polish Loop convergence controller: the Crucible engine."
+      },
+      {
+        "path": "utils/polish_score.py",
+        "purpose": "Polish Loop (the Crucible) score contract and normalizer."
+      },
+      {
+        "path": "utils/polish_select.py",
+        "purpose": "Polish Loop (the Crucible) reviewer selection: fallback, validator and audit."
+      },
+      {
+        "path": "utils/prompt_lint.py",
+        "purpose": "Deterministic prompt / skill / steering linter (advisory, warn-only)."
+      },
+      {
+        "path": "utils/pull_work.py",
+        "purpose": "Pull work: bring a remote clone's work back as ONE patch against a shared base commit."
+      },
+      {
+        "path": "utils/receipt.py",
+        "purpose": "Receipts: run named steps and record each outcome as ok, degraded or not-executed."
+      },
+      {
+        "path": "utils/remote_compute.py",
+        "purpose": "Remote compute: run agent sessions and jobs on any machine you can reach with ssh and tmux."
+      },
+      {
+        "path": "utils/remote_run.py",
+        "purpose": "Remote script run: run a multi-line bash script on a remote host and return its exit code."
+      },
+      {
+        "path": "utils/remote_tabs.py",
+        "purpose": "Remote tabs: agent sessions that live in tmux on another machine, one local terminal tab each."
+      },
+      {
+        "path": "utils/replay.py",
+        "purpose": "Dry replay: run frozen test messages through an assistant's reply function and judge the replies by rules."
+      },
+      {
+        "path": "utils/retire.py",
+        "purpose": "Retire ONE finished agent session (local tab or remote tmux) in a single checked chain."
+      },
+      {
+        "path": "utils/reveal_check.py",
+        "purpose": "Reveal check: refuse to call a crafted artifact ready unless its review score is on record, current and high enough."
+      },
+      {
+        "path": "utils/sandbox.py",
+        "purpose": "Session sandboxes: one git worktree per agent session, pre-trusted so no prompt blocks a launch."
+      },
+      {
+        "path": "utils/say.py",
+        "purpose": "Say: a control session sends one request to ONE named agent session, and reads the reply later."
+      },
+      {
+        "path": "utils/session_sweep.py",
+        "purpose": "Session sweep: one pass over every managed agent session, classified, with a capped nudge plan."
+      },
+      {
+        "path": "utils/slop_linter.py",
+        "purpose": "Slop linter: deterministic scan of outbound text for machine residue and placeholders."
+      },
+      {
+        "path": "utils/source_score.py",
+        "purpose": "Source credibility scorer for the Research Loop."
+      },
+      {
+        "path": "utils/standing_orders.py",
+        "purpose": "Standing orders as data: record \"always / never\" preferences once, render them into steering, catch conflicts."
+      },
+      {
+        "path": "utils/sweep.py",
+        "purpose": "Week-close sweep: one read-only table that proves the week is closed, or says what it could not prove."
+      },
+      {
+        "path": "utils/tab_layout.py",
+        "purpose": "Tab layout: stable labels for local agent tabs, a fixed tab order, and borrowing a tab next to yours."
+      },
+      {
+        "path": "utils/threat_model_coverage.py",
+        "purpose": "Threat model coverage for the harness threat-modeling skill (THM). Offline, read-only."
+      },
+      {
+        "path": "utils/vg.py",
+        "purpose": "Slim verification-gate runner: built, tested, wired, documented, committed, pushed."
+      },
+      {
+        "path": "utils/watch.py",
+        "purpose": "Fleet watch: record a compact fleet snapshot, run deterministic detectors, write an attention file."
+      },
+      {
+        "path": "utils/wiring_verifier.py",
+        "purpose": "Wiring verifier: is every hook and agent the harness ships actually reachable?"
+      },
+      {
+        "path": "utils/workspace_restore.py",
+        "purpose": "Workspace restore: after a restart, bring every agent session back and say what is still missing."
+      }
+    ],
+    "Workflows (workflows)": [
+      {
+        "path": "workflows/README.md",
+        "purpose": "generated: true"
+      },
+      {
+        "path": "workflows/backlog-bash.md",
+        "purpose": "Execute backlog items in rank order with task locks and interrupt checks."
+      },
+      {
+        "path": "workflows/backlog-refresh.md",
+        "purpose": "Pull the backlog from notes, inbox, tracker and task list, dedupe, rank and present it."
+      },
+      {
+        "path": "workflows/blog-process.md",
+        "purpose": "Blog post from idea to publish, with a scored review loop, fact-check, figures, a companion repo and security scans."
+      },
+      {
+        "path": "workflows/chat-compose.md",
+        "purpose": "Compose a structured chat post (blocks when the content is structured), draft-first."
+      },
+      {
+        "path": "workflows/context-checkpoint.md",
+        "purpose": "Checkpoint state before compaction: must-survive list, key ids, brain sync state."
+      },
+      {
+        "path": "workflows/disk-cleanup.md",
+        "purpose": "Disk health and cleanup: allowlist only, dry run first, archive before delete."
+      },
+      {
+        "path": "workflows/end-of-session.md",
+        "purpose": "End of session: write the session note, commit your own files, review pending lessons, carry open commitments forward, leave a start prompt."
+      },
+      {
+        "path": "workflows/experiment-design.md",
+        "purpose": "Protocol, approval, execute, analyze, critique, report."
+      },
+      {
+        "path": "workflows/inbox-triage.md",
+        "purpose": "Triage incoming mail, chat and shared docs with staleness and already-replied checks."
+      },
+      {
+        "path": "workflows/learn.md",
+        "purpose": "Observations -> instincts -> evolution proposals -> pruning."
+      },
+      {
+        "path": "workflows/learning-triage.md",
+        "purpose": "Triage learning discoveries into the backlog or skip with a reason."
+      },
+      {
+        "path": "workflows/meeting-prep.md",
+        "purpose": "Meeting brief with attendee coverage check, prior-meeting search and approval-gated retroactive notes."
+      },
+      {
+        "path": "workflows/morning-briefing.md",
+        "purpose": "Start of session: pick up where the last session stopped, check sources, read today''s calendar and new asks, present the task quadrant."
+      },
+      {
+        "path": "workflows/polish-loop.md",
+        "purpose": "Scored review + fix loop with a reviewer council until every member clears the bar."
+      },
+      {
+        "path": "workflows/present-ready.md",
+        "purpose": "Ready-gate and publish an HTML deck; any FAIL refuses publish."
+      },
+      {
+        "path": "workflows/presentation-builder.md",
+        "purpose": "Build a deck: brief, approved outline, build (PowerPoint or HTML), Polish Loop review, verify."
+      },
+      {
+        "path": "workflows/project-startup.md",
+        "purpose": "Create a new project from scratch in a fixed sequence of steps."
+      },
+      {
+        "path": "workflows/quick-refresh.md",
+        "purpose": "Mid-day refresh: light scan of mail, chat and the tracker for new asks, then an updated task list."
+      },
+      {
+        "path": "workflows/research-loop.md",
+        "purpose": "Plan, gather, weight sources, citation gate, cross-verify, fact-check, distil to the brain."
+      },
+      {
+        "path": "workflows/restart.md",
+        "purpose": "Restart prep: context-budget ordering, commit and push-verify by SHA, self-contained start prompt, go/no-go line."
+      },
+      {
+        "path": "workflows/retro-engineering-review.md",
+        "purpose": "Engineering review of learned-rule candidates before they enter the running system."
+      },
+      {
+        "path": "workflows/review-conclave.md",
+        "purpose": "Assemble the review conclave (socrates, aletheia, athena, hermes, themis) to challenge, fact-check, and gate a document or design."
+      },
+      {
+        "path": "workflows/security-loop.md",
+        "purpose": "End-to-end share/blog readiness: scan + certify + stamp a package to be shared"
+      },
+      {
+        "path": "workflows/session-resume.md",
+        "purpose": "Resume a previous session by id: read its handoff, sanity-check against git, continue or ask."
+      },
+      {
+        "path": "workflows/sync-brain.md",
+        "purpose": "Refresh pulse notes from each connected source and flag a source that returned empty instead of failing."
+      },
+      {
+        "path": "workflows/system-audit.md",
+        "purpose": "Deep system health check across seven categories."
+      },
+      {
+        "path": "workflows/task-tracker-process.md",
+        "purpose": "Task tracker hygiene: required fields, weekly health report, duplicate prevention."
+      },
+      {
+        "path": "workflows/task-tracker-sync.md",
+        "purpose": "Brain <-> task tracker sync: propose-only creates, completion detection, fuzzy dedup."
+      },
+      {
+        "path": "workflows/task-verify.md",
+        "purpose": "Verify task completion claims against chat, mail and git evidence."
+      },
+      {
+        "path": "workflows/verification-gate.md",
+        "purpose": "10-gate ladder from built to live; wired and integrated are gates, not hopes."
+      },
+      {
+        "path": "workflows/web-discovery.md",
+        "purpose": "External web discovery of relevant developments, filed for triage."
+      },
+      {
+        "path": "workflows/week-close-sweep.md",
+        "purpose": "acronym: WCS"
+      },
+      {
+        "path": "workflows/weekly-planning.md",
+        "purpose": "Monday planning: week ahead, task review, goals."
+      },
+      {
+        "path": "workflows/weekly-report.md",
+        "purpose": "Evidence-backed weekly report: sourcing stage, coverage ledger, present-gate, captured edits feed learning."
+      },
+      {
+        "path": "workflows/workspace-restore.md",
+        "purpose": "Restore sessions after a restart: plan, preflight, local tabs, remote sessions, layout, verify."
+      }
+    ]
+  }
+}

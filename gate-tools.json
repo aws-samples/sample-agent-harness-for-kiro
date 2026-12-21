@@ -1,0 +1,122 @@
+{
+  "_comment": "Tool classes for hooks/outbound_gate.py and the other gates. Names are BARE tool names: the adapter (hooks/lib/event.py) strips @server/, tool::server::, mcp__server__ and mcp_<server>_ prefixes and unwraps tool_call. Add your MCP server's send tools to send_tools. Leaving send_tools empty does NOT disable the gate: the built-in default list is used instead. draft_tools is an EXACT allowlist (no substring match). draft_flags (draft:true, saveDraft) count only for tools in draft_flag_tools, and an 'operation' read value only for tools in operation_tools. An unlisted MCP tool (mcp_*, @server/, tool_call) whose name has a word from mcp_outbound_words is treated as a send.",
+  "send_tools": [
+    "send_email",
+    "email_send",
+    "email_reply",
+    "email_forward",
+    "reply_email",
+    "forward_email",
+    "post_message",
+    "post_block_message",
+    "bulk_post_message",
+    "bulk_post_block_message",
+    "schedule_message",
+    "schedule_block_message",
+    "edit_message",
+    "update_message",
+    "delete_message",
+    "upload_file",
+    "upload_files",
+    "send_message",
+    "create_calendar_event",
+    "update_calendar_event",
+    "cancel_calendar_event",
+    "delete_calendar_event",
+    "calendar_meeting",
+    "create_meeting",
+    "update_meeting",
+    "respond_to_event",
+    "invite_to_channel",
+    "share_canvas",
+    "create_issue_comment",
+    "create_ticket_comment"
+  ],
+  "draft_tools": [
+    "email_draft",
+    "email_draft_reply",
+    "draft_message",
+    "create_draft",
+    "post_draft",
+    "save_draft"
+  ],
+  "draft_flag_tools": [
+    "email_reply",
+    "upload_file",
+    "upload_files"
+  ],
+  "read_operations": [
+    "read",
+    "list",
+    "get",
+    "search",
+    "view",
+    "find"
+  ],
+  "operation_tools": [
+    "calendar_meeting"
+  ],
+  "draft_flags": [
+    "draft",
+    "saveDraft",
+    "saveAsDraft",
+    "save_as_draft"
+  ],
+  "mcp_outbound_words": [
+    "send",
+    "post",
+    "reply",
+    "forward",
+    "publish",
+    "share",
+    "invite",
+    "delete"
+  ],
+  "transfer_words": [
+    "upload",
+    "push",
+    "put",
+    "export",
+    "transmit",
+    "sync",
+    "exfiltrate"
+  ],
+  "send_shape_patterns": [
+    "^(send|post|reply|forward|publish|share|invite|broadcast|schedule|upload|submit|notify)_",
+    "_(send|post|reply|forward|publish|broadcast)$",
+    "^(delete|cancel|remove)_(message|event|meeting|calendar_event)"
+  ],
+  "chat_post_tools": [
+    "post_message",
+    "post_block_message",
+    "schedule_message",
+    "schedule_block_message",
+    "edit_message",
+    "update_message",
+    "upload_file",
+    "upload_files",
+    "post_draft"
+  ],
+  "outbound_text_tools": [
+    "email_draft",
+    "email_draft_reply",
+    "send_email",
+    "email_send",
+    "email_reply",
+    "email_forward",
+    "post_message",
+    "post_block_message",
+    "post_draft",
+    "schedule_message",
+    "edit_message",
+    "create_calendar_event",
+    "calendar_meeting",
+    "draft_message"
+  ],
+  "confirm_token": {
+    "path_env": "HARNESS_CONFIRM_TOKEN",
+    "default_path": ".harness/confirm.token",
+    "ttl_seconds": 120,
+    "single_use": true
+  }
+}

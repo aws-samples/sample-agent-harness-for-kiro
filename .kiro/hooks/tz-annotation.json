@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "tz-annotation",
+      "description": "Optional chat module: reminder that chat timestamps are UTC (dropped by V3, see hooks/README.md).",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/tz_annotation.py\""
+      },
+      "timeout": 5,
+      "enabled": false
+    }
+  ]
+}

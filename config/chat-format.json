@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional house-style rules for hooks/chat_format_gate.py. Empty by default. Example: \"banned_substrings\": [\";\"]",
+  "banned_substrings": [],
+  "banned_regex": []
+}

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "draft-diff-capture",
+      "description": "After a send, diff the machine first draft against what was published and queue a learning candidate.",
+      "trigger": "PostToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/draft_diff_capture.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

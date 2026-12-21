@@ -1,0 +1,322 @@
+[
+  {
+    "name": "aegis",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "aletheia",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": [
+      "enterprise-search",
+      "chat"
+    ]
+  },
+  {
+    "name": "apelles",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "apollo",
+    "profile": "orchestrator",
+    "delegates": [
+      "hermes",
+      "iris",
+      "calliope"
+    ],
+    "mcp_placeholders": [
+      "chat",
+      "mail-calendar",
+      "harness"
+    ]
+  },
+  {
+    "name": "argus",
+    "profile": "researcher",
+    "delegates": [],
+    "mcp_placeholders": [
+      "enterprise-search",
+      "docs-store",
+      "enterprise-qa",
+      "local-rag",
+      "chrome-devtools"
+    ]
+  },
+  {
+    "name": "aristarchus",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "athena",
+    "profile": "builder",
+    "delegates": [
+      "apelles",
+      "themis"
+    ],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "atlas",
+    "profile": "builder",
+    "delegates": [],
+    "mcp_placeholders": [
+      "aws-iac",
+      "aws-documentation"
+    ]
+  },
+  {
+    "name": "calliope",
+    "profile": "researcher",
+    "delegates": [
+      "aletheia",
+      "sappho",
+      "themis"
+    ],
+    "mcp_placeholders": [
+      "mail-calendar",
+      "chat",
+      "docs-store"
+    ]
+  },
+  {
+    "name": "cassandra",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "channel-crew-agent",
+    "profile": "orchestrator",
+    "delegates": [
+      "mr-reviewer",
+      "socrates",
+      "aletheia"
+    ],
+    "mcp_placeholders": [
+      "chat"
+    ]
+  },
+  {
+    "name": "chiron",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "clio",
+    "profile": "researcher",
+    "delegates": [
+      "aletheia",
+      "themis"
+    ],
+    "mcp_placeholders": [
+      "chat",
+      "mail-calendar",
+      "harness",
+      "local-rag"
+    ]
+  },
+  {
+    "name": "daedalus",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "daimon",
+    "profile": "researcher",
+    "delegates": [],
+    "mcp_placeholders": [
+      "threat-modeling",
+      "threat-composer-ai"
+    ]
+  },
+  {
+    "name": "echo",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "galileo",
+    "profile": "builder",
+    "delegates": [
+      "socrates",
+      "ptolemy"
+    ],
+    "mcp_placeholders": [
+      "harness"
+    ]
+  },
+  {
+    "name": "hephaestus",
+    "profile": "researcher",
+    "delegates": [],
+    "mcp_placeholders": [
+      "ticketing",
+      "mail-calendar"
+    ]
+  },
+  {
+    "name": "hermes",
+    "profile": "researcher",
+    "delegates": [
+      "argus"
+    ],
+    "mcp_placeholders": [
+      "chat",
+      "enterprise-search",
+      "docs-store",
+      "local-rag"
+    ]
+  },
+  {
+    "name": "hestia",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "hoplite",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": [
+      "ash"
+    ]
+  },
+  {
+    "name": "iris",
+    "profile": "researcher",
+    "delegates": [],
+    "mcp_placeholders": [
+      "mail-calendar",
+      "chat",
+      "ticketing"
+    ]
+  },
+  {
+    "name": "mr-reviewer",
+    "profile": "reviewer-readonly",
+    "delegates": [
+      "socrates",
+      "aletheia",
+      "daedalus"
+    ],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "orpheus",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "pistis",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "prometheus",
+    "profile": "builder",
+    "delegates": [
+      "atlas"
+    ],
+    "mcp_placeholders": [
+      "strands",
+      "agentcore",
+      "aws-iac"
+    ]
+  },
+  {
+    "name": "proteus",
+    "profile": "builder",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "ptolemy",
+    "profile": "builder",
+    "delegates": [
+      "athena",
+      "themis",
+      "apelles",
+      "galileo"
+    ],
+    "mcp_placeholders": [
+      "harness"
+    ]
+  },
+  {
+    "name": "sappho",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "socrates",
+    "profile": "reviewer-readonly",
+    "delegates": [
+      "daimon"
+    ],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "themis",
+    "profile": "reviewer-readonly",
+    "delegates": [],
+    "mcp_placeholders": []
+  },
+  {
+    "name": "zeus",
+    "profile": "orchestrator",
+    "delegates": [
+      "aegis",
+      "aletheia",
+      "apelles",
+      "apollo",
+      "argus",
+      "aristarchus",
+      "athena",
+      "atlas",
+      "calliope",
+      "cassandra",
+      "channel-crew-agent",
+      "chiron",
+      "clio",
+      "daedalus",
+      "daimon",
+      "echo",
+      "galileo",
+      "hephaestus",
+      "hermes",
+      "hestia",
+      "hoplite",
+      "iris",
+      "mr-reviewer",
+      "orpheus",
+      "pistis",
+      "prometheus",
+      "proteus",
+      "ptolemy",
+      "sappho",
+      "socrates",
+      "themis"
+    ],
+    "mcp_placeholders": [
+      "chat",
+      "mail-calendar",
+      "docs-store",
+      "enterprise-search",
+      "local-rag",
+      "harness",
+      "ticketing"
+    ]
+  }
+]

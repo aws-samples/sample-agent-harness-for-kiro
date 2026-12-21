@@ -1,0 +1,18 @@
+{
+  "orders": [
+    {
+      "id": "SO-901",
+      "order": "Any task that outlasts a turn must finish as DONE (proof attached), PARKED (why, next step, date) or BLOCKED (one decision card). Passing build and tests alone does not count as done.",
+      "status": "provisional",
+      "source": "proposed default from the drive-to-done spec; merge into your standing-orders data and renumber",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "SO-902",
+      "order": "Run a crafted artifact through its review loop first; the human sees it only afterwards, together with the before/after scores.",
+      "status": "provisional",
+      "source": "proposed default from the drive-to-done spec; merge into your standing-orders data and renumber",
+      "date": "2026-12-11"
+    }
+  ]
+}

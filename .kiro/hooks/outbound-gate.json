@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "outbound-gate",
+      "description": "Draft-first: block send/post/book/delete tools unless the user approved this send (confirm token). Drafts and reads pass. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/outbound_gate.py\""
+      },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "targets_adapter": "tmux",
+  "list_cmd": [],
+  "type_cmd": [],
+  "status_dir": "status",
+  "fresh_seconds": 600,
+  "quiet_seconds": 20,
+  "allow_slash": ["/compact"],
+  "own_session_env": "HARNESS_SESSION",
+  "brief_dir": "",
+  "log_path": "",
+  "sender_tag": "control",
+  "require_item_brief": false
+}

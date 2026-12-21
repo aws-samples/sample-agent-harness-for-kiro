@@ -1,0 +1,7 @@
+{
+  "_comment": "hooks/continuity.py. mode: off | shadow (log only, prints nothing; the default) | active (saves the snapshot and prints the re-injection text). Values are examples.",
+  "mode": "shadow",
+  "budget_chars": 3000,
+  "items_max": 5,
+  "item_chars": 110
+}

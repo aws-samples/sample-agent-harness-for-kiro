@@ -1,0 +1,7 @@
+{
+  "_comment": "utils/frontmatter_gate.py. brain_dirs: path prefixes (people/) or globs (brain/**) whose markdown must carry frontmatter. required_keys: keys every note needs; pii is always checked even if you remove it here. allowed_pii: the legal values; only none may be committed. exempt_keys: a note with generated: true or frontmatter_exempt: <reason> may omit the other required keys, never pii.",
+  "brain_dirs": ["brain/**"],
+  "required_keys": ["date", "type", "pii", "tags"],
+  "allowed_pii": ["none", "low", "high"],
+  "exempt_keys": ["generated", "frontmatter_exempt"]
+}

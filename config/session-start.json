@@ -1,0 +1,4 @@
+{
+  "_comment": "Start-of-session phrases for hooks/session_start_checklist.py (case-insensitive prefix match).",
+  "triggers": ["sos", "good morning", "start session", "where were we"]
+}

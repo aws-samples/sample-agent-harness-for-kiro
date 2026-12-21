@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "scheduled-agent-gate",
+      "description": "For unattended runs (HARNESS_SCHEDULED_AGENT set): channel allowlist, required tag, rate caps, write roots, STOP file. Fail closed.",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "python3 \"${HARNESS_HOME:-.}/hooks/scheduled_agent_gate.py\""
+      },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

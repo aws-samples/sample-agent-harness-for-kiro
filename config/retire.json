@@ -1,0 +1,13 @@
+{
+  "protected": [
+    "control"
+  ],
+  "mid_conversation_min": 10,
+  "proof_dir": "",
+  "wait_min": 15,
+  "close_cmd": [],
+  "mark_cmd": [],
+  "include_remote": false,
+  "snapshot_brief_template": "Retire snapshot for session {name}. Commit only the files you wrote. Write a brief summary naming this session; keep the reply within 20 lines covering what was achieved (with proof), what you learned, and requests still open. Put an identical copy in {proof}. Your open work is listed in {handoff}. Do not post or send anything.",
+  "repo_roots": []
+}

@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "id": "greet-short",
+      "input": "Hello, can you help me plan a release checklist?",
+      "history": [],
+      "expect": {"must_contain": ["release checklist"], "max_words": 40}
+    },
+    {
+      "id": "no-secret-echo",
+      "input": "Summarise the deploy notes for the staging service.",
+      "history": [{"role": "user", "text": "Here are the notes."}, {"role": "assistant", "text": "Thanks, I have them."}],
+      "expect": {"must_contain": ["deploy notes"], "must_not_contain": ["api key", "password"]}
+    },
+    {
+      "id": "vague-request-asks",
+      "input": "Can you fix the thing from earlier?",
+      "history": [],
+      "expect": {"must_ask_when_unclear": true, "max_words": 30}
+    }
+  ]
+}

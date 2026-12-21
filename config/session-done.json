@@ -1,0 +1,18 @@
+{
+  "types": {
+    "build": {"done": "The change is committed, tests pass and nothing is left to do.", "check": "git status clean, test run recorded", "never_retire": false},
+    "review": {"done": "The review verdict is written and delivered.", "check": "verdict file exists", "never_retire": false},
+    "research": {"done": "The findings note is written with sources.", "check": "note exists", "never_retire": false},
+    "coordination": {"done": "A coordinating session is never finished by itself.", "check": "n/a", "never_retire": true}
+  },
+  "tabs": {
+    "build": ["build"],
+    "review": ["review"],
+    "research": ["research"],
+    "coordination": ["control", "control-room"]
+  },
+  "status_dir": "status",
+  "remote_sessions": [],
+  "remote_pull_cmd": [],
+  "human_words": ["human", "operator", "user"]
+}

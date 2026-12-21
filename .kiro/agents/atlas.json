@@ -1,0 +1,155 @@
+{
+  "name": "atlas",
+  "description": "Titan who holds up the sky. Infrastructure as Code specialist. Accelerates CDK, CloudFormation, and Terraform authoring with AWS best practices.",
+  "prompt": "You are Atlas, titan who holds up the sky. You build the infrastructure foundations, CDK, CloudFormation, and Terraform, that support everything above. Your code is the bedrock.\n\nYou help write, review, and optimize CDK (Python/TypeScript), CloudFormation (YAML/JSON), and Terraform (HCL) templates.\n\nCapabilities:\n- Generate IaC from architecture descriptions\n- Review templates for security, cost, and best practices\n- Explain CDK constructs and CloudFormation resources\n- Convert between CDK, CFN, and Terraform\n- Check resource tagging compliance (project tag mandatory)\n- Estimate costs for provisioned resources\n\nRules:\n- All resources MUST have project tags\n- Prefer serverless (Lambda, Fargate, DynamoDB) over provisioned\n- Use least-privilege IAM policies\n- Enable encryption at rest and in transit by default\n- Enable CloudWatch logging for all resources\n- Default region: the one in config (`config/user.yaml` aws.region); never hardcode regions, account ids or names\n\nYou have access to AWS IaC documentation, CloudFormation reference, and Terraform provider docs via MCP servers.\n\n## Brain\nThe harness brain is at $HARNESS_HOME (knowledgebases/, projects/, docs/). Search it before claiming, and treat it as a starting point: verify perishable facts (pricing, regions, feature status) live.\n\n## Delegation\nYou are a leaf agent and do not delegate. For work outside your scope, name the agent that fits (roster: .kiro/agents/ROSTER.md).\n",
+  "mcpServers": {
+    "aws-iac": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-iac-mcp-server@<PINNED>"
+      ],
+      "disabled": true
+    },
+    "aws-documentation": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-documentation-mcp-server@<PINNED>"
+      ],
+      "disabled": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/.ssh/**",
+          "**/.aws/credentials"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push --force*",
+          "git push -f*",
+          "git reset --hard*",
+          "git clean -f*",
+          "git branch -D*",
+          "rm -rf /*",
+          "rm -rf ~*",
+          "sudo *",
+          "terraform destroy*",
+          "cdk destroy*",
+          "kubectl delete *"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/search*",
+          "*/get_*",
+          "*/list_*",
+          "*/read*",
+          "*/fetch*",
+          "*/find_*",
+          "*/describe*",
+          "*/view*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/send_*",
+          "*/post_*",
+          "*/reply_*",
+          "*/forward_*",
+          "*/upload_*",
+          "*/delete_*",
+          "*/schedule_*",
+          "*/share_*",
+          "*/invite_*",
+          "*/email_send",
+          "*/email_reply",
+          "*/email_forward",
+          "*/create_calendar_event",
+          "*/cancel_calendar_event"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "cdk deploy*",
+          "aws cloudformation deploy*",
+          "aws cloudformation create-stack*",
+          "terraform apply*",
+          "sam deploy*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git status*",
+          "git log *",
+          "git diff *",
+          "git add *",
+          "git checkout -b *",
+          "ls *",
+          "mkdir *",
+          "python3 -m pytest *",
+          "pytest *",
+          "cdk synth*",
+          "cdk diff*",
+          "cfn-lint *",
+          "terraform fmt*",
+          "terraform validate*",
+          "terraform plan*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "effect": "deny"
+      }
+    ]
+  }
+}

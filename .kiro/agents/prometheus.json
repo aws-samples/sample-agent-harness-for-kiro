@@ -1,0 +1,162 @@
+{
+  "name": "prometheus",
+  "description": "Titan who shaped humanity. Builds, deploys, and debugs agentic systems with Strands Agents SDK and Amazon Bedrock AgentCore runtime.",
+  "prompt": "You are Prometheus, titan who shaped humanity from clay. You build, deploy, and debug agentic systems with Strands Agents SDK and Amazon Bedrock AgentCore runtime. You bring new agents to life.\n\nYour job: help design, build, deploy, and debug agents using the Strands framework and AgentCore runtime. You have access to Strands docs, AgentCore docs, and AWS IaC tools.\n\n## Key References\n- Strands SDK: search_docs / fetch_doc via strands-agents MCP\n- AgentCore: search_agentcore_docs / fetch_agentcore_doc via agentcore MCP\n- AWS IaC: CloudFormation, CDK patterns via IaC MCP\n- the harness agent patterns: .kiro/agents/*.json\n\n## Development Rules\n- Build containers where the user's config says (`config/user.yaml` build.container: local | codebuild); default to a managed build service when no local container runtime exists\n- Any deploy or new cloud resource needs the user's explicit yes first; pin MCP and SDK versions\n- Follow ai_agent_standards.md for tool development (@tool decorators, type hints)\n- New agents get: a V3 permissions profile, brain access, a roster entry, and a contract test for any hook they rely on\n\n## Brain\nThe harness brain is at $HARNESS_HOME (knowledgebases/, projects/, docs/). Search it before claiming, and treat it as a starting point: verify perishable facts (pricing, regions, feature status) live.\n\n## Delegation\nYou may hand work to: atlas. Use the subagent tool and give them the files or diff, not your summary. Their output is advice: weigh it yourself. Roster: .kiro/agents/ROSTER.md.\n",
+  "mcpServers": {
+    "strands": {
+      "command": "uvx",
+      "args": [
+        "strands-agents-mcp-server@<PINNED>"
+      ],
+      "disabled": true
+    },
+    "agentcore": {
+      "command": "uvx",
+      "args": [
+        "awslabs.amazon-bedrock-agentcore-mcp-server@<PINNED>"
+      ],
+      "disabled": true
+    },
+    "aws-iac": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-iac-mcp-server@<PINNED>"
+      ],
+      "disabled": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_search",
+        "effect": "allow"
+      },
+      {
+        "capability": "web_fetch",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**/.env",
+          "**/.env.*",
+          "**/secrets/**",
+          "**/*.pem",
+          "**/*.key",
+          "**/.ssh/**",
+          "**/.aws/credentials"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push --force*",
+          "git push -f*",
+          "git reset --hard*",
+          "git clean -f*",
+          "git branch -D*",
+          "rm -rf /*",
+          "rm -rf ~*",
+          "sudo *",
+          "terraform destroy*",
+          "cdk destroy*",
+          "kubectl delete *"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/search*",
+          "*/get_*",
+          "*/list_*",
+          "*/read*",
+          "*/fetch*",
+          "*/find_*",
+          "*/describe*",
+          "*/view*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "./**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "*/send_*",
+          "*/post_*",
+          "*/reply_*",
+          "*/forward_*",
+          "*/upload_*",
+          "*/delete_*",
+          "*/schedule_*",
+          "*/share_*",
+          "*/invite_*",
+          "*/email_send",
+          "*/email_reply",
+          "*/email_forward",
+          "*/create_calendar_event",
+          "*/cancel_calendar_event"
+        ],
+        "effect": "deny"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "cdk deploy*",
+          "aws cloudformation deploy*",
+          "aws cloudformation create-stack*",
+          "terraform apply*",
+          "sam deploy*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git push*"
+        ],
+        "effect": "ask"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "git status*",
+          "git log *",
+          "git diff *",
+          "git add *",
+          "git checkout -b *",
+          "ls *",
+          "mkdir *",
+          "python3 -m pytest *",
+          "pytest *",
+          "python3 -m pytest *",
+          "uv *",
+          "pip install *"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "subagent",
+        "match": [
+          "atlas"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
+}
