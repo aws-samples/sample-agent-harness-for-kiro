@@ -65,7 +65,7 @@ rows:
   relation: idea
   upstream: https://github.com/blader/humanizer
   licence: MIT
-  files: [.kiro/agents/sappho.json]
+  files: [.kiro/agents/sappho.json, .kiro/skills/polish-loop/SKILL.md, docs/INVENTORY.md]
   note: sappho follows the humanizer's pattern names, their order and its read, rewrite, compare procedure, in our own words; no humanizer text is included
   blog_relevant: true
 - id: owasp-llm-agentic
