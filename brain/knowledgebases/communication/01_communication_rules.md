@@ -13,6 +13,8 @@ pii: none
 
 # Communication Rules
 
+Every example in this note is synthetic: invented to show a pattern, not taken from a real customer exchange.
+
 Eight mandatory rules for composing customer-facing technical responses.
 
 ## Rule 1: Honesty (Non-Negotiable)

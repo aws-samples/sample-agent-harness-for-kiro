@@ -31,6 +31,11 @@ creative pipeline **creates**; the harness engineering review **reviews changes 
 **The polish loop reviews, FIXES, and iterates** until the work clears the bar. It sits next to
 those workflows; it does not replace them.
 
+Prior art (ideas only, our own wording): Anthropic's
+[evaluator-optimizer pattern](https://www.anthropic.com/research/building-effective-agents),
+[Self-Refine](https://arxiv.org/abs/2303.17651) (Madaan et al.) and
+[LLM-as-a-judge](https://arxiv.org/abs/2306.05685) (Zheng et al.).
+
 ## When to Use
 - Any work product you want iteratively refined to a quality bar: email, chat post, blog,
   trip report, weekly update, presentation, web report, code/IaC.

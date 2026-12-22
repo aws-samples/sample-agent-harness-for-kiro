@@ -39,7 +39,9 @@
       "write-record"
     ]
   },
-  "git_hooks": [],
+  "git_hooks": [
+    "hooks/git/pre-commit"
+  ],
   "agents": {
     "enabled": [
       "aletheia"

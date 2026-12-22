@@ -101,19 +101,7 @@ grouped by commit type.
 
 ## Adapters (employer-specific commands)
 
-Some commands only make sense against one employer's internal systems. They are not shipped.
-To add one, write an adapter skill under `.kiro/skills/<name>/` that wraps your system's MCP, and add a
-workflow with `tier: adapter` so it appears here. Typical adapters:
-
-| # | Adapter | Purpose |
-|---|---------|---------|
-| 1 | CRM activity logging | log customer activities and keep opportunities current in your CRM |
-| 2 | Field-insight log authoring | create and publish entries in your org's insight log (the weekly and monthly reports read it) |
-| 3 | Expense filing | file expense reports from receipts in mail or chat |
-| 4 | HR portal | reviews, goals, training and contribution records in your HR system |
-| 5 | Internal meeting booking | your employer's own meeting/room service (the generic path is the `calendar-scheduling` skill) |
-| 6 | Builder metrics | engineering metrics dashboards for your org |
-| 7 | Customer feature requests | track customer influence and feature requests against your product teams |
-| 8 | Code forge API | issues and merge requests on your own code forge |
+Employer-specific adapters, not shipped. To add one, write an adapter skill under `.kiro/skills/<name>/` that wraps
+your system's MCP, and add a workflow with `tier: adapter` so it appears here.
 
 Synthetic example row: `| CRM | crm-activity.md | - | crm | Log this meeting as a customer activity (draft, confirm, write, read back) |`

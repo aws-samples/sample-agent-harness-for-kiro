@@ -71,7 +71,7 @@ The learning loop may add rules and why lines here only after human review
 
 ## 5. Tool-call loop detection
 
-(Thresholds adapted from the loop-detection idea in Hermes Agent by Nous Research, MIT; our wording.)
+(Thresholds inspired by the loop-detection idea in Hermes Agent by Nous Research, MIT; our wording.)
 
 | # | Condition | Threshold | Action |
 |---|-----------|-----------|--------|

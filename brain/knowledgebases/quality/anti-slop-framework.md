@@ -17,14 +17,14 @@ tags:
 # Anti-slop framework: detecting and preventing AI slop in harness content
 
 The reusable framework the harness agents use to avoid generating "AI slop" and instead produce sharp,
-human-expert-grade content. Built from the Wikipedia page on signs of AI writing (ideas only, no text copied), Simon Willison's
-use of the word "slop", and the harness's existing communication standards.
+human-expert-grade content. Built from the Wikipedia page [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+(CC BY-SA 4.0, ideas only in our own words, no text copied), Simon Willison's
+[use of the word "slop"](https://simonwillison.net/2024/May/8/slop/), and the harness's existing communication standards.
 
 ## What slop actually is (anchor before you score)
 
 > **Slop = AI output shipped without human editorial judgment.** Simon Willison fixed the term
-> (2024): slop is to AI what spam is to email. Unwanted, low-effort, uncurated. Merriam-Webster's
-> 2025 Word of the Year. The defining feature is the **absence of a point of view, proportion,
+> (2024): slop is to AI what spam is to email. Unwanted, low-effort, uncurated. The defining feature is the **absence of a point of view, proportion,
 > specificity, and verified provenance**: NOT any single surface tic.
 
 **The one test behind every rule below:** *Does this show human editorial judgment. A point of

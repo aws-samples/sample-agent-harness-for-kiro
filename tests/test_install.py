@@ -309,3 +309,28 @@ def test_smoke_fails_when_gate_exists_but_canary_is_missing(tmp_path):
     (repo / "utils" / "canary.py").unlink()
     out = _smoke(repo)
     assert out.returncode == 1 and "canary missing" in out.stdout
+
+
+# ------------------------------------------------------------------ final gate F1 (privacy)
+
+def test_kit_unignore_lines_are_never_appended_to_a_target(tmp_path):
+    assert run("--profile", "assistant", "--target", str(tmp_path), "--apply").returncode == 0
+    lines = (tmp_path / ".gitignore").read_text().splitlines()
+    assert not [ln for ln in lines if ln.startswith("!")]
+    (tmp_path / ".gitignore").write_text("/brain/people/\n")
+    run("--profile", "coder", "--target", str(tmp_path), "--apply")
+    assert "/brain/people/" in (tmp_path / ".gitignore").read_text().splitlines()
+    assert not [ln for ln in (tmp_path / ".gitignore").read_text().splitlines() if ln.startswith("!")]
+
+
+@pytest.mark.parametrize("profile", ["assistant", "coder"])
+def test_pii_high_people_note_with_email_is_blocked_at_commit(tmp_path, profile):
+    repo = git_repo(tmp_path)
+    assert run("--profile", profile, "--target", str(repo), "--apply").returncode == 0
+    note = repo / "brain" / "people" / "someone.md"
+    note.parent.mkdir(parents=True, exist_ok=True)
+    note.write_text("---\ntype: person\npii: high\n---\nsomeone@" + "customer-corp.org\n")
+    run_git(["-C", str(repo), "add", "-f", "brain/people/someone.md"], check=True)
+    res = run_git(["-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com",
+                   "commit", "-m", "x"])
+    assert res.returncode != 0

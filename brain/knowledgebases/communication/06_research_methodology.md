@@ -13,6 +13,8 @@ pii: none
 
 # Research Methodology
 
+Every example in this note is synthetic: invented to show a pattern, not taken from a real customer exchange.
+
 Structured approach to researching customer questions before composing a response.
 
 ## Principle

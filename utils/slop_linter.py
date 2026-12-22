@@ -31,7 +31,7 @@ Credit for the idea: the split between chat markup (block) and unfilled placehol
 the fence and quote awareness, are ideas credited to anti-slop by Daniel Agrici
 (https://github.com/AgriciDaniel/anti-slop, Apache-2.0). No anti-slop code or text is included.
 The rule tables were rewritten from a behaviour spec by a builder that saw only the spec; the
-record is cleanroom/2026-12-21-slop-linter/ (SPEC.md, ATTESTATION.md). The marker strings
+record is kept on the author's side, not shipped. The marker strings
 themselves (for example utm_source=chatgpt.com) are public facts about what those tools emit.
 
 CLI: reads a file argument or stdin; exit 2 on residue (BLOCK), else 0 (warnings on stderr).

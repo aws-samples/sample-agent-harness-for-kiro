@@ -13,6 +13,8 @@ pii: none
 
 # Tone and Length Guide
 
+Every example in this note is synthetic: invented to show a pattern, not taken from a real customer exchange.
+
 ## Tone Selection
 
 ### Conversational (Default)

@@ -19,7 +19,7 @@ What it does (only with --apply; otherwise it prints the plan and writes nothing
      .kiro/agents-available/ and .kiro/skills-available/ (Kiro loads neither).
   3. Never overwrites a file you changed: an existing file with different content is kept, and
      the kit version is written next to it as <name>.kit-new for you to merge.
-  4. COPIES the profile's git hooks (e.g. the coder pre-commit) into .git/hooks/ if the target is
+  4. COPIES the profile's git hooks (the pre-commit scan, both profiles) into .git/hooks/ if the target is
      a git repo and records their sha256. No symlink: a hook that links to a tracked file can be
      rewritten by any commit. An existing different hook is left alone and reported.
   5. Appends the kit's .gitignore entries (logs/, .harness/, tmp/, state/, .kiro/retro/,
@@ -102,10 +102,11 @@ def plan(profile, target):
 
 
 def gitignore_missing(target):
-    """Kit .gitignore entries the target .gitignore does not have yet (kit order kept)."""
+    """Kit .gitignore entries the target .gitignore does not have yet (kit order kept).
+    Never a `!` un-ignore line: those exist only so the kit's own clone keeps its folders."""
     src = KIT / ".gitignore"
     want = [ln.strip() for ln in src.read_text().splitlines()
-            if ln.strip() and not ln.lstrip().startswith("#")] if src.exists() else []
+            if ln.strip() and not ln.lstrip().startswith(("#", "!"))] if src.exists() else []
     dst = target / ".gitignore"
     have = {ln.strip() for ln in dst.read_text().splitlines()} if dst.exists() else set()
     return [ln for ln in want if ln not in have]
@@ -221,7 +222,7 @@ def main():
     for hook in prof.get("git_hooks", []):
         print(f"  git hook {Path(hook).name}: " + HOOK_PLAN[git_hook_action(hook, target)].format(hook=hook))
     if not a.manifest:
-        print("  Tip: install from a tagged release and pass --manifest <name>.MANIFEST.json.")
+        print("  Tip: for a pinned install, use a release tag and its MANIFEST when one is published.")
     root = target.resolve()
     outside = [d for d, _ in new + kept if not str(d.resolve()).startswith(str(root) + os.sep)]
     if outside:

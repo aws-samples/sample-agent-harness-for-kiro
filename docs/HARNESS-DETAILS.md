@@ -194,7 +194,7 @@ Three kit tools, each for a problem you may already have. Start with `standing_o
 - `utils/done_check.py` lists the items a session would abandon if it stopped now. The drive-to-done skill is the habit behind it: end a task as done, parked or blocked. The stop-hook form is advice only and ships without a manifest.
 - `utils/headercheck.py` checks that every code file says what it is for and how sensitive its data is, and that code folders have a README. A baseline lets an old codebase adopt it. The kit passes it on itself, and the `documented` gate of `utils/vg.py` runs it. `utils/frontmatter_gate.py` does the same for brain notes: a missing `pii` always fails.
 
-The [kit README](https://github.com/aws-samples/sample-agent-harness-for-kiro#readme) lists the rest. Each tool has tests, and its README section says what it does not catch. The kit holds 63 utility modules and 2,658 tests (the count from the kit tree on Monday, December 21, 2026, run with pytest, 2,657 passed and one skipped; the tests need pytest and PyYAML, `pip install pytest==9.2.0 pyyaml==6.0.5`, and `pytest-timeout==2.4.0` is optional).
+The [kit README](https://github.com/aws-samples/sample-agent-harness-for-kiro#readme) lists the rest. Each tool has tests, and its README section says what it does not catch. The kit holds 63 utility modules and 2,661 tests (the count from the kit tree on Tuesday, December 22, 2026, run with pytest, 2,660 passed and one skipped; the tests need pytest and PyYAML, `pip install pytest==9.2.0 pyyaml==6.0.5`, and `pytest-timeout==2.4.0` is optional).
 
 ## Git hygiene and the lesson tally
 

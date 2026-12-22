@@ -7,8 +7,15 @@ metadata:
   pii: none
   connectors: []
   sources:
-  - "Working Backwards (Bryar and Carr, 2021), public book"
-  - "plainlanguage.gov Federal Plain Language Guidelines (public)"
+  - "Working Backwards (Bryar and Carr, 2021), public book; PR/FAQ template and narrative tips at workingbackwards.com"
+  - "AWS re:Invent 2019 ENT207, Working backwards: 5 customer questions (public deck)"
+  - "Jeff Bezos, 2017 letter to shareholders (six-page narratives) and 2004 'no PowerPoint' email (as published)"
+  - "plainlanguage.gov Federal Plain Language Guidelines (archived at github.com/GSA/plainlanguage.gov)"
+  - "Strunk, The Elements of Style (1918, public domain): active voice, positive form, omit needless words"
+  - "George Orwell, Politics and the English Language (1946): six rules"
+  - "Google developer documentation style guide and Technical Writing One; Microsoft Writing Style Guide"
+  - "Design Docs at Google (Malte Ubl, industrialempathy.com)"
+  - "W3C WCAG 2.1 SC 1.4.1 Use of Color; Financial Times Visual Vocabulary; Wikipedia 'Weasel word'"
 ---
 <!-- SAMPLE CODE - for instruction purposes only. Not for production use. -->
 <!-- Copyright (c) 2026 Amazon.com, Inc. or its affiliates. All Rights Reserved. -->

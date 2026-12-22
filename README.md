@@ -17,7 +17,7 @@ agent's mail, chat or calendar tools waits until you approve that exact call. Wi
 blocked if it contains a common key or token format, or if it adds a brain note (the kit's
 markdown memory) without the label `pii: none` (no personal data). These gates catch
 mistakes, not a hostile model: an agent with a shell can get around them (see [Security](#security)
-and the [threat model summary](docs/THREAT-MODEL.md)). The rest of the kit (32 agents, 78 skills, 35 workflows and a learning loop) is
+and the [threat model summary](docs/THREAT-MODEL.md)). The rest of the kit (32 agents, 77 skills, 35 workflows and a learning loop) is
 there to turn on as you need it.
 
 It is the companion repo for the blog post *Only the Lessons a Machine Could Check Climbed Into Code*. [docs/HARNESS-DETAILS.md](docs/HARNESS-DETAILS.md) holds the reference material
@@ -64,8 +64,8 @@ skill goes to `.kiro/agents-available/` or `.kiro/skills-available/`, which Kiro
 
 | Profile | Gates on | Skills on |
 |---------|----------|-----------|
-| `assistant` (agent touches mail, chat, calendar) | draft-first outbound gate, weekday/date check | `communication-gate` |
-| `coder` (coding agent) | pre-commit secret and personally identifiable information (PII) gate with a "wired" check (it flags new code that nothing calls), agent-side commit gate | `verification-gate`, `code-review` |
+| `assistant` (agent touches mail, chat, calendar) | draft-first outbound gate, weekday/date check, pre-commit secret and PII scan | `communication-gate` |
+| `coder` (coding agent) | pre-commit secret and personally identifiable information (PII) gate with a "wired" check (it blocks new code that nothing calls), agent-side commit gate | `verification-gate`, `code-review` |
 
 The secret check matches credential-shaped strings (cloud access keys, private keys, tokens for code hosting sites, chat
 services and APIs, and secret assignments; see `hooks/lib/scan.py`). It is pattern-based,
@@ -93,6 +93,8 @@ python3 ../sample-agent-harness-for-kiro/install.py --profile $PROFILE --target 
 python3 ../sample-agent-harness-for-kiro/smoke.py --target .                                 # do the hooks block?
 ```
 
+Kiro CLI loads a folder's hooks only in a trusted workspace, so answer yes to "Trust this workspace?" (or start with `--trust-workspace`); on no, no hook loads.
+
 The commands assume the kit checkout sits next to your project. If you have the zip instead, unzip it into a
 folder named `sample-agent-harness-for-kiro` next to your project. Otherwise use the kit's absolute path.
 
@@ -112,8 +114,8 @@ Dry run: nothing written. Re-run with --apply.
 The 485 files are the gates' code, the agents, skills, steering and brain templates, in root-level
 folders (`utils/`, `scripts/`, `config/` and others). If your project already has folders with
 those names, the kit's files land among yours (none of yours is overwritten), so try it in a
-scratch repo first. For a pinned install, clone a release tag and pass `--manifest` (see
-[Security](#security)).
+scratch repo first. If you want a pinned install, use a release tag and its MANIFEST when one is
+published (see [Security](#security)); until then clone `main` and run the dry run first.
 
 When it works, `smoke.py` prints `smoke: N passed, 0 failed` and exits 0 (N is 107 for
 `assistant` and 104 for `coder`). Any failing check is listed on its own `FAIL` line.
@@ -149,7 +151,11 @@ The harness grows by moving lessons up a ladder:
 3. **A test** for that hook (`tests/`) so you know it still works.
 
 Lessons a machine can check (sending, weekdays, recipients, secrets in files, code nothing calls)
-belong on rungs 2 and 3. Judgment lessons stay sentences. In Birgitta Böckeler's terms, steering and
+belong on rungs 2 and 3. Judgment lessons stay sentences. The ladder idea (turn an agent mistake into
+an instruction or a tool, and promote rules into code) comes from
+[Mitchell Hashimoto](https://mitchellh.com/writing/my-ai-adoption-journey) and
+[OpenAI's harness engineering post](https://openai.com/index/harness-engineering/); the wording is ours.
+In Birgitta Böckeler's terms, steering and
 skills are *guides* and hooks, linters and reviewers are *sensors*
 ([Harness engineering](https://martinfowler.com/articles/harness-engineering.html)).
 
@@ -162,7 +168,7 @@ internal systems were left out, so the counts are a little lower than the ones i
 |------|------|
 | `.kiro/agents/` | 32 agents in Kiro CLI 3.x format with four permission profiles (`PERMISSIONS.md`, `ROSTER.md`) |
 | `.kiro/hooks/`, `hooks/` | 32 hook manifests over 30 scripts (only your profile's are on; the three continuity ones are shadow-only). If a gate errors, it blocks the action. If a logging hook errors, the action goes ahead (`hooks/README.md`) |
-| `.kiro/skills/` | 78 skills in the Agent Skills format, plus 3 pointers to upstream skills you install yourself (`THIRD_PARTY.md`) |
+| `.kiro/skills/` | 77 skills in the Agent Skills format, plus 3 pointers to upstream skills you install yourself (`THIRD_PARTY.md`) |
 | `.kiro/steering/` | core rules, writing standards, brain contract |
 | `workflows/`, `prompts/` | 35 workflows with a routing table (`workflows/README.md`) and 43 reusable prompts plus a template. They stay in the kit checkout: copy the ones you want |
 | `brain/` | vault layout, templates, 50 method notes, 23 synthetic example records and pulses (generated summary files) |
@@ -231,7 +237,7 @@ Run these from your project, as in Quick start.
 - Both profiles copy the runtime parts of the kit (about 485 files) and switch on only their own
   parts. `workflows/`, `prompts/`, `tests/` and `smoke.py` stay in the kit checkout.
 - Writes only: `.kiro/`, `hooks/`, `utils/`, `scripts/`, `learning/`, `tools/`, `config/`, `brain/`,
-  `gate-tools.json`, `.harness/`, appended lines in `.gitignore`, and for `coder` a copied
+  `gate-tools.json`, `.harness/`, appended lines in `.gitignore`, and a copied
   `.git/hooks/pre-commit` (its sha256 hash is recorded, so uninstall removes it only if you have
   not changed it).
 - If `.git/hooks/pre-commit` already exists and differs from the kit copy (including an older kit
@@ -247,7 +253,7 @@ Run these from your project, as in Quick start.
   so it applies to every session that uses either. Read `core-rules.md` before your first
   session, and move a file out of the folder to stop it applying.
 - Installing into a subfolder of a git repo (`--target` below the repo root) has not been tested.
-  One effect is known: the target has no `.git/`, so the `coder` pre-commit hook is skipped and
+  One effect is known: the target has no `.git/`, so the pre-commit hook is skipped and
   the dry run says so.
 - Committing the installed files to a shared repo is up to you. Each teammate then runs
   `install.py --apply` once in their clone: it records the hashes for self-protection and copies
@@ -742,11 +748,11 @@ Limits the tests do not remove:
 - The egress gate is off by default.
 - If `python3` is not on the hook `PATH`, Kiro sees exit 127 and lets the call through. What a hook timeout does is not tested.
 
-**Install from a tagged release** and compare it with that release's `<name>.MANIFEST.json`
+**For a pinned install, use a release tag and its `<name>.MANIFEST.json` when one is published**
 (`python3 ../sample-agent-harness-for-kiro/install.py --manifest <name>.MANIFEST.json ...` refuses
-on any mismatch). The git pre-commit hook is installed as a copy with its sha256 recorded, not
-as a symlink to a tracked file, and it only takes its scanner from `HARNESS_HOME` when that
-points inside the repo.
+on any mismatch). Until then, clone `main` and run the dry run first.
+The git pre-commit hook is installed as a copy with its sha256 recorded, not as a symlink to a
+tracked file, and it only takes its scanner from `HARNESS_HOME` when that points inside the repo.
 
 **A learned rule becomes part of what the model reads.** The learning loop is off by default and
 nothing is promoted without `--apply` plus an explicit `--approve <id>` per candidate. Read each

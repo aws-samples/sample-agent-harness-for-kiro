@@ -9,7 +9,7 @@ Every skill, agent, hook, tool, script and config file in this kit, with its pur
 
 | Section | Files |
 |---|---|
-| Skills (.kiro/skills) | 78 |
+| Skills (.kiro/skills) | 77 |
 | Agents (.kiro/agents) | 32 |
 | Steering (.kiro/steering) | 4 |
 | Prompts (prompts) | 45 |
@@ -85,7 +85,6 @@ Every skill, agent, hook, tool, script and config file in this kit, with its pur
 | `.kiro/skills/retro-engineering-review/SKILL.md` | Deep engineering review of retro candidates before growth into the running system. Use when: ''retro'', ''retro review'', ''run retro'', ''RE-ENG'',... |
 | `.kiro/skills/review-conclave/SKILL.md` | Assemble the review conclave to challenge, fact-check, and gate a document or design. Use when: ''RC'', ''review conclave'', ''technical review'', ''... |
 | `.kiro/skills/run-remote/SKILL.md` | Delegate a task to an always-on remote agent host (for example Kiro Crew on a dev box) and verify it actually completed. Use when: ''run this remotel... |
-| `.kiro/skills/sagemaker-open-weights/SKILL.md` | Deploy and talk about hosting open-weights / Hugging Face LLMs (Llama, Qwen, Mistral, gpt-oss, GLM, Kimi) on Amazon SageMaker AI real-time endpoints.... |
 | `.kiro/skills/secure-endpoint-audit/SKILL.md` | Design endpoints secure-by-default and audit the account for unauthenticated public exposure. Use when: ''SEA'', ''secure endpoint audit'', ''securit... |
 | `.kiro/skills/session-resume/SKILL.md` | Resume a PREVIOUS Kiro session by its id in a fresh tab: find it (v2 + V3/KAS layouts), name this tab after it, read its handoff/start prompt and pla... |
 | `.kiro/skills/skill-designer/SKILL.md` | Design enriched skill specs from workflow analysis. Use when: ''SD'', ''design skill'', ''create skill spec'', ''enrich skill''. Reads workflow, extr... |

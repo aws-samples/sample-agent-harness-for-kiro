@@ -40,13 +40,13 @@ callers; `python3 utils/wiring_verifier.py` checks hooks and agents.
 | 6 | `utils/polish_loop.py` | .kiro/skills/polish-loop/SKILL.md | PORT | Crucible engine; injected review/fix callables; calibration and artifact-store extras dropped, LoopConfig.on_round replaces them |
 | 7 | `utils/polish_score.py` | .kiro/skills/polish-loop/SKILL.md, brain/knowledgebases/quality/anti-slop-matrix.md | PORT | 1-5 score contract + aletheia veto; the YAML document-rubric mode was dropped (see utils/polish_doc.py) |
 | 8 | `utils/polish_select.py` | .kiro/skills/polish-loop/SKILL.md | PORT | Council templates use only agents shipped in .kiro/agents/ |
-| 9 | `utils/slop_linter.py` | .kiro/skills/polish-loop/SKILL.md | PORT | Residue (BLOCK) + placeholder (WARN) + density; the internal legal-wording list was removed; optional user rules in config/slop-rules.json or $HARNESS_SLOP_RULES |
+| 9 | `utils/slop_linter.py` | .kiro/skills/polish-loop/SKILL.md | PORT | Residue (BLOCK) + placeholder (WARN) + density; an organisation-specific wording list was removed (not shipped); optional user rules in config/slop-rules.json or $HARNESS_SLOP_RULES |
 | 10 | `utils/source_score.py` | .kiro/agents/aletheia.json, .kiro/skills/research-loop/references/research-loop.md | PORT | Deterministic composite credibility score; pairs with brain/knowledgebases/research/research-source-weighting.md |
 | 11 | `utils/threat_model_coverage.py` | .kiro/agents/daimon.json, workflows/security-loop.md | PORT | Reads the PUBLIC catalog .kiro/skills/threat-modeling/references/agentic-catalog.md (OWASP ids and names only); feature-to-id map is the harness's own; keyword matches never count |
 | 12 | `utils/wiring_verifier.py` | .kiro/agents/daedalus.json, .kiro/agents/hestia.json | PORT | Rewritten for the kit layout: hooks/*.py vs .kiro/hooks/*.json + agent hooks blocks vs hooks/hooks-index.json; agents vs agents-index.json; --list replaces the old hook manifest |
 | 13 | `scripts/outbound-safety-hook.sh` | brain/knowledgebases/harness/agent-design-standards.md | STUB-REWRITE | now `python3 hooks/outbound_gate.py` |
-| 14 | `scripts/sso-refresh.sh` | .kiro/skills/sso-refresh/SKILL.md | STUB-REWRITE | internal SSO launcher; now `<sso-refresh launcher>` |
-| 15 | `thm engagement-check` | .kiro/skills/threat-modeling/SKILL.md, prompts/thm.md, workflows/security-loop.md | STUB-REWRITE | internal engagement checker not shipped; marked optional in the skill and prompt |
+| 14 | `scripts/sso-refresh.sh` | .kiro/skills/sso-refresh/SKILL.md | STUB-REWRITE | an organisation-specific helper (not shipped); now `<sso-refresh launcher>` |
+| 15 | `thm engagement-check` | .kiro/skills/threat-modeling/SKILL.md, prompts/thm.md, workflows/security-loop.md | STUB-REWRITE | an organisation-specific helper (not shipped); marked optional in the skill and prompt |
 | 16 | `utils/gitlab_repo_cleanup.py` | .kiro/skills/git-history-purge/SKILL.md | STUB-REWRITE | now `<forge blob-removal helper>` |
 | 17 | `utils/instincts.py`, `utils/instinct_tracker.py` | (none now) | STUB-REWRITE | learn.md steps rewritten to `python3 -m learning.loop status`, `analyze`, `promote`, `promote --apply --approve <id>` and `consolidate` |
 | 18 | `utils/sync_kiro.py (prompts/README.md only)` | prompts/README.md | STUB-REWRITE | now `cp prompts/*.md ~/.kiro/prompts/`; other mentions stay OPTIONAL below |
@@ -111,7 +111,7 @@ callers; `python3 utils/wiring_verifier.py` checks hooks and agents.
 | 77 | `utils/retro_promote.py` | workflows/retro-engineering-review.md | OPTIONAL | optional, bring your own: retro review engine |
 | 78 | `utils/secret_scan.py` | .kiro/skills/git-history-purge/SKILL.md | OPTIONAL | optional, bring your own: git history PII tooling |
 | 79 | `utils/secure_endpoint_audit.py` | .kiro/skills/secure-endpoint-audit/SKILL.md | OPTIONAL | optional, bring your own: AWS public-endpoint audit |
-| 80 | `utils/security_loop.py` | .kiro/agents/aegis.json | OPTIONAL | optional, bring your own: full share-readiness loop; its public parts (ASH, PII scan, threat model) can be rebuilt from the kit; an internal content-review scanner step must be replaced |
+| 80 | `utils/security_loop.py` | .kiro/agents/aegis.json | OPTIONAL | optional, bring your own: full share-readiness loop; its public parts (ASH, PII scan, threat model) can be rebuilt from the kit; an organisation-specific helper (not shipped) must be replaced |
 | 81 | `utils/security_scan.py` | .kiro/agents/aegis.json | OPTIONAL | optional, bring your own: security-loop stage (see security_loop) |
 | 82 | `utils/session.py` | .kiro/skills/end-of-session/references/end-of-session.md, .kiro/skills/morning-briefing/references/morning-briefing.md | OPTIONAL | optional, bring your own: session lifecycle tooling |
 | 83 | `utils/session_archive.py` | .kiro/skills/session-resume/SKILL.md, workflows/session-resume.md | OPTIONAL | optional, bring your own: session lifecycle tooling |
@@ -183,16 +183,15 @@ needs a missing one reports SKIPPED.
 | 140 | `knowledgebases/presentation-feedback.md` | .kiro/skills/present-ready/SKILL.md | OPTIONAL | a method note from the author's harness that does not ship; write your own or drop the step |
 | 141 | `knowledgebases/ref-arch-git-pii-cleanse.md` | .kiro/skills/git-history-purge/SKILL.md, prompts/pii.md | OPTIONAL | a method note from the author's harness that does not ship; write your own or drop the step |
 | 142 | `knowledgebases/reply-gap-pulse.md` | prompts/sos.md | OPTIONAL | created at run time: generated by the workflow that names it; see brain/examples/pulses/ for the shape |
-| 143 | `knowledgebases/sagemaker-open-weights.md` | .kiro/skills/sagemaker-open-weights/SKILL.md | OPTIONAL | a method note from the author's harness that does not ship; write your own or drop the step |
-| 144 | `knowledgebases/system-audit.md` | .kiro/skills/system-audit/references/system-audit.md, workflows/system-audit.md | OPTIONAL | created at run time: generated by the workflow that names it |
-| 145 | `knowledgebases/task-radar.md` | .kiro/skills/sticky-notes/SKILL.md | OPTIONAL | created at run time: generated by the workflow that names it; see brain/examples/pulses/ for the shape |
-| 146 | `projects/backlog.md` | .kiro/skills/backlog-bash/references/backlog-bash.md, workflows/backlog-bash.md | OPTIONAL | created at run time: your own backlog note |
-| 147 | `reports/insights/` | .kiro/skills/weekly-report/references/insight-categories.md | OPTIONAL | created at run time: written by the weekly report workflow |
-| 148 | `utils/retro_review.py` | workflows/retro-engineering-review.md | OPTIONAL | optional, bring your own: retro review engine |
-| 149 | `utils/verify_html_deck.py` | .kiro/skills/presentation-visuals/SKILL.md, .kiro/skills/presentation-visuals/references/components.md | OPTIONAL | optional, bring your own: HTML deck checker |
-| 150 | `utils/verify_web_deploy.py` | .kiro/skills/web-report/SKILL.md | OPTIONAL | optional, bring your own: static render guard and live render check for HTML pages |
-| 151 | `config/impact-dimensions.yaml` | .kiro/agents/chiron.json, .kiro/agents/clio.json, prompts/ge.md | OPTIONAL | optional, bring your own: the impact dimensions your role is reviewed on; the agents fall back to generic dimensions |
-| 152 | `config/impact-rubric.md` | .kiro/agents/chiron.json | OPTIONAL | optional, bring your own: scoring rubric for those dimensions |
-| 153 | `config/personas.yaml` | .kiro/agents/calliope.json | OPTIONAL | optional, bring your own: reader personas for drafts |
-| 154 | `config/tasks.yaml` | .kiro/agents/hephaestus.json | OPTIONAL | optional, bring your own: task list names and rules |
-| 155 | `config/trust.yaml` | .kiro/agents/apollo.json | OPTIONAL | optional, bring your own: who the chat agent trusts at which level |
+| 143 | `knowledgebases/system-audit.md` | .kiro/skills/system-audit/references/system-audit.md, workflows/system-audit.md | OPTIONAL | created at run time: generated by the workflow that names it |
+| 144 | `knowledgebases/task-radar.md` | .kiro/skills/sticky-notes/SKILL.md | OPTIONAL | created at run time: generated by the workflow that names it; see brain/examples/pulses/ for the shape |
+| 145 | `projects/backlog.md` | .kiro/skills/backlog-bash/references/backlog-bash.md, workflows/backlog-bash.md | OPTIONAL | created at run time: your own backlog note |
+| 146 | `reports/insights/` | .kiro/skills/weekly-report/references/insight-categories.md | OPTIONAL | created at run time: written by the weekly report workflow |
+| 147 | `utils/retro_review.py` | workflows/retro-engineering-review.md | OPTIONAL | optional, bring your own: retro review engine |
+| 148 | `utils/verify_html_deck.py` | .kiro/skills/presentation-visuals/SKILL.md, .kiro/skills/presentation-visuals/references/components.md | OPTIONAL | optional, bring your own: HTML deck checker |
+| 149 | `utils/verify_web_deploy.py` | .kiro/skills/web-report/SKILL.md | OPTIONAL | optional, bring your own: static render guard and live render check for HTML pages |
+| 150 | `config/impact-dimensions.yaml` | .kiro/agents/chiron.json, .kiro/agents/clio.json, prompts/ge.md | OPTIONAL | optional, bring your own: the impact dimensions your role is reviewed on; the agents fall back to generic dimensions |
+| 151 | `config/impact-rubric.md` | .kiro/agents/chiron.json | OPTIONAL | optional, bring your own: scoring rubric for those dimensions |
+| 152 | `config/personas.yaml` | .kiro/agents/calliope.json | OPTIONAL | optional, bring your own: reader personas for drafts |
+| 153 | `config/tasks.yaml` | .kiro/agents/hephaestus.json | OPTIONAL | optional, bring your own: task list names and rules |
+| 154 | `config/trust.yaml` | .kiro/agents/apollo.json | OPTIONAL | optional, bring your own: who the chat agent trusts at which level |

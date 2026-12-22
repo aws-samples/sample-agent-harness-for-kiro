@@ -15,7 +15,7 @@ tags: [scope/adapters, type/readme]
 Runs the harness in [OpenCode](https://opencode.ai), a coding assistant, with models
 on Amazon Bedrock. Tested on 2026-12-01 with OpenCode 1.19.6 and 2.4.3 and LiteLLM 1.111.1, using
 Claude Sonnet 4.6 and the open-weight Qwen3 Coder Next: 14 of 14 checks passed in each of the four
-runs (receipts in the blog's research folder). On 2026-12-17 four of the 14 checks (A0, A1, A3 and A6, the
+runs (the receipts are not shipped). On 2026-12-17 four of the 14 checks (A0, A1, A3 and A6, the
 `frugal` profile) passed again on OpenCode 1.19.6 with LiteLLM 1.114.0; the other ten were not re-run on that pair. Tool names change between OpenCode releases, so run
 the check again after any OpenCode update before you rely on the gates.
 

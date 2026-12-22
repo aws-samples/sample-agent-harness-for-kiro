@@ -14,7 +14,7 @@
     "Profiles (profiles)": 2,
     "Prompts (prompts)": 45,
     "Scripts (scripts)": 6,
-    "Skills (.kiro/skills)": 78,
+    "Skills (.kiro/skills)": 77,
     "Steering (.kiro/steering)": 4,
     "Tests (tests)": 77,
     "Tools (tools)": 1,
@@ -1219,11 +1219,6 @@
         "name": "run-remote",
         "path": ".kiro/skills/run-remote/SKILL.md",
         "purpose": "Delegate a task to an always-on remote agent host (for example Kiro Crew on a dev box) and verify it actually completed. Use when: ''run this remotel..."
-      },
-      {
-        "name": "sagemaker-open-weights",
-        "path": ".kiro/skills/sagemaker-open-weights/SKILL.md",
-        "purpose": "Deploy and talk about hosting open-weights / Hugging Face LLMs (Llama, Qwen, Mistral, gpt-oss, GLM, Kimi) on Amazon SageMaker AI real-time endpoints...."
       },
       {
         "name": "secure-endpoint-audit",

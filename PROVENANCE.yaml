@@ -11,8 +11,8 @@
 version: 1
 # no-review: this pack ships its own work. Others' work is linked (you install it from
 # upstream), credited as an idea in our own words, or named by id (two files are the standard AWS
-# open-source templates; see the aws-open-source-templates row). utils/provenance_check.py V9
-# fails the build on any vendored or adapted row.
+# open-source templates; see the aws-open-source-templates row). The author's packaging tool
+# (not shipped) fails the build on any vendored or adapted row.
 policy: no-review
 reviewed_at: '2026-12-01'
 rows:
@@ -22,7 +22,7 @@ rows:
   upstream: https://github.com/AgriciDaniel/anti-slop
   licence: Apache-2.0
   files: [utils/slop_linter.py, docs/DEPENDENCIES.md]
-  note: idea credited (the split between chat markup and unfilled placeholders, and fence and quote awareness); rule tables written from a behaviour spec on 2026-12-21 by a builder that saw only the spec (record cleanroom/2026-12-21-slop-linter/, on the author's side); shared tokens are the marker strings the tools emit, which are public facts; no anti-slop code or text is included
+  note: idea credited (the split between chat markup and unfilled placeholders, and fence and quote awareness); rule tables written from a behaviour spec on 2026-12-21 by a builder that saw only the spec (record kept on the author's side, not shipped); shared tokens are the marker strings the tools emit, which are public facts; no anti-slop code or text is included
   blog_relevant: true
 - id: humanizer
   kind: skill
@@ -57,7 +57,16 @@ rows:
   relation: idea
   upstream: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
   licence: CC-BY-SA-4.0
-  files: [.kiro/agents/sappho.json, brain/knowledgebases/quality/anti-slop-framework.md]
+  files: [.kiro/agents/sappho.json, brain/knowledgebases/quality/anti-slop-framework.md, brain/knowledgebases/quality/anti-slop-matrix.md]
+  note: the sappho dimensions follow the section order of the guide, as an idea in our own words; no text is reused
+  blog_relevant: true
+- id: humanizer-method
+  kind: idea
+  relation: idea
+  upstream: https://github.com/blader/humanizer
+  licence: MIT
+  files: [.kiro/agents/sappho.json]
+  note: sappho follows the humanizer's pattern names, their order and its read, rewrite, compare procedure, in our own words; no humanizer text is included
   blog_relevant: true
 - id: owasp-llm-agentic
   kind: text
@@ -90,14 +99,14 @@ rows:
   relation: idea
   upstream: https://mitchellh.com/writing/my-ai-adoption-journey
   licence: none
-  files: []
+  files: [README.md]
   blog_relevant: true
 - id: openai-harness-engineering
   kind: idea
   relation: idea
   upstream: https://openai.com/index/harness-engineering/
   licence: none
-  files: []
+  files: [README.md]
   blog_relevant: true
 - id: boeckeler-guides-sensors
   kind: idea
@@ -272,7 +281,14 @@ rows:
   upstream: https://github.com/awslabs/threat-composer
   licence: Apache-2.0
   files: [brain/knowledgebases/safety/threat-modeling-moc.md]
-  note: link only
+  note: link only; the threat statement grammar in .kiro/skills/threat-modeling/SKILL.md follows the Threat Composer threat statement form, in our own words
+- id: shostack-four-questions
+  kind: idea
+  relation: idea
+  upstream: https://shostack.org/resources/threat-modeling
+  licence: none
+  files: [.kiro/skills/threat-modeling/SKILL.md]
+  note: Adam Shostack, Threat Modeling - Designing for Security; the four questions, named in the skill, our own wording
 - id: aidlc-workflows
   kind: code
   relation: link
@@ -349,7 +365,7 @@ rows:
   upstream: Bryar and Carr, Working Backwards (2021)
   licence: none
   files: [.kiro/skills/narrative-writing/SKILL.md]
-  note: ideas only, original wording
+  note: original wording; ideas from Working Backwards (Bryar and Carr 2021) and workingbackwards.com, the AWS re:Invent 2019 ENT207 five customer questions, the Bezos 2017 shareholder letter and 2004 email, plainlanguage.gov, Strunk (1918), Orwell (1946), the Google and Microsoft style guides, Design Docs at Google, W3C WCAG 2.1 SC 1.4.1, the Financial Times Visual Vocabulary and Wikipedia Weasel word
 - id: agentskills-repo
   kind: idea
   relation: idea
